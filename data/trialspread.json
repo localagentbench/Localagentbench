@@ -530,5 +530,159 @@
   "max": 0.0,
   "sd": 0.0,
   "mean": 0.0
+ },
+ "real8gb-gemma4-e4b": {
+  "model": "gemma4:e4b",
+  "tier": "rtx3070-8gb",
+  "pub": 94.07,
+  "trials": [
+   93.91,
+   95.11,
+   93.18
+  ],
+  "min": 93.18,
+  "max": 95.11,
+  "sd": 0.97,
+  "mean": 94.07
+ },
+ "real8gb-qwen3-4b": {
+  "model": "qwen3:4b",
+  "tier": "rtx3070-8gb",
+  "pub": 91.92,
+  "trials": [
+   92.74,
+   91.28,
+   91.75
+  ],
+  "min": 91.28,
+  "max": 92.74,
+  "sd": 0.75,
+  "mean": 91.92
+ },
+ "real8gb-qwen3-vl-8b": {
+  "model": "qwen3-vl:8b",
+  "tier": "rtx3070-8gb",
+  "pub": 87.14,
+  "trials": [
+   85.63,
+   87.51,
+   88.29
+  ],
+  "min": 85.63,
+  "max": 88.29,
+  "sd": 1.37,
+  "mean": 87.14
+ },
+ "real8gb-qwen3-8b": {
+  "model": "qwen3:8b",
+  "tier": "rtx3070-8gb",
+  "pub": 62.67,
+  "trials": [
+   63.01,
+   63.66,
+   61.34
+  ],
+  "min": 61.34,
+  "max": 63.66,
+  "sd": 1.2,
+  "mean": 62.67
+ },
+ "real8gb-qwen2.5-7b": {
+  "model": "qwen2.5:7b",
+  "tier": "rtx3070-8gb",
+  "pub": 62.29,
+  "trials": [
+   58.78,
+   63.94,
+   64.14
+  ],
+  "min": 58.78,
+  "max": 64.14,
+  "sd": 3.04,
+  "mean": 62.29
+ },
+ "real8gb-llama3.1-8b": {
+  "model": "llama3.1:8b",
+  "tier": "rtx3070-8gb",
+  "pub": 51.05,
+  "trials": [
+   50.66,
+   48.88,
+   53.6
+  ],
+  "min": 48.88,
+  "max": 53.6,
+  "sd": 2.38,
+  "mean": 51.05
+ },
+ "real8gb-llama3.2-3b": {
+  "model": "llama3.2:3b",
+  "tier": "rtx3070-8gb",
+  "pub": 49.41,
+  "trials": [
+   52.01,
+   48.21,
+   48.01
+  ],
+  "min": 48.01,
+  "max": 52.01,
+  "sd": 2.25,
+  "mean": 49.41
+ },
+ "real8gb-hermes3-8b": {
+  "model": "hermes3:8b",
+  "tier": "rtx3070-8gb",
+  "pub": 42.92,
+  "trials": [
+   47.71,
+   40.91,
+   40.13
+  ],
+  "min": 40.13,
+  "max": 47.71,
+  "sd": 4.17,
+  "mean": 42.92
+ },
+ "real8gb-qwen2.5-coder-7b": {
+  "model": "qwen2.5-coder:7b",
+  "tier": "rtx3070-8gb",
+  "pub": 25.6,
+  "trials": [
+   26.4,
+   25.8,
+   24.6
+  ],
+  "min": 24.6,
+  "max": 26.4,
+  "sd": 0.92,
+  "mean": 25.6
+ },
+ "real8gb-mistral-7b": {
+  "model": "mistral:7b",
+  "tier": "rtx3070-8gb",
+  "pub": 21.8,
+  "trials": [
+   19.8,
+   22.2,
+   23.4
+  ],
+  "min": 19.8,
+  "max": 23.4,
+  "sd": 1.83,
+  "mean": 21.8
+ },
+ "real8gb-gemma3-4b": {
+  "model": "gemma3:4b",
+  "tier": "rtx3070-8gb",
+  "pub": null,
+  "trials": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "min": 0.0,
+  "max": 0.0,
+  "sd": 0.0,
+  "mean": 0.0
  }
 }

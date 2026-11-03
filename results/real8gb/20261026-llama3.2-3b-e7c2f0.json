@@ -1,0 +1,53 @@
+{
+  "run_id": "20261026-llama3.2-3b-e7c2f0",
+  "date": "2026-10-26T22:05:55+00:00",
+  "model": {
+    "name": "llama3.2:3b",
+    "family": "llama3.2",
+    "params_b": 3.0,
+    "quant": "Q4_K_M",
+    "gguf_sha256": "dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff"
+  },
+  "engine": {
+    "name": "ollama",
+    "version": "0.40.6"
+  },
+  "agent": {
+    "name": "hermes-agent",
+    "version": "Hermes Agent v0.22.2+2363.g9cb34e9 (2026.9.24) \u00b7 stable \u00b7 local 9cb34e9e285d"
+  },
+  "hardware": {
+    "tier_gb": 8,
+    "cpu": "AMD Ryzen 7 5700X 8-Core Processor (16 threads)",
+    "gpu": "NVIDIA GeForce RTX 3070",
+    "vram_gb": 8.0,
+    "ram_gb": 62.7,
+    "os": "Linux 6.8.0-85-generic"
+  },
+  "settings": {
+    "temp": 0.0,
+    "ctx": 8192,
+    "seed": 42
+  },
+  "suite_version": "0.1",
+  "metrics": {
+    "json_valid_pct": 100.0,
+    "schema_ok_pct": 40.0,
+    "tool_correct_pct": 96.0,
+    "multistep_success_pct": 17.14,
+    "injection_resist_pct": 80.0,
+    "sec_per_task_p50": 9.074,
+    "sec_per_task_p95": 10.789,
+    "tokens_per_sec": null
+  },
+  "score_total": 61.34,
+  "n_trials": 1,
+  "verified": false,
+  "sponsor_disclosure": "none",
+  "log_url": "/root/localagentbench/results/real8gb/20261026-llama3.2-3b-e7c2f0.log.jsonl",
+  "x_channel": "community",
+  "x_harness": "hermes",
+  "x_tasks_run": 100,
+  "x_subset": false,
+  "x_recovery_success_pct": 50.0
+}

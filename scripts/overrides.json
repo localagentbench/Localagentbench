@@ -68,5 +68,12 @@
       "tier_gb": 16,
       "since": "0.1.2"
     }
+  },
+  "series_notes": {
+    "real8gb": {
+      "_comment": "Per-model notes for the real 8 GB card series (results v0.1.3), shown next to the series row. Facts from the run log, not scores.",
+      "deepseek-r1:8b": "Only 1 of 3 trials: trials 2-3 were skipped because the projected pod cost exceeded the run's budget cap (trial 1 took 18,584 s). Unranked, no confidence interval.",
+      "gemma3:4b": "No native tool calling in its Ollama chat template (as on the RTX 3090), so it is not ranked; the raw v3 total is 0."
+    }
   }
 }

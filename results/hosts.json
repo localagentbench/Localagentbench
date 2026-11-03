@@ -1,0 +1,88 @@
+{
+  "_comment": "Host registry used by scripts/import_results.py (results v0.1.3). Keys are host_id = first 12 hex of sha256('<cpu model without the runner's (N threads) suffix>|<kernel release>|<ram_gb>'), computed from each result file's hardware block: a grouping key for runs on the same kind of host, NOT the identity of a physical machine (two pods on different machines with the same CPU, kernel and RAM share a host_id). null = not recorded at the time; never filled in after the fact. Network details of the pods (addresses, ports), hostnames and GPU serial identifiers are deliberately not stored.",
+  "hosts": {
+    "dc7718586fbe": {
+      "host_kind": "container",
+      "provider": "RunPod",
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "pod_id": null,
+      "pod_allotment": null,
+      "note": "Main-suite RTX 3090 runs (2026-10-20/21). The pod id and the pod's CPU/RAM allotment were not recorded."
+    },
+    "37becd33558a": {
+      "host_kind": "container",
+      "provider": "RunPod",
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "pod_id": null,
+      "pod_allotment": null,
+      "note": "Main-suite RTX 3090 runs (2026-10-21/22). The pod id and the pod's CPU/RAM allotment were not recorded."
+    },
+    "b7e2c79acebd": {
+      "host_kind": "container",
+      "provider": "RunPod",
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "pod_id": null,
+      "pod_allotment": null,
+      "note": "Main-suite RTX 3090 runs (2026-10-22/23). The pod id and the pod's CPU/RAM allotment were not recorded."
+    },
+    "8fcb655dfb7d": {
+      "host_kind": "container",
+      "provider": "RunPod",
+      "gpu": "NVIDIA GeForce RTX 3070",
+      "gpu_memory_mib": 8192,
+      "gpu_driver": "580.95.05",
+      "pod_id": "b3o5tul56pnqfv",
+      "pod_allotment": {
+        "cpu_count": 8,
+        "mem_gb": 30
+      },
+      "host_resources": {
+        "cpu": "AMD Ryzen 7 5700X 8-Core Processor",
+        "threads_visible": 16,
+        "ram_gb": 62.7,
+        "kernel": "6.8.0-85-generic"
+      },
+      "container_runtime": "docker",
+      "fingerprint_captured_at": "2026-10-26T17:50:46-06:00",
+      "cpu_stepping": 2,
+      "cpu_family": 25,
+      "cpu_model_id": 33,
+      "extra_fields": [
+        "cpu_stepping"
+      ],
+      "note": "Real 8 GB card series (results/real8gb, 2026-10-26 to 2026-10-28). pod_allotment is what RunPod gives the pod (RUNPOD_CPU_COUNT, RUNPOD_MEM_GB); host_resources is what the container sees of the host machine. Captured from inside the pod at the start of the run."
+    },
+    "8b306c4ac94a": {
+      "host_kind": null,
+      "provider": null,
+      "gpu": "Apple M2 GPU (unified memory)",
+      "pod_id": null,
+      "pod_allotment": null,
+      "note": "Apple M2 tier: a rented Apple M2 Mac mini (16 GB unified memory). Not a RunPod container; the kind of host was not recorded."
+    },
+    "284b1cb491f2": {
+      "host_kind": "container",
+      "provider": "RunPod",
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "pod_id": null,
+      "pod_allotment": null,
+      "note": "Variance reruns only (results/variance, temperature 0.7, seeds 1001-1005; 2026-10-23/25). Not used for tier scores, ranks or tok/s. The pod id and the pod's CPU/RAM allotment were not recorded per run."
+    },
+    "028baf8be09e": {
+      "host_kind": "container",
+      "provider": "RunPod",
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "pod_id": null,
+      "pod_allotment": null,
+      "note": "Variance reruns only (results/variance, temperature 0.7, seeds 1001-1005; 2026-10-23/24). Not used for tier scores, ranks or tok/s. The pod id and the pod's CPU/RAM allotment were not recorded per run."
+    },
+    "720e56cc084a": {
+      "host_kind": "container",
+      "provider": "RunPod",
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "pod_id": null,
+      "pod_allotment": null,
+      "note": "Variance reruns only (results/variance, temperature 0.7, seeds 1001-1005; 2026-10-25/26). Not used for tier scores, ranks or tok/s. The pod id and the pod's CPU/RAM allotment were not recorded per run."
+    }
+  }
+}

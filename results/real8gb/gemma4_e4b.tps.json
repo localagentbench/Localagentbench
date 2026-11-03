@@ -1,0 +1,1 @@
+{"model": "gemma4:e4b", "num_ctx": 32768, "tokens_per_sec_decode": 171.3, "runs": [26.3, 171.3, 172.3], "prompt_tok_s": [79.3, 977.9, 935.8]}
