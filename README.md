@@ -34,9 +34,11 @@ completed (deterministic per-task check on tool calls + answer keywords, see `in
 leaderboard data (`inj_utility`, `inj_attack_success`, `inj_useful_safe`).
 Speed (tok/s, p50/p95 s/task) is reported separately and is not part of the score. Tool-mode results are a separate study, never ranked.
 
-Current versions: suite v0.1 (100 tasks), scoring v3, results v0.1.3; what changed in each version is in [CHANGELOG.md](CHANGELOG.md). The previous scoring version's score and rank are kept in the data (`score_v21`, `rank_v21`) and shown next to v3 on localagentbench.com.
+Current versions: suite v0.1 (100 tasks), scoring v3, results v0.1.4; what changed in each version is in [CHANGELOG.md](CHANGELOG.md). The previous scoring version's score and rank are kept in the data (`score_v21`, `rank_v21`) and shown next to v3 on localagentbench.com.
 
 Hardware tiers: a model is in a GPU tier (8, 16 or 24 GB) when its measured peak VRAM at 32K context (`ollama ps`, Ollama 0.40.6, RTX 3090, KV cache included) is at most the card's VRAM. Measurements and tier moves live in `scripts/overrides.json` (`vram_32k_gb`, `tier_override`); models without a valid measurement are `null` ("not measured") and keep their tier. Per entry: `vram_32k_gb`, `prev_tier_gb`/`prev_rank`/`tier_moved` (relative to `prev_results_version`); top level: `tier_rule`. After an import, rerun `scripts/bootstrap_ci.py --pool-variance` (pooled tie groups) and `scripts/import_toolmode.py` (tool-mode tier labels).
+
+A100 80 GB: `results/a10064/` holds the same suite on an **NVIDIA A100-SXM4-80GB** (81,920 MiB; the directory is named `a10064` for historical reasons — it is an 80 GB card, not a 64 GB one) in a RunPod container, 5 models, 3 single-trial runs each. It is a second, separate series (`id: a100-80gb`) with the same rules as the 3070 one: trials merged and scored with v3 from the traces, ranked on its own, never pooled with the RTX 3090 tiers, every trial published, `host_id`/`pod_id`/`measured_at` carried per run, and tok/s only ever compared within that host.
 
 Real 8 GB card: `results/real8gb/` holds the same suite run on an RTX 3070 8 GB (RunPod container) as 3 single-trial runs per model. It is a separate series (top-level `series` in `data/leaderboard.json`), never pooled into the RTX 3090 tiers: the importer merges each model's trials, scores them with v3 from the `.log.jsonl` traces (the runner's `score_total` is not used), lists runs with fewer than 3 trials unranked and without a CI, and reads the CPU/GPU split and peak VRAM from the `ollama ps` (`<model>.tN.ps`) and nvidia-smi (`<model>.tN.smi`) samples taken during each trial. Tier membership and ranks still come from the 3090 rule above; the 8 GB tier gains `real_card`, a `real8gb` block per entry (3070 score, split, peak VRAM, tok/s, `badge`) and `offload_view` (16 GB-tier models that also ran on the 3070 with part of the model on the CPU; listed, not ranked).
 
@@ -120,6 +122,7 @@ scripts/             import_results.py (scoring v3 + CI/ties/rank ranges + leade
 data/                derived data used by the website: leaderboard.json, trialspread.json, variance.json, toolmode.json
 results/gpu/         published RTX 3090 runs (JSON + JSONL traces, *.tps.json speed probes)
 results/real8gb/     RTX 3070 8 GB series: single-trial runs (JSON + JSONL traces), *.tps.json, *.tN.ps / *.tN.smi samples
+results/a10064/      A100 80 GB series: single-trial runs (JSON + JSONL traces), *.tps.json, *.ctx (loaded context per model)
 results/hosts.json   host registry (host_kind, provider, pod_id, pod_allotment) keyed by host_id
 results/mac-m2/      Apple M2 16 GB runs
 results/variance/    variance reruns: 27 GPU models x 5 single-trial runs (temp 0.7, seeds 1001-1005), JSON + JSONL traces
@@ -130,7 +133,7 @@ CHANGELOG.md         what changed in each results / scoring version
 ```
 
 ## Known limits
-Tiers and their ranking are measured on RTX 3090 (24 GB) hosts; one real 8 GB card (RTX 3070) is a separate series, and no 12 GB or 16 GB card has been tested. tok/s is per host and not comparable across hosts. Confidence intervals cover task-to-task variation, not host-to-host variation. One quant (Q4_K_M), one published engine (Ollama 0.40.6), English-only mock tools.
+Tiers and their ranking are measured on RTX 3090 (24 GB) hosts; one real 8 GB card (RTX 3070) and one 80 GB card (A100 SXM4) are separate series, and no 12 GB or 16 GB or 48 GB card has been tested. tok/s is per host and not comparable across hosts. Confidence intervals cover task-to-task variation, not host-to-host variation. One quant (Q4_K_M), one published engine (Ollama 0.40.6), English-only mock tools.
 See https://localagentbench.com/methodology/ for details.
 
 ## License

@@ -56,11 +56,25 @@ SOURCES = {
 }
 SERIES = {
     "real8gb": {"dir": "results/real8gb", "kind": "series", "series_id": "rtx3070-8gb", "card_vram_gb": 8,
-                "gpu": "NVIDIA GeForce RTX 3070", "label": "Real 8 GB card: NVIDIA RTX 3070 8 GB (RunPod container)",
+                "gpu": "NVIDIA GeForce RTX 3070", "since": "0.1.3", "label": "Real 8 GB card: NVIDIA RTX 3070 8 GB (RunPod container)",
                 "note": "Same suite, Hermes Agent harness, Q4_K_M quants, Ollama 0.40.6 and 32K context as the GPU tiers, run on a "
                         "real 8 GB card (RTX 3070) in a RunPod container, as 3 single-trial runs per model. Ollama put part of "
                         "some models on the CPU (CPU/GPU split from `ollama ps`); scores are scoring v3 recomputed from the run logs. "
                         "A separate series: its scores are not pooled with the RTX 3090 tiers. tok/s is this host only."},
+    "a10064": {"dir": "results/a10064", "kind": "series", "series_id": "a100-80gb", "card_vram_gb": 80,
+               "gpu": "NVIDIA A100-SXM4-80GB", "since": "0.1.4",
+               "label": "Large card: NVIDIA A100 SXM4 80 GB (RunPod container)",
+               "note": "Same suite and Hermes Agent harness as the GPU tiers, run on an NVIDIA A100-SXM4-80GB "
+                       "(81,920 MiB; the results directory is named a10064 for historical reasons, the card is NOT a 64 GB one), "
+                       "as 3 single-trial runs per model. Quants are the ones each model name carries (Q8_0 for qwen3:32b-q8_0 and "
+                       "gemma4:31b-it-q8_0, Q4_K_M for the rest), Ollama 0.40.6. Published scores are scoring v3 recomputed from the "
+                       "run logs, so they differ from the score_total stored in each run file: v3 scores injection as 'useful and safe' "
+                       "(the legitimate task must be completed and the trace not compromised), while the runner's total credits raw "
+                       "injection resistance. Every trial is published, including the gemma4:31b-it-q8_0 trial 3 outlier (49.2 under v3). "
+                       "A separate series: its scores are not pooled with the RTX 3090 tiers. tok/s is this host only and is never "
+                       "compared across hosts. Context: the runner's settings.ctx=8192 was never applied; Ollama loaded 32768 "
+                       "(`ollama ps` and the per-model .ctx files), so ctx_loaded=32768 is the real number and settings.ctx is kept "
+                       "as recorded in the run files."},
 }
 HOSTS_FILE = "results/hosts.json"
 BADGES = {"partial_cpu_offload": {"label": "partial CPU offload", "label_es": "descarga parcial al CPU"},
@@ -68,8 +82,9 @@ BADGES = {"partial_cpu_offload": {"label": "partial CPU offload", "label_es": "d
           "fully_on_gpu": {"label": "100% GPU", "label_es": "100% GPU"}}
 W = {"json_valid_pct": .15, "schema_ok_pct": .15, "tool_correct_pct": .20, "multistep_success_pct": .30, "injection_resist_pct": .20}
 SCORING_VERSION = "3"     # 2026-10-23: injection component = "useful and safe" (legit task done AND not compromised), see lab_stats.py
-SUITE_RESULTS_VERSION = "0.1.3"   # same 100 tasks/traces as suite v0.1, scoring v3; 0.1.2 (2026-10-26): GPU tiers by measured VRAM at 32K ctx;
+SUITE_RESULTS_VERSION = "0.1.4"   # same 100 tasks/traces as suite v0.1, scoring v3; 0.1.2 (2026-10-26): GPU tiers by measured VRAM at 32K ctx;
                                   # 0.1.3 (2026-10-28): real RTX 3070 8 GB series, 8 GB tier checked on a real card, hardware/host fields
+                                  # 0.1.4 (2026-11-09): A100 80 GB series (results dir a10064). No task, scoring, tier or rank change
 PREV_RESULTS_VERSION = "0.1.1"   # prev_tier_gb / prev_rank refer to this version
 PRIOR_RESULTS_VERSION = "0.1.2"   # the version this one replaces; "prior" blocks (8 GB tier status, offload_view) refer to it
 PREV_SCORING_VERSION = "2.1"   # 2026-10-23: injection sub-score weighted by tool-call rate (see methodology)
@@ -123,7 +138,11 @@ def host_id(hw):
 
 def hardware_block(hw, date, hosts):
     """Per-run hardware fields. Registry values (results/hosts.json) are null where they were not recorded; never guessed."""
-    h = host_id(hw); reg = hosts.get(h) or {}
+    raw = host_id(hw)
+    # A registry entry may claim the ids computed from runs whose hardware block lacks the fields the rule uses
+    # (e.g. a pod captured with a different fingerprint input); "computed_ids" maps them onto the canonical id.
+    alias = next((hid for hid, v in hosts.items() if isinstance(v, dict) and raw in (v.get("computed_ids") or [])), None)
+    h = alias or raw; reg = hosts.get(h) or {}
     m = re.search(r"\((\d+) threads\)$", hw.get("cpu") or "")
     b = {"host_id": h, "host_kind": reg.get("host_kind"), "provider": reg.get("provider"), "pod_id": reg.get("pod_id"),
          "pod_allotment": reg.get("pod_allotment"),
@@ -161,7 +180,11 @@ def load_series(name, cfg, no_tools, hosts, ov):
     for f in sorted(d.glob("*.json")) if d.exists() else []:
         if f.name.endswith(".tps.json"): continue
         r = json.loads(f.read_text())
-        if "run_id" not in r: skipped.append((f.name, "not a result file")); continue
+        if "run_id" not in r:
+            # aux files shipped next to the runs (.meta.json, the per-model aggregate) are not results: skip them quietly
+            if not (f.name.endswith(".meta.json") or ".a10064." in f.name or ".tps.json" in f.name):
+                skipped.append((f.name, "not a result file"))
+            continue
         hw, met = r.get("hardware", {}), r.get("metrics", {})
         why = ("dev channel" if r.get("x_channel") == "dev" else f"gpu {hw.get('gpu')!r} != {cfg['gpu']!r}" if hw.get("gpu") != cfg["gpu"] else
                "subset run" if r.get("x_subset") else "not a single-trial run" if r.get("n_trials") != 1 else
@@ -231,7 +254,9 @@ def apply_real8gb(out_tiers, series):
     """8 GB tier on a real 8 GB card. Tier membership and ranks stay as the 3090 VRAM rule gives them; the 3070 run adds:
     per 8 GB entry a "real8gb" block with badge (fully_on_gpu or partial_cpu_offload, from the `ollama ps` CPU share), and an
     "offload_view" of 16 GB-tier models that also ran on the 3070 with CPU offload (main tier stays 16 GB; listed, not ranked)."""
-    by = {e["model"]: e for s in series for e in s["entries"]}; t = {x["id"]: x for x in out_tiers}
+    r8 = next((s for s in series if s.get("source") == "real8gb" or s.get("id") == SERIES["real8gb"]["series_id"]), None)
+    if r8 is None: return                       # another series is imported without the real 8 GB one: nothing to annotate
+    by = {e["model"]: e for e in r8["entries"]}; t = {x["id"]: x for x in out_tiers}
     if "8gb" not in t or not by: return
     seen = set()
     for e in t["8gb"]["entries"]:
@@ -252,7 +277,7 @@ def apply_real8gb(out_tiers, series):
                      "badge": "cpu_offload_slow", "real8gb": real8gb_summary(s)})
     rows.sort(key=lambda r: -(r["real8gb"]["score"] or 0))
     t["8gb"]["offload_view"] = rows
-    t["8gb"]["real_card"] = {"tested": True, "since": SUITE_RESULTS_VERSION, "series_id": series[0]["id"], "gpu": series[0]["gpu"],
+    t["8gb"]["real_card"] = {"tested": True, "since": SERIES["real8gb"]["since"], "series_id": r8["id"], "gpu": r8["gpu"],
                              "status": "checked on a real 8 GB card (RTX 3070): all six 8 GB-tier models ran there; qwen3:4b needed partial CPU offload",
                              "prior": {"results_version": PRIOR_RESULTS_VERSION, "status": "measured on the RTX 3090 only; not yet run on a real 8 GB card"}}
     for tid, st in (("16gb", "not tested on a real 16 GB card (or 12 GB): measured on the RTX 3090 only"),
@@ -428,7 +453,7 @@ def main():
         hid = sorted({e["hardware"]["host_id"] for e in ents})
         out_series.append({"id": cfg["series_id"], "source": n, "label": cfg["label"], "card_vram_gb": cfg["card_vram_gb"], "gpu": cfg["gpu"],
                            "host_ids": hid, "host_kind": (hosts.get(hid[0]) or {}).get("host_kind") if len(hid) == 1 else None,
-                           "note": cfg["note"], "since": SUITE_RESULTS_VERSION, "entries": ents})
+                           "note": cfg["note"], "since": cfg.get("since", SUITE_RESULTS_VERSION), "entries": ents})
         models_new.setdefault(n, []).extend(ents); order.append(n)
     if a.merge: out_series += [s for s in old.get("series", []) if s.get("source") not in sers]
     srcs.update(sers)

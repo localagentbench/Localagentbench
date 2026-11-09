@@ -1,0 +1,1 @@
+{"model": "gemma4:31b-it-q8_0", "num_ctx": 32768, "tokens_per_sec_decode": 20.1, "runs": [20.1, 20.0, 20.1], "prompt_tok_s": [3.1, 212.2, 139.9]}

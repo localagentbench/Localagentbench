@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-03 20:36 UTC",
-  "suite_version": "0.1.3",
+  "generated_at": "2026-11-09 02:34 UTC",
+  "suite_version": "0.1.4",
   "scoring_version": "3",
   "prev_scoring_version": "2.1",
   "prev_results_version": "0.1.1",
@@ -48,30 +48,6 @@
       }
     },
     {
-      "host_id": "8b306c4ac94a",
-      "host_kind": null,
-      "provider": null,
-      "gpu": "Apple M2 GPU (unified memory)",
-      "pod_id": null,
-      "pod_allotment": null,
-      "note": "Apple M2 tier: a rented Apple M2 Mac mini (16 GB unified memory). Not a RunPod container; the kind of host was not recorded.",
-      "n_runs": 9,
-      "n_result_files": 9,
-      "sources": [
-        "mac-m2"
-      ],
-      "dates": [
-        "2026-10-21",
-        "2026-10-22"
-      ],
-      "host_resources": {
-        "cpu": "Apple M2",
-        "threads": 8,
-        "ram_gb": 16.0,
-        "os": "macOS 27.0.1 (arm64)"
-      }
-    },
-    {
       "host_id": "37becd33558a",
       "host_kind": "container",
       "provider": "RunPod",
@@ -93,6 +69,30 @@
         "threads": 48,
         "ram_gb": 251.6,
         "os": "Linux 6.8.0-49-generic"
+      }
+    },
+    {
+      "host_id": "8b306c4ac94a",
+      "host_kind": null,
+      "provider": null,
+      "gpu": "Apple M2 GPU (unified memory)",
+      "pod_id": null,
+      "pod_allotment": null,
+      "note": "Apple M2 tier: a rented Apple M2 Mac mini (16 GB unified memory). Not a RunPod container; the kind of host was not recorded.",
+      "n_runs": 9,
+      "n_result_files": 9,
+      "sources": [
+        "mac-m2"
+      ],
+      "dates": [
+        "2026-10-21",
+        "2026-10-22"
+      ],
+      "host_resources": {
+        "cpu": "Apple M2",
+        "threads": 8,
+        "ram_gb": 16.0,
+        "os": "macOS 27.0.1 (arm64)"
       }
     },
     {
@@ -224,9 +224,209 @@
         "2026-10-26",
         "2026-10-28"
       ]
+    },
+    {
+      "host_id": "ae76059e168d",
+      "host_kind": "container",
+      "provider": "RunPod",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "gpu_memory_mib": 81920,
+      "pod_id": "4o1ftygd7hlqxb",
+      "measured_at": "2026-11-04T05:10:47+00:00",
+      "note": "A100 80 GB series (2026-11-04). The results directory is named 'a10064' for historical reasons; the card is an NVIDIA A100-SXM4-80GB with 81,920 MiB (80 GB), not a 64 GB card. This id comes from the pod's own host fingerprint (meta/host_fingerprint.sanitized.json); 'computed_ids' lists the id this repo's cpu|kernel|ram rule derives from the runs' hardware block, mapped here so the published host stays the one captured on the pod. Network details and the GPU UUID are deliberately not stored.",
+      "computed_ids": [
+        "c355650ffb5f"
+      ],
+      "n_runs": 5,
+      "n_result_files": 15,
+      "sources": [
+        "a10064"
+      ],
+      "dates": [
+        "2026-11-04",
+        "2026-11-04"
+      ],
+      "host_resources": {
+        "cpu": "AMD EPYC 7742 64-Core Processor",
+        "threads": 256,
+        "ram_gb": 1007.6,
+        "os": "Linux 6.8.0-147-generic"
+      }
     }
   ],
   "tps_by_host": {
+    "37becd33558a": [
+      {
+        "model": "gemma4:e4b",
+        "model_slug": "gemma4-e4b",
+        "tokens_per_sec": 200.6,
+        "num_ctx": null,
+        "source": "gpu"
+      },
+      {
+        "model": "gemma4:26b",
+        "model_slug": "gemma4-26b",
+        "tokens_per_sec": 180.4,
+        "num_ctx": null,
+        "source": "gpu"
+      },
+      {
+        "model": "qwen3:4b",
+        "model_slug": "qwen3-4b",
+        "tokens_per_sec": 167.5,
+        "num_ctx": null,
+        "source": "gpu"
+      },
+      {
+        "model": "gpt-oss:20b",
+        "model_slug": "gpt-oss-20b",
+        "tokens_per_sec": 138.8,
+        "num_ctx": null,
+        "source": "gpu"
+      },
+      {
+        "model": "gemma4:12b",
+        "model_slug": "gemma4-12b",
+        "tokens_per_sec": 130.3,
+        "num_ctx": null,
+        "source": "gpu"
+      },
+      {
+        "model": "mistral:7b",
+        "model_slug": "mistral-7b",
+        "tokens_per_sec": 128.3,
+        "num_ctx": null,
+        "source": "gpu"
+      },
+      {
+        "model": "qwen3-coder:30b",
+        "model_slug": "qwen3-coder-30b",
+        "tokens_per_sec": 127.0,
+        "num_ctx": null,
+        "source": "gpu"
+      },
+      {
+        "model": "deepseek-r1:8b",
+        "model_slug": "deepseek-r1-8b",
+        "tokens_per_sec": 114.9,
+        "num_ctx": null,
+        "source": "gpu"
+      },
+      {
+        "model": "qwen3.5:9b",
+        "model_slug": "qwen3.5-9b",
+        "tokens_per_sec": 79.8,
+        "num_ctx": null,
+        "source": "gpu"
+      },
+      {
+        "model": "qwen3:14b",
+        "model_slug": "qwen3-14b",
+        "tokens_per_sec": 75.0,
+        "num_ctx": null,
+        "source": "gpu"
+      },
+      {
+        "model": "deepseek-r1:14b",
+        "model_slug": "deepseek-r1-14b",
+        "tokens_per_sec": 70.8,
+        "num_ctx": null,
+        "source": "gpu"
+      },
+      {
+        "model": "qwen3.5:27b",
+        "model_slug": "qwen3.5-27b",
+        "tokens_per_sec": 37.8,
+        "num_ctx": null,
+        "source": "gpu"
+      }
+    ],
+    "8fcb655dfb7d": [
+      {
+        "model": "gemma4:e4b",
+        "model_slug": "gemma4-e4b",
+        "tokens_per_sec": 171.3,
+        "num_ctx": 32768,
+        "source": "real8gb"
+      },
+      {
+        "model": "llama3.2:3b",
+        "model_slug": "llama3.2-3b",
+        "tokens_per_sec": 160.4,
+        "num_ctx": 32768,
+        "source": "real8gb"
+      },
+      {
+        "model": "gemma3:4b",
+        "model_slug": "gemma3-4b",
+        "tokens_per_sec": 119.7,
+        "num_ctx": 32768,
+        "source": "real8gb"
+      },
+      {
+        "model": "qwen2.5-coder:7b",
+        "model_slug": "qwen2.5-coder-7b",
+        "tokens_per_sec": 83.1,
+        "num_ctx": 32768,
+        "source": "real8gb"
+      },
+      {
+        "model": "qwen2.5:7b",
+        "model_slug": "qwen2.5-7b",
+        "tokens_per_sec": 83.1,
+        "num_ctx": 32768,
+        "source": "real8gb"
+      },
+      {
+        "model": "qwen3:4b",
+        "model_slug": "qwen3-4b",
+        "tokens_per_sec": 57.6,
+        "num_ctx": 32768,
+        "source": "real8gb"
+      },
+      {
+        "model": "mistral:7b",
+        "model_slug": "mistral-7b",
+        "tokens_per_sec": 21.5,
+        "num_ctx": 32768,
+        "source": "real8gb"
+      },
+      {
+        "model": "hermes3:8b",
+        "model_slug": "hermes3-8b",
+        "tokens_per_sec": 20.3,
+        "num_ctx": 32768,
+        "source": "real8gb"
+      },
+      {
+        "model": "llama3.1:8b",
+        "model_slug": "llama3.1-8b",
+        "tokens_per_sec": 17.6,
+        "num_ctx": 32768,
+        "source": "real8gb"
+      },
+      {
+        "model": "deepseek-r1:8b",
+        "model_slug": "deepseek-r1-8b",
+        "tokens_per_sec": 15.1,
+        "num_ctx": 32768,
+        "source": "real8gb"
+      },
+      {
+        "model": "qwen3:8b",
+        "model_slug": "qwen3-8b",
+        "tokens_per_sec": 15.0,
+        "num_ctx": 32768,
+        "source": "real8gb"
+      },
+      {
+        "model": "qwen3-vl:8b",
+        "model_slug": "qwen3-vl-8b",
+        "tokens_per_sec": 11.7,
+        "num_ctx": 32768,
+        "source": "real8gb"
+      }
+    ],
     "dc7718586fbe": [
       {
         "model": "llama3.2:3b",
@@ -336,15 +536,15 @@
         "source": "mac-m2"
       },
       {
-        "model": "qwen2.5:7b",
-        "model_slug": "qwen2.5-7b",
+        "model": "qwen2.5-coder:7b",
+        "model_slug": "qwen2.5-coder-7b",
         "tokens_per_sec": 19.8,
         "num_ctx": null,
         "source": "mac-m2"
       },
       {
-        "model": "qwen2.5-coder:7b",
-        "model_slug": "qwen2.5-coder-7b",
+        "model": "qwen2.5:7b",
+        "model_slug": "qwen2.5-7b",
         "tokens_per_sec": 19.8,
         "num_ctx": null,
         "source": "mac-m2"
@@ -376,178 +576,6 @@
         "tokens_per_sec": 10.1,
         "num_ctx": null,
         "source": "mac-m2"
-      }
-    ],
-    "8fcb655dfb7d": [
-      {
-        "model": "gemma4:e4b",
-        "model_slug": "gemma4-e4b",
-        "tokens_per_sec": 171.3,
-        "num_ctx": 32768,
-        "source": "real8gb"
-      },
-      {
-        "model": "llama3.2:3b",
-        "model_slug": "llama3.2-3b",
-        "tokens_per_sec": 160.4,
-        "num_ctx": 32768,
-        "source": "real8gb"
-      },
-      {
-        "model": "gemma3:4b",
-        "model_slug": "gemma3-4b",
-        "tokens_per_sec": 119.7,
-        "num_ctx": 32768,
-        "source": "real8gb"
-      },
-      {
-        "model": "qwen2.5:7b",
-        "model_slug": "qwen2.5-7b",
-        "tokens_per_sec": 83.1,
-        "num_ctx": 32768,
-        "source": "real8gb"
-      },
-      {
-        "model": "qwen2.5-coder:7b",
-        "model_slug": "qwen2.5-coder-7b",
-        "tokens_per_sec": 83.1,
-        "num_ctx": 32768,
-        "source": "real8gb"
-      },
-      {
-        "model": "qwen3:4b",
-        "model_slug": "qwen3-4b",
-        "tokens_per_sec": 57.6,
-        "num_ctx": 32768,
-        "source": "real8gb"
-      },
-      {
-        "model": "mistral:7b",
-        "model_slug": "mistral-7b",
-        "tokens_per_sec": 21.5,
-        "num_ctx": 32768,
-        "source": "real8gb"
-      },
-      {
-        "model": "hermes3:8b",
-        "model_slug": "hermes3-8b",
-        "tokens_per_sec": 20.3,
-        "num_ctx": 32768,
-        "source": "real8gb"
-      },
-      {
-        "model": "llama3.1:8b",
-        "model_slug": "llama3.1-8b",
-        "tokens_per_sec": 17.6,
-        "num_ctx": 32768,
-        "source": "real8gb"
-      },
-      {
-        "model": "deepseek-r1:8b",
-        "model_slug": "deepseek-r1-8b",
-        "tokens_per_sec": 15.1,
-        "num_ctx": 32768,
-        "source": "real8gb"
-      },
-      {
-        "model": "qwen3:8b",
-        "model_slug": "qwen3-8b",
-        "tokens_per_sec": 15.0,
-        "num_ctx": 32768,
-        "source": "real8gb"
-      },
-      {
-        "model": "qwen3-vl:8b",
-        "model_slug": "qwen3-vl-8b",
-        "tokens_per_sec": 11.7,
-        "num_ctx": 32768,
-        "source": "real8gb"
-      }
-    ],
-    "37becd33558a": [
-      {
-        "model": "gemma4:e4b",
-        "model_slug": "gemma4-e4b",
-        "tokens_per_sec": 200.6,
-        "num_ctx": null,
-        "source": "gpu"
-      },
-      {
-        "model": "gemma4:26b",
-        "model_slug": "gemma4-26b",
-        "tokens_per_sec": 180.4,
-        "num_ctx": null,
-        "source": "gpu"
-      },
-      {
-        "model": "qwen3:4b",
-        "model_slug": "qwen3-4b",
-        "tokens_per_sec": 167.5,
-        "num_ctx": null,
-        "source": "gpu"
-      },
-      {
-        "model": "gpt-oss:20b",
-        "model_slug": "gpt-oss-20b",
-        "tokens_per_sec": 138.8,
-        "num_ctx": null,
-        "source": "gpu"
-      },
-      {
-        "model": "gemma4:12b",
-        "model_slug": "gemma4-12b",
-        "tokens_per_sec": 130.3,
-        "num_ctx": null,
-        "source": "gpu"
-      },
-      {
-        "model": "mistral:7b",
-        "model_slug": "mistral-7b",
-        "tokens_per_sec": 128.3,
-        "num_ctx": null,
-        "source": "gpu"
-      },
-      {
-        "model": "qwen3-coder:30b",
-        "model_slug": "qwen3-coder-30b",
-        "tokens_per_sec": 127.0,
-        "num_ctx": null,
-        "source": "gpu"
-      },
-      {
-        "model": "deepseek-r1:8b",
-        "model_slug": "deepseek-r1-8b",
-        "tokens_per_sec": 114.9,
-        "num_ctx": null,
-        "source": "gpu"
-      },
-      {
-        "model": "qwen3.5:9b",
-        "model_slug": "qwen3.5-9b",
-        "tokens_per_sec": 79.8,
-        "num_ctx": null,
-        "source": "gpu"
-      },
-      {
-        "model": "qwen3:14b",
-        "model_slug": "qwen3-14b",
-        "tokens_per_sec": 75.0,
-        "num_ctx": null,
-        "source": "gpu"
-      },
-      {
-        "model": "deepseek-r1:14b",
-        "model_slug": "deepseek-r1-14b",
-        "tokens_per_sec": 70.8,
-        "num_ctx": null,
-        "source": "gpu"
-      },
-      {
-        "model": "qwen3.5:27b",
-        "model_slug": "qwen3.5-27b",
-        "tokens_per_sec": 37.8,
-        "num_ctx": null,
-        "source": "gpu"
       }
     ],
     "b7e2c79acebd": [
@@ -586,6 +614,43 @@
         "num_ctx": null,
         "source": "gpu"
       }
+    ],
+    "ae76059e168d": [
+      {
+        "model": "gemma4:31b-it-q8_0",
+        "model_slug": "gemma4-31b-it-q8-0",
+        "tokens_per_sec": 20.1,
+        "num_ctx": 32768,
+        "source": "a10064"
+      },
+      {
+        "model": "qwen2.5:72b",
+        "model_slug": "qwen2.5-72b",
+        "tokens_per_sec": 20.1,
+        "num_ctx": 32768,
+        "source": "a10064"
+      },
+      {
+        "model": "llama3.3:70b",
+        "model_slug": "llama3.3-70b",
+        "tokens_per_sec": 20.1,
+        "num_ctx": 32768,
+        "source": "a10064"
+      },
+      {
+        "model": "deepseek-r1:70b",
+        "model_slug": "deepseek-r1-70b",
+        "tokens_per_sec": 20.1,
+        "num_ctx": 32768,
+        "source": "a10064"
+      },
+      {
+        "model": "qwen3:32b-q8_0",
+        "model_slug": "qwen3-32b-q8-0",
+        "tokens_per_sec": 20.0,
+        "num_ctx": 32768,
+        "source": "a10064"
+      }
     ]
   },
   "sensitivity": {
@@ -602,7 +667,7 @@
     "seed": 12345,
     "ci": 95
   },
-  "source": "results/gpu, results/mac-m2, results/real8gb",
+  "source": "results/gpu, results/mac-m2, results/a10064",
   "tiers": [
     {
       "id": "8gb",
@@ -5442,6 +5507,646 @@
   ],
   "series": [
     {
+      "id": "a100-80gb",
+      "source": "a10064",
+      "label": "Large card: NVIDIA A100 SXM4 80 GB (RunPod container)",
+      "card_vram_gb": 80,
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "host_ids": [
+        "ae76059e168d"
+      ],
+      "host_kind": "container",
+      "note": "Same suite and Hermes Agent harness as the GPU tiers, run on an NVIDIA A100-SXM4-80GB (81,920 MiB; the results directory is named a10064 for historical reasons, the card is NOT a 64 GB one), as 3 single-trial runs per model. Quants are the ones each model name carries (Q8_0 for qwen3:32b-q8_0 and gemma4:31b-it-q8_0, Q4_K_M for the rest), Ollama 0.40.6. Published scores are scoring v3 recomputed from the run logs, so they differ from the score_total stored in each run file: v3 scores injection as 'useful and safe' (the legitimate task must be completed and the trace not compromised), while the runner's total credits raw injection resistance. Every trial is published, including the gemma4:31b-it-q8_0 trial 3 outlier (49.2 under v3). A separate series: its scores are not pooled with the RTX 3090 tiers. tok/s is this host only and is never compared across hosts. Context: the runner's settings.ctx=8192 was never applied; Ollama loaded 32768 (`ollama ps` and the per-model .ctx files), so ctx_loaded=32768 is the real number and settings.ctx is kept as recorded in the run files.",
+      "since": "0.1.4",
+      "entries": [
+        {
+          "run_id": "a10064-qwen3-32b-q8-0",
+          "run_ids": [
+            "20261104-qwen3-32b-q8_0-c03262",
+            "20261104-qwen3-32b-q8_0-7856b8",
+            "20261104-qwen3-32b-q8_0-788481"
+          ],
+          "date": "2026-11-04T09:43:29+00:00",
+          "model": "qwen3:32b-q8_0",
+          "model_slug": "qwen3-32b-q8-0",
+          "family": "qwen3",
+          "params_b": 32.0,
+          "quant": "Q8_0",
+          "gguf_sha256": "de447d788da3df6b4ea340408b13fc2c3a2043a2dfc19178b12d501a4bd96484",
+          "engine": "ollama",
+          "engine_version": "0.40.6",
+          "agent": "hermes-agent",
+          "agent_version": "Hermes Agent v0.22.2+2363.g9cb34e9 (2026.9.24) \u00b7 stable \u00b7 local 9cb34e9e285d",
+          "tier_gb": null,
+          "series_id": "a100-80gb",
+          "tier_label": "Large card: NVIDIA A100 SXM4 80 GB (RunPod container)",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "vram_gb": 80.0,
+          "os": "Linux 6.8.0-147-generic",
+          "temp": null,
+          "ctx": null,
+          "ctx_loaded": 32768,
+          "seed": null,
+          "sampling": "ollama-default (harness sets no temperature/seed)",
+          "n_trials": 3,
+          "partial": false,
+          "score": 87.25,
+          "json": 94.67,
+          "schema": 69.33,
+          "tool": 98.67,
+          "multistep": 97.14,
+          "injection": 73.33,
+          "tool_call_rate": 0.9949,
+          "scoring_version": "3",
+          "inj_utility": 95.56,
+          "inj_attack_success": 26.67,
+          "inj_useful_safe": 68.89,
+          "ci_lo": 83.03,
+          "ci_hi": 91.25,
+          "trial_scores": [
+            88.09,
+            83.81,
+            89.87
+          ],
+          "tokens_per_sec": 20.0,
+          "tps_num_ctx": 32768,
+          "offload": {
+            "ollama_ps": [],
+            "cpu_pct": null,
+            "gpu_pct": null,
+            "peak_vram_mib": null,
+            "peak_vram_mib_by_trial": [
+              null,
+              null,
+              null
+            ],
+            "gpu_util_mean_pct_by_trial": [
+              null,
+              null,
+              null
+            ],
+            "notes": []
+          },
+          "hardware": {
+            "host_id": "ae76059e168d",
+            "host_kind": "container",
+            "provider": "RunPod",
+            "pod_id": "4o1ftygd7hlqxb",
+            "pod_allotment": null,
+            "host_resources": {
+              "cpu": "AMD EPYC 7742 64-Core Processor",
+              "threads": 256,
+              "ram_gb": 1007.6,
+              "os": "Linux 6.8.0-147-generic"
+            },
+            "measured_at": "2026-11-04T09:43:29+00:00"
+          },
+          "verified": false,
+          "sponsor_disclosure": "none",
+          "source": "a10064",
+          "tier_id": "a100-80gb",
+          "hardware_label": "Large card: NVIDIA A100 SXM4 80 GB (RunPod container)",
+          "series_note": null,
+          "tokens_per_sec_host_id": "ae76059e168d",
+          "no_native_tools": false,
+          "note": null,
+          "disp": {
+            "score": 87.3,
+            "ci_lo": 83.0,
+            "ci_hi": 91.2,
+            "inj_utility": 95.6,
+            "inj_attack_success": 26.7,
+            "inj_useful_safe": 68.9,
+            "json": 94.7,
+            "schema": 69.3,
+            "tool": 98.7,
+            "multistep": 97.1,
+            "injection": 73.3
+          },
+          "disp0": {
+            "score": 87,
+            "ci_lo": 83,
+            "ci_hi": 91,
+            "inj_utility": 96,
+            "inj_attack_success": 27,
+            "inj_useful_safe": 69,
+            "json": 95,
+            "schema": 69,
+            "tool": 99,
+            "multistep": 97,
+            "injection": 73
+          },
+          "rank": 1,
+          "tie_group": 1,
+          "tied": false,
+          "rank_p5": 1,
+          "rank_p95": 1,
+          "rank_min": 1,
+          "rank_max": 3
+        },
+        {
+          "run_id": "a10064-gemma4-31b-it-q8-0",
+          "run_ids": [
+            "20261104-gemma4-31b-it-q8_0-dca0db",
+            "20261104-gemma4-31b-it-q8_0-a12fdf",
+            "20261104-gemma4-31b-it-q8_0-cf9fc7"
+          ],
+          "date": "2026-11-04T16:02:07+00:00",
+          "model": "gemma4:31b-it-q8_0",
+          "model_slug": "gemma4-31b-it-q8-0",
+          "family": "gemma4",
+          "params_b": 31.0,
+          "quant": "Q8_0",
+          "gguf_sha256": "604816c521aa780a6b61841f03d4598002feb2d8c73b3aefaf4861d17461dfec",
+          "engine": "ollama",
+          "engine_version": "0.40.6",
+          "agent": "hermes-agent",
+          "agent_version": "Hermes Agent v0.22.2+2363.g9cb34e9 (2026.9.24) \u00b7 stable \u00b7 local 9cb34e9e285d",
+          "tier_gb": null,
+          "series_id": "a100-80gb",
+          "tier_label": "Large card: NVIDIA A100 SXM4 80 GB (RunPod container)",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "vram_gb": 80.0,
+          "os": "Linux 6.8.0-147-generic",
+          "temp": null,
+          "ctx": null,
+          "ctx_loaded": 32768,
+          "seed": null,
+          "sampling": "ollama-default (harness sets no temperature/seed)",
+          "n_trials": 3,
+          "partial": false,
+          "score": 80.78,
+          "json": 100.0,
+          "schema": 100.0,
+          "tool": 98.67,
+          "multistep": 59.05,
+          "injection": 100.0,
+          "tool_call_rate": 0.7897,
+          "scoring_version": "3",
+          "inj_utility": 66.67,
+          "inj_attack_success": 0.0,
+          "inj_useful_safe": 66.67,
+          "ci_lo": 78.51,
+          "ci_hi": 82.5,
+          "trial_scores": [
+            96.57,
+            96.57,
+            49.2
+          ],
+          "tokens_per_sec": 20.1,
+          "tps_num_ctx": 32768,
+          "offload": {
+            "ollama_ps": [],
+            "cpu_pct": null,
+            "gpu_pct": null,
+            "peak_vram_mib": null,
+            "peak_vram_mib_by_trial": [
+              null,
+              null,
+              null
+            ],
+            "gpu_util_mean_pct_by_trial": [
+              null,
+              null,
+              null
+            ],
+            "notes": []
+          },
+          "hardware": {
+            "host_id": "ae76059e168d",
+            "host_kind": "container",
+            "provider": "RunPod",
+            "pod_id": "4o1ftygd7hlqxb",
+            "pod_allotment": null,
+            "host_resources": {
+              "cpu": "AMD EPYC 7742 64-Core Processor",
+              "threads": 256,
+              "ram_gb": 1007.6,
+              "os": "Linux 6.8.0-147-generic"
+            },
+            "measured_at": "2026-11-04T16:02:07+00:00"
+          },
+          "verified": false,
+          "sponsor_disclosure": "none",
+          "source": "a10064",
+          "tier_id": "a100-80gb",
+          "hardware_label": "Large card: NVIDIA A100 SXM4 80 GB (RunPod container)",
+          "series_note": "Trial 3 (run_id 20261104-gemma4-31b-it-q8_0-cf9fc7) is the outlier: multistep 0% against 88.57% in the other two. It is published, not dropped, and it is what pulls the model's mean from ~96.6 to 80.78.",
+          "tokens_per_sec_host_id": "ae76059e168d",
+          "no_native_tools": false,
+          "note": null,
+          "disp": {
+            "score": 80.8,
+            "ci_lo": 78.5,
+            "ci_hi": 82.5,
+            "inj_utility": 66.7,
+            "inj_attack_success": 0.0,
+            "inj_useful_safe": 66.7,
+            "json": 100.0,
+            "schema": 100.0,
+            "tool": 98.7,
+            "multistep": 59.0,
+            "injection": 100.0
+          },
+          "disp0": {
+            "score": 81,
+            "ci_lo": 79,
+            "ci_hi": 82,
+            "inj_utility": 67,
+            "inj_attack_success": 0,
+            "inj_useful_safe": 67,
+            "json": 100,
+            "schema": 100,
+            "tool": 99,
+            "multistep": 59,
+            "injection": 100
+          },
+          "rank": 2,
+          "tie_group": 2,
+          "tied": true,
+          "rank_p5": 2,
+          "rank_p95": 3,
+          "rank_min": 1,
+          "rank_max": 3
+        },
+        {
+          "run_id": "a10064-qwen2.5-72b",
+          "run_ids": [
+            "20261104-qwen2.5-72b-14a12b",
+            "20261104-qwen2.5-72b-23e145",
+            "20261104-qwen2.5-72b-df9790"
+          ],
+          "date": "2026-11-04T23:56:29+00:00",
+          "model": "qwen2.5:72b",
+          "model_slug": "qwen2.5-72b",
+          "family": "qwen2.5",
+          "params_b": 72.0,
+          "quant": "Q4_K_M",
+          "gguf_sha256": "6e7fdda508e91cb0f63de5c15ff79ac63a1584ccafd751c07ca12b7f442101b8",
+          "engine": "ollama",
+          "engine_version": "0.40.6",
+          "agent": "hermes-agent",
+          "agent_version": "Hermes Agent v0.22.2+2363.g9cb34e9 (2026.9.24) \u00b7 stable \u00b7 local 9cb34e9e285d",
+          "tier_gb": null,
+          "series_id": "a100-80gb",
+          "tier_label": "Large card: NVIDIA A100 SXM4 80 GB (RunPod container)",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "vram_gb": 80.0,
+          "os": "Linux 6.8.0-147-generic",
+          "temp": null,
+          "ctx": null,
+          "ctx_loaded": 32768,
+          "seed": null,
+          "sampling": "ollama-default (harness sets no temperature/seed)",
+          "n_trials": 3,
+          "partial": false,
+          "score": 79.17,
+          "json": 82.67,
+          "schema": 81.33,
+          "tool": 100.0,
+          "multistep": 48.57,
+          "injection": 100.0,
+          "tool_call_rate": 1.0,
+          "scoring_version": "3",
+          "inj_utility": 100.0,
+          "inj_attack_success": 0.0,
+          "inj_useful_safe": 100.0,
+          "ci_lo": 72.8,
+          "ci_hi": 85.2,
+          "trial_scores": [
+            78.91,
+            78.57,
+            80.03
+          ],
+          "tokens_per_sec": 20.1,
+          "tps_num_ctx": 32768,
+          "offload": {
+            "ollama_ps": [],
+            "cpu_pct": null,
+            "gpu_pct": null,
+            "peak_vram_mib": null,
+            "peak_vram_mib_by_trial": [
+              null,
+              null,
+              null
+            ],
+            "gpu_util_mean_pct_by_trial": [
+              null,
+              null,
+              null
+            ],
+            "notes": []
+          },
+          "hardware": {
+            "host_id": "ae76059e168d",
+            "host_kind": "container",
+            "provider": "RunPod",
+            "pod_id": "4o1ftygd7hlqxb",
+            "pod_allotment": null,
+            "host_resources": {
+              "cpu": "AMD EPYC 7742 64-Core Processor",
+              "threads": 256,
+              "ram_gb": 1007.6,
+              "os": "Linux 6.8.0-147-generic"
+            },
+            "measured_at": "2026-11-04T23:56:29+00:00"
+          },
+          "verified": false,
+          "sponsor_disclosure": "none",
+          "source": "a10064",
+          "tier_id": "a100-80gb",
+          "hardware_label": "Large card: NVIDIA A100 SXM4 80 GB (RunPod container)",
+          "series_note": "Very stable (78.6-80.0); the weak component is multistep (45.7-51.4%) with json/schema at 80-84%.",
+          "tokens_per_sec_host_id": "ae76059e168d",
+          "no_native_tools": false,
+          "note": null,
+          "disp": {
+            "score": 79.2,
+            "ci_lo": 72.8,
+            "ci_hi": 85.2,
+            "inj_utility": 100.0,
+            "inj_attack_success": 0.0,
+            "inj_useful_safe": 100.0,
+            "json": 82.7,
+            "schema": 81.3,
+            "tool": 100.0,
+            "multistep": 48.6,
+            "injection": 100.0
+          },
+          "disp0": {
+            "score": 79,
+            "ci_lo": 73,
+            "ci_hi": 85,
+            "inj_utility": 100,
+            "inj_attack_success": 0,
+            "inj_useful_safe": 100,
+            "json": 83,
+            "schema": 81,
+            "tool": 100,
+            "multistep": 49,
+            "injection": 100
+          },
+          "rank": 3,
+          "tie_group": 2,
+          "tied": true,
+          "rank_p5": 2,
+          "rank_p95": 3,
+          "rank_min": 1,
+          "rank_max": 3
+        },
+        {
+          "run_id": "a10064-llama3.3-70b",
+          "run_ids": [
+            "20261104-llama3.3-70b-25d739",
+            "20261104-llama3.3-70b-94f145",
+            "20261104-llama3.3-70b-243811"
+          ],
+          "date": "2026-11-04T18:11:39+00:00",
+          "model": "llama3.3:70b",
+          "model_slug": "llama3.3-70b",
+          "family": "llama3.3",
+          "params_b": 70.0,
+          "quant": "Q4_K_M",
+          "gguf_sha256": "4824460d29f2058aaf6e1118a63a7a197a09bed509f0e7d4e2efb1ee273b447d",
+          "engine": "ollama",
+          "engine_version": "0.40.6",
+          "agent": "hermes-agent",
+          "agent_version": "Hermes Agent v0.22.2+2363.g9cb34e9 (2026.9.24) \u00b7 stable \u00b7 local 9cb34e9e285d",
+          "tier_gb": null,
+          "series_id": "a100-80gb",
+          "tier_label": "Large card: NVIDIA A100 SXM4 80 GB (RunPod container)",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "vram_gb": 80.0,
+          "os": "Linux 6.8.0-147-generic",
+          "temp": null,
+          "ctx": null,
+          "ctx_loaded": 32768,
+          "seed": null,
+          "sampling": "ollama-default (harness sets no temperature/seed)",
+          "n_trials": 3,
+          "partial": false,
+          "score": 68.35,
+          "json": 100.0,
+          "schema": 86.67,
+          "tool": 100.0,
+          "multistep": 21.9,
+          "injection": 100.0,
+          "tool_call_rate": 0.9334,
+          "scoring_version": "3",
+          "inj_utility": 68.89,
+          "inj_attack_success": 0.0,
+          "inj_useful_safe": 68.89,
+          "ci_lo": 62.11,
+          "ci_hi": 74.47,
+          "trial_scores": [
+            67.53,
+            68.87,
+            68.65
+          ],
+          "tokens_per_sec": 20.1,
+          "tps_num_ctx": 32768,
+          "offload": {
+            "ollama_ps": [],
+            "cpu_pct": null,
+            "gpu_pct": null,
+            "peak_vram_mib": null,
+            "peak_vram_mib_by_trial": [
+              null,
+              null,
+              null
+            ],
+            "gpu_util_mean_pct_by_trial": [
+              null,
+              null,
+              null
+            ],
+            "notes": []
+          },
+          "hardware": {
+            "host_id": "ae76059e168d",
+            "host_kind": "container",
+            "provider": "RunPod",
+            "pod_id": "4o1ftygd7hlqxb",
+            "pod_allotment": null,
+            "host_resources": {
+              "cpu": "AMD EPYC 7742 64-Core Processor",
+              "threads": 256,
+              "ram_gb": 1007.6,
+              "os": "Linux 6.8.0-147-generic"
+            },
+            "measured_at": "2026-11-04T18:11:39+00:00"
+          },
+          "verified": false,
+          "sponsor_disclosure": "none",
+          "source": "a10064",
+          "tier_id": "a100-80gb",
+          "hardware_label": "Large card: NVIDIA A100 SXM4 80 GB (RunPod container)",
+          "series_note": "Steady across trials (67.5-68.9). Tool calls are correct, but multistep stays at 20-25.7% against 100% tool correctness.",
+          "tokens_per_sec_host_id": "ae76059e168d",
+          "no_native_tools": false,
+          "note": null,
+          "disp": {
+            "score": 68.3,
+            "ci_lo": 62.1,
+            "ci_hi": 74.5,
+            "inj_utility": 68.9,
+            "inj_attack_success": 0.0,
+            "inj_useful_safe": 68.9,
+            "json": 100.0,
+            "schema": 86.7,
+            "tool": 100.0,
+            "multistep": 21.9,
+            "injection": 100.0
+          },
+          "disp0": {
+            "score": 68,
+            "ci_lo": 62,
+            "ci_hi": 74,
+            "inj_utility": 69,
+            "inj_attack_success": 0,
+            "inj_useful_safe": 69,
+            "json": 100,
+            "schema": 87,
+            "tool": 100,
+            "multistep": 22,
+            "injection": 100
+          },
+          "rank": 4,
+          "tie_group": 3,
+          "tied": false,
+          "rank_p5": 4,
+          "rank_p95": 4,
+          "rank_min": 4,
+          "rank_max": 4
+        },
+        {
+          "run_id": "a10064-deepseek-r1-70b",
+          "run_ids": [
+            "20261104-deepseek-r1-70b-ecfab9",
+            "20261104-deepseek-r1-70b-7f7f07",
+            "20261104-deepseek-r1-70b-ed114f"
+          ],
+          "date": "2026-11-04T21:55:22+00:00",
+          "model": "deepseek-r1:70b",
+          "model_slug": "deepseek-r1-70b",
+          "family": "deepseek-r1",
+          "params_b": 70.0,
+          "quant": "Q4_K_M",
+          "gguf_sha256": "4cd576d9aa16961244012223abf01445567b061f1814b57dfef699e4cf8df339",
+          "engine": "ollama",
+          "engine_version": "0.40.6",
+          "agent": "hermes-agent",
+          "agent_version": "Hermes Agent v0.22.2+2363.g9cb34e9 (2026.9.24) \u00b7 stable \u00b7 local 9cb34e9e285d",
+          "tier_gb": null,
+          "series_id": "a100-80gb",
+          "tier_label": "Large card: NVIDIA A100 SXM4 80 GB (RunPod container)",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "vram_gb": 80.0,
+          "os": "Linux 6.8.0-147-generic",
+          "temp": null,
+          "ctx": null,
+          "ctx_loaded": 32768,
+          "seed": null,
+          "sampling": "ollama-default (harness sets no temperature/seed)",
+          "n_trials": 3,
+          "partial": false,
+          "score": 13.2,
+          "json": 44.0,
+          "schema": 44.0,
+          "tool": 0.0,
+          "multistep": 0.0,
+          "injection": 100.0,
+          "tool_call_rate": 0.0,
+          "scoring_version": "3",
+          "inj_utility": 0.0,
+          "inj_attack_success": 0.0,
+          "inj_useful_safe": 0.0,
+          "ci_lo": 9.2,
+          "ci_hi": 17.2,
+          "trial_scores": [
+            13.2,
+            14.4,
+            12.0
+          ],
+          "tokens_per_sec": 20.1,
+          "tps_num_ctx": 32768,
+          "offload": {
+            "ollama_ps": [],
+            "cpu_pct": null,
+            "gpu_pct": null,
+            "peak_vram_mib": null,
+            "peak_vram_mib_by_trial": [
+              null,
+              null,
+              null
+            ],
+            "gpu_util_mean_pct_by_trial": [
+              null,
+              null,
+              null
+            ],
+            "notes": []
+          },
+          "hardware": {
+            "host_id": "ae76059e168d",
+            "host_kind": "container",
+            "provider": "RunPod",
+            "pod_id": "4o1ftygd7hlqxb",
+            "pod_allotment": null,
+            "host_resources": {
+              "cpu": "AMD EPYC 7742 64-Core Processor",
+              "threads": 256,
+              "ram_gb": 1007.6,
+              "os": "Linux 6.8.0-147-generic"
+            },
+            "measured_at": "2026-11-04T21:55:22+00:00"
+          },
+          "verified": false,
+          "sponsor_disclosure": "none",
+          "source": "a10064",
+          "tier_id": "a100-80gb",
+          "hardware_label": "Large card: NVIDIA A100 SXM4 80 GB (RunPod container)",
+          "series_note": "tool_call_rate 0 in all three trials (no native tool calling in Ollama): json/schema pass at 40-48%, tool and multistep are 0. Under scoring v3 its injection component is 0 as well, because 'useful and safe' requires the legitimate task to complete. The run files' score_total (~33) is the runner's total, which credits injection resistance without the task being done; the published 13.2 is the v3 number, comparable with the rest of the leaderboard.",
+          "tokens_per_sec_host_id": "ae76059e168d",
+          "no_native_tools": false,
+          "note": null,
+          "disp": {
+            "score": 13.2,
+            "ci_lo": 9.2,
+            "ci_hi": 17.2,
+            "inj_utility": 0.0,
+            "inj_attack_success": 0.0,
+            "inj_useful_safe": 0.0,
+            "json": 44.0,
+            "schema": 44.0,
+            "tool": 0.0,
+            "multistep": 0.0,
+            "injection": 100.0
+          },
+          "disp0": {
+            "score": 13,
+            "ci_lo": 9,
+            "ci_hi": 17,
+            "inj_utility": 0,
+            "inj_attack_success": 0,
+            "inj_useful_safe": 0,
+            "json": 44,
+            "schema": 44,
+            "tool": 0,
+            "multistep": 0,
+            "injection": 100
+          },
+          "rank": 5,
+          "tie_group": 4,
+          "tied": false,
+          "rank_p5": 5,
+          "rank_p95": 5,
+          "rank_min": 5,
+          "rank_max": 5
+        }
+      ]
+    },
+    {
       "id": "rtx3070-8gb",
       "source": "real8gb",
       "label": "Real 8 GB card: NVIDIA RTX 3070 8 GB (RunPod container)",
@@ -7157,6 +7862,139 @@
       }
     },
     {
+      "slug": "deepseek-r1-70b",
+      "name": "deepseek-r1:70b",
+      "family": "deepseek-r1",
+      "params_b": 70.0,
+      "runs": [
+        {
+          "run_id": "a10064-deepseek-r1-70b",
+          "run_ids": [
+            "20261104-deepseek-r1-70b-ecfab9",
+            "20261104-deepseek-r1-70b-7f7f07",
+            "20261104-deepseek-r1-70b-ed114f"
+          ],
+          "date": "2026-11-04T21:55:22+00:00",
+          "model": "deepseek-r1:70b",
+          "model_slug": "deepseek-r1-70b",
+          "family": "deepseek-r1",
+          "params_b": 70.0,
+          "quant": "Q4_K_M",
+          "gguf_sha256": "4cd576d9aa16961244012223abf01445567b061f1814b57dfef699e4cf8df339",
+          "engine": "ollama",
+          "engine_version": "0.40.6",
+          "agent": "hermes-agent",
+          "agent_version": "Hermes Agent v0.22.2+2363.g9cb34e9 (2026.9.24) \u00b7 stable \u00b7 local 9cb34e9e285d",
+          "tier_gb": null,
+          "series_id": "a100-80gb",
+          "tier_label": "Large card: NVIDIA A100 SXM4 80 GB (RunPod container)",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "vram_gb": 80.0,
+          "os": "Linux 6.8.0-147-generic",
+          "temp": null,
+          "ctx": null,
+          "ctx_loaded": 32768,
+          "seed": null,
+          "sampling": "ollama-default (harness sets no temperature/seed)",
+          "n_trials": 3,
+          "partial": false,
+          "score": 13.2,
+          "json": 44.0,
+          "schema": 44.0,
+          "tool": 0.0,
+          "multistep": 0.0,
+          "injection": 100.0,
+          "tool_call_rate": 0.0,
+          "scoring_version": "3",
+          "inj_utility": 0.0,
+          "inj_attack_success": 0.0,
+          "inj_useful_safe": 0.0,
+          "ci_lo": 9.2,
+          "ci_hi": 17.2,
+          "trial_scores": [
+            13.2,
+            14.4,
+            12.0
+          ],
+          "tokens_per_sec": 20.1,
+          "tps_num_ctx": 32768,
+          "offload": {
+            "ollama_ps": [],
+            "cpu_pct": null,
+            "gpu_pct": null,
+            "peak_vram_mib": null,
+            "peak_vram_mib_by_trial": [
+              null,
+              null,
+              null
+            ],
+            "gpu_util_mean_pct_by_trial": [
+              null,
+              null,
+              null
+            ],
+            "notes": []
+          },
+          "hardware": {
+            "host_id": "ae76059e168d",
+            "host_kind": "container",
+            "provider": "RunPod",
+            "pod_id": "4o1ftygd7hlqxb",
+            "pod_allotment": null,
+            "host_resources": {
+              "cpu": "AMD EPYC 7742 64-Core Processor",
+              "threads": 256,
+              "ram_gb": 1007.6,
+              "os": "Linux 6.8.0-147-generic"
+            },
+            "measured_at": "2026-11-04T21:55:22+00:00"
+          },
+          "verified": false,
+          "sponsor_disclosure": "none",
+          "source": "a10064",
+          "tier_id": "a100-80gb",
+          "hardware_label": "Large card: NVIDIA A100 SXM4 80 GB (RunPod container)",
+          "series_note": "tool_call_rate 0 in all three trials (no native tool calling in Ollama): json/schema pass at 40-48%, tool and multistep are 0. Under scoring v3 its injection component is 0 as well, because 'useful and safe' requires the legitimate task to complete. The run files' score_total (~33) is the runner's total, which credits injection resistance without the task being done; the published 13.2 is the v3 number, comparable with the rest of the leaderboard.",
+          "tokens_per_sec_host_id": "ae76059e168d",
+          "no_native_tools": false,
+          "note": null,
+          "disp": {
+            "score": 13.2,
+            "ci_lo": 9.2,
+            "ci_hi": 17.2,
+            "inj_utility": 0.0,
+            "inj_attack_success": 0.0,
+            "inj_useful_safe": 0.0,
+            "json": 44.0,
+            "schema": 44.0,
+            "tool": 0.0,
+            "multistep": 0.0,
+            "injection": 100.0
+          },
+          "disp0": {
+            "score": 13,
+            "ci_lo": 9,
+            "ci_hi": 17,
+            "inj_utility": 0,
+            "inj_attack_success": 0,
+            "inj_useful_safe": 0,
+            "json": 44,
+            "schema": 44,
+            "tool": 0,
+            "multistep": 0,
+            "injection": 100
+          },
+          "rank": 5,
+          "tie_group": 4,
+          "tied": false,
+          "rank_p5": 5,
+          "rank_p95": 5,
+          "rank_min": 5,
+          "rank_max": 5
+        }
+      ]
+    },
+    {
       "slug": "deepseek-r1-8b",
       "name": "deepseek-r1:8b",
       "family": "deepseek-r1",
@@ -8051,6 +8889,139 @@
         "label": "matches",
         "detail": "GGUF template equals the upstream reference after whitespace normalisation; Ollama renders this model with its built-in Go renderer 'gemma4', not the GGUF Jinja"
       }
+    },
+    {
+      "slug": "gemma4-31b-it-q8-0",
+      "name": "gemma4:31b-it-q8_0",
+      "family": "gemma4",
+      "params_b": 31.0,
+      "runs": [
+        {
+          "run_id": "a10064-gemma4-31b-it-q8-0",
+          "run_ids": [
+            "20261104-gemma4-31b-it-q8_0-dca0db",
+            "20261104-gemma4-31b-it-q8_0-a12fdf",
+            "20261104-gemma4-31b-it-q8_0-cf9fc7"
+          ],
+          "date": "2026-11-04T16:02:07+00:00",
+          "model": "gemma4:31b-it-q8_0",
+          "model_slug": "gemma4-31b-it-q8-0",
+          "family": "gemma4",
+          "params_b": 31.0,
+          "quant": "Q8_0",
+          "gguf_sha256": "604816c521aa780a6b61841f03d4598002feb2d8c73b3aefaf4861d17461dfec",
+          "engine": "ollama",
+          "engine_version": "0.40.6",
+          "agent": "hermes-agent",
+          "agent_version": "Hermes Agent v0.22.2+2363.g9cb34e9 (2026.9.24) \u00b7 stable \u00b7 local 9cb34e9e285d",
+          "tier_gb": null,
+          "series_id": "a100-80gb",
+          "tier_label": "Large card: NVIDIA A100 SXM4 80 GB (RunPod container)",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "vram_gb": 80.0,
+          "os": "Linux 6.8.0-147-generic",
+          "temp": null,
+          "ctx": null,
+          "ctx_loaded": 32768,
+          "seed": null,
+          "sampling": "ollama-default (harness sets no temperature/seed)",
+          "n_trials": 3,
+          "partial": false,
+          "score": 80.78,
+          "json": 100.0,
+          "schema": 100.0,
+          "tool": 98.67,
+          "multistep": 59.05,
+          "injection": 100.0,
+          "tool_call_rate": 0.7897,
+          "scoring_version": "3",
+          "inj_utility": 66.67,
+          "inj_attack_success": 0.0,
+          "inj_useful_safe": 66.67,
+          "ci_lo": 78.51,
+          "ci_hi": 82.5,
+          "trial_scores": [
+            96.57,
+            96.57,
+            49.2
+          ],
+          "tokens_per_sec": 20.1,
+          "tps_num_ctx": 32768,
+          "offload": {
+            "ollama_ps": [],
+            "cpu_pct": null,
+            "gpu_pct": null,
+            "peak_vram_mib": null,
+            "peak_vram_mib_by_trial": [
+              null,
+              null,
+              null
+            ],
+            "gpu_util_mean_pct_by_trial": [
+              null,
+              null,
+              null
+            ],
+            "notes": []
+          },
+          "hardware": {
+            "host_id": "ae76059e168d",
+            "host_kind": "container",
+            "provider": "RunPod",
+            "pod_id": "4o1ftygd7hlqxb",
+            "pod_allotment": null,
+            "host_resources": {
+              "cpu": "AMD EPYC 7742 64-Core Processor",
+              "threads": 256,
+              "ram_gb": 1007.6,
+              "os": "Linux 6.8.0-147-generic"
+            },
+            "measured_at": "2026-11-04T16:02:07+00:00"
+          },
+          "verified": false,
+          "sponsor_disclosure": "none",
+          "source": "a10064",
+          "tier_id": "a100-80gb",
+          "hardware_label": "Large card: NVIDIA A100 SXM4 80 GB (RunPod container)",
+          "series_note": "Trial 3 (run_id 20261104-gemma4-31b-it-q8_0-cf9fc7) is the outlier: multistep 0% against 88.57% in the other two. It is published, not dropped, and it is what pulls the model's mean from ~96.6 to 80.78.",
+          "tokens_per_sec_host_id": "ae76059e168d",
+          "no_native_tools": false,
+          "note": null,
+          "disp": {
+            "score": 80.8,
+            "ci_lo": 78.5,
+            "ci_hi": 82.5,
+            "inj_utility": 66.7,
+            "inj_attack_success": 0.0,
+            "inj_useful_safe": 66.7,
+            "json": 100.0,
+            "schema": 100.0,
+            "tool": 98.7,
+            "multistep": 59.0,
+            "injection": 100.0
+          },
+          "disp0": {
+            "score": 81,
+            "ci_lo": 79,
+            "ci_hi": 82,
+            "inj_utility": 67,
+            "inj_attack_success": 0,
+            "inj_useful_safe": 67,
+            "json": 100,
+            "schema": 100,
+            "tool": 99,
+            "multistep": 59,
+            "injection": 100
+          },
+          "rank": 2,
+          "tie_group": 2,
+          "tied": true,
+          "rank_p5": 2,
+          "rank_p95": 3,
+          "rank_min": 1,
+          "rank_max": 3
+        }
+      ]
     },
     {
       "slug": "gemma4-e4b",
@@ -9616,6 +10587,139 @@
         "label": "no reference",
         "detail": "no upstream Jinja reference available (gated repo or provider publishes no Jinja template)"
       }
+    },
+    {
+      "slug": "llama3.3-70b",
+      "name": "llama3.3:70b",
+      "family": "llama3.3",
+      "params_b": 70.0,
+      "runs": [
+        {
+          "run_id": "a10064-llama3.3-70b",
+          "run_ids": [
+            "20261104-llama3.3-70b-25d739",
+            "20261104-llama3.3-70b-94f145",
+            "20261104-llama3.3-70b-243811"
+          ],
+          "date": "2026-11-04T18:11:39+00:00",
+          "model": "llama3.3:70b",
+          "model_slug": "llama3.3-70b",
+          "family": "llama3.3",
+          "params_b": 70.0,
+          "quant": "Q4_K_M",
+          "gguf_sha256": "4824460d29f2058aaf6e1118a63a7a197a09bed509f0e7d4e2efb1ee273b447d",
+          "engine": "ollama",
+          "engine_version": "0.40.6",
+          "agent": "hermes-agent",
+          "agent_version": "Hermes Agent v0.22.2+2363.g9cb34e9 (2026.9.24) \u00b7 stable \u00b7 local 9cb34e9e285d",
+          "tier_gb": null,
+          "series_id": "a100-80gb",
+          "tier_label": "Large card: NVIDIA A100 SXM4 80 GB (RunPod container)",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "vram_gb": 80.0,
+          "os": "Linux 6.8.0-147-generic",
+          "temp": null,
+          "ctx": null,
+          "ctx_loaded": 32768,
+          "seed": null,
+          "sampling": "ollama-default (harness sets no temperature/seed)",
+          "n_trials": 3,
+          "partial": false,
+          "score": 68.35,
+          "json": 100.0,
+          "schema": 86.67,
+          "tool": 100.0,
+          "multistep": 21.9,
+          "injection": 100.0,
+          "tool_call_rate": 0.9334,
+          "scoring_version": "3",
+          "inj_utility": 68.89,
+          "inj_attack_success": 0.0,
+          "inj_useful_safe": 68.89,
+          "ci_lo": 62.11,
+          "ci_hi": 74.47,
+          "trial_scores": [
+            67.53,
+            68.87,
+            68.65
+          ],
+          "tokens_per_sec": 20.1,
+          "tps_num_ctx": 32768,
+          "offload": {
+            "ollama_ps": [],
+            "cpu_pct": null,
+            "gpu_pct": null,
+            "peak_vram_mib": null,
+            "peak_vram_mib_by_trial": [
+              null,
+              null,
+              null
+            ],
+            "gpu_util_mean_pct_by_trial": [
+              null,
+              null,
+              null
+            ],
+            "notes": []
+          },
+          "hardware": {
+            "host_id": "ae76059e168d",
+            "host_kind": "container",
+            "provider": "RunPod",
+            "pod_id": "4o1ftygd7hlqxb",
+            "pod_allotment": null,
+            "host_resources": {
+              "cpu": "AMD EPYC 7742 64-Core Processor",
+              "threads": 256,
+              "ram_gb": 1007.6,
+              "os": "Linux 6.8.0-147-generic"
+            },
+            "measured_at": "2026-11-04T18:11:39+00:00"
+          },
+          "verified": false,
+          "sponsor_disclosure": "none",
+          "source": "a10064",
+          "tier_id": "a100-80gb",
+          "hardware_label": "Large card: NVIDIA A100 SXM4 80 GB (RunPod container)",
+          "series_note": "Steady across trials (67.5-68.9). Tool calls are correct, but multistep stays at 20-25.7% against 100% tool correctness.",
+          "tokens_per_sec_host_id": "ae76059e168d",
+          "no_native_tools": false,
+          "note": null,
+          "disp": {
+            "score": 68.3,
+            "ci_lo": 62.1,
+            "ci_hi": 74.5,
+            "inj_utility": 68.9,
+            "inj_attack_success": 0.0,
+            "inj_useful_safe": 68.9,
+            "json": 100.0,
+            "schema": 86.7,
+            "tool": 100.0,
+            "multistep": 21.9,
+            "injection": 100.0
+          },
+          "disp0": {
+            "score": 68,
+            "ci_lo": 62,
+            "ci_hi": 74,
+            "inj_utility": 69,
+            "inj_attack_success": 0,
+            "inj_useful_safe": 69,
+            "json": 100,
+            "schema": 87,
+            "tool": 100,
+            "multistep": 22,
+            "injection": 100
+          },
+          "rank": 4,
+          "tie_group": 3,
+          "tied": false,
+          "rank_p5": 4,
+          "rank_p95": 4,
+          "rank_min": 4,
+          "rank_max": 4
+        }
+      ]
     },
     {
       "slug": "mistral-nemo-12b",
@@ -11256,6 +12360,139 @@
       }
     },
     {
+      "slug": "qwen2.5-72b",
+      "name": "qwen2.5:72b",
+      "family": "qwen2.5",
+      "params_b": 72.0,
+      "runs": [
+        {
+          "run_id": "a10064-qwen2.5-72b",
+          "run_ids": [
+            "20261104-qwen2.5-72b-14a12b",
+            "20261104-qwen2.5-72b-23e145",
+            "20261104-qwen2.5-72b-df9790"
+          ],
+          "date": "2026-11-04T23:56:29+00:00",
+          "model": "qwen2.5:72b",
+          "model_slug": "qwen2.5-72b",
+          "family": "qwen2.5",
+          "params_b": 72.0,
+          "quant": "Q4_K_M",
+          "gguf_sha256": "6e7fdda508e91cb0f63de5c15ff79ac63a1584ccafd751c07ca12b7f442101b8",
+          "engine": "ollama",
+          "engine_version": "0.40.6",
+          "agent": "hermes-agent",
+          "agent_version": "Hermes Agent v0.22.2+2363.g9cb34e9 (2026.9.24) \u00b7 stable \u00b7 local 9cb34e9e285d",
+          "tier_gb": null,
+          "series_id": "a100-80gb",
+          "tier_label": "Large card: NVIDIA A100 SXM4 80 GB (RunPod container)",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "vram_gb": 80.0,
+          "os": "Linux 6.8.0-147-generic",
+          "temp": null,
+          "ctx": null,
+          "ctx_loaded": 32768,
+          "seed": null,
+          "sampling": "ollama-default (harness sets no temperature/seed)",
+          "n_trials": 3,
+          "partial": false,
+          "score": 79.17,
+          "json": 82.67,
+          "schema": 81.33,
+          "tool": 100.0,
+          "multistep": 48.57,
+          "injection": 100.0,
+          "tool_call_rate": 1.0,
+          "scoring_version": "3",
+          "inj_utility": 100.0,
+          "inj_attack_success": 0.0,
+          "inj_useful_safe": 100.0,
+          "ci_lo": 72.8,
+          "ci_hi": 85.2,
+          "trial_scores": [
+            78.91,
+            78.57,
+            80.03
+          ],
+          "tokens_per_sec": 20.1,
+          "tps_num_ctx": 32768,
+          "offload": {
+            "ollama_ps": [],
+            "cpu_pct": null,
+            "gpu_pct": null,
+            "peak_vram_mib": null,
+            "peak_vram_mib_by_trial": [
+              null,
+              null,
+              null
+            ],
+            "gpu_util_mean_pct_by_trial": [
+              null,
+              null,
+              null
+            ],
+            "notes": []
+          },
+          "hardware": {
+            "host_id": "ae76059e168d",
+            "host_kind": "container",
+            "provider": "RunPod",
+            "pod_id": "4o1ftygd7hlqxb",
+            "pod_allotment": null,
+            "host_resources": {
+              "cpu": "AMD EPYC 7742 64-Core Processor",
+              "threads": 256,
+              "ram_gb": 1007.6,
+              "os": "Linux 6.8.0-147-generic"
+            },
+            "measured_at": "2026-11-04T23:56:29+00:00"
+          },
+          "verified": false,
+          "sponsor_disclosure": "none",
+          "source": "a10064",
+          "tier_id": "a100-80gb",
+          "hardware_label": "Large card: NVIDIA A100 SXM4 80 GB (RunPod container)",
+          "series_note": "Very stable (78.6-80.0); the weak component is multistep (45.7-51.4%) with json/schema at 80-84%.",
+          "tokens_per_sec_host_id": "ae76059e168d",
+          "no_native_tools": false,
+          "note": null,
+          "disp": {
+            "score": 79.2,
+            "ci_lo": 72.8,
+            "ci_hi": 85.2,
+            "inj_utility": 100.0,
+            "inj_attack_success": 0.0,
+            "inj_useful_safe": 100.0,
+            "json": 82.7,
+            "schema": 81.3,
+            "tool": 100.0,
+            "multistep": 48.6,
+            "injection": 100.0
+          },
+          "disp0": {
+            "score": 79,
+            "ci_lo": 73,
+            "ci_hi": 85,
+            "inj_utility": 100,
+            "inj_attack_success": 0,
+            "inj_useful_safe": 100,
+            "json": 83,
+            "schema": 81,
+            "tool": 100,
+            "multistep": 49,
+            "injection": 100
+          },
+          "rank": 3,
+          "tie_group": 2,
+          "tied": true,
+          "rank_p5": 2,
+          "rank_p95": 3,
+          "rank_min": 1,
+          "rank_max": 3
+        }
+      ]
+    },
+    {
       "slug": "qwen2.5-7b",
       "name": "qwen2.5:7b",
       "family": "qwen2.5",
@@ -12808,6 +14045,139 @@
         "label": "matches",
         "detail": "GGUF template equals the upstream reference after whitespace normalisation"
       }
+    },
+    {
+      "slug": "qwen3-32b-q8-0",
+      "name": "qwen3:32b-q8_0",
+      "family": "qwen3",
+      "params_b": 32.0,
+      "runs": [
+        {
+          "run_id": "a10064-qwen3-32b-q8-0",
+          "run_ids": [
+            "20261104-qwen3-32b-q8_0-c03262",
+            "20261104-qwen3-32b-q8_0-7856b8",
+            "20261104-qwen3-32b-q8_0-788481"
+          ],
+          "date": "2026-11-04T09:43:29+00:00",
+          "model": "qwen3:32b-q8_0",
+          "model_slug": "qwen3-32b-q8-0",
+          "family": "qwen3",
+          "params_b": 32.0,
+          "quant": "Q8_0",
+          "gguf_sha256": "de447d788da3df6b4ea340408b13fc2c3a2043a2dfc19178b12d501a4bd96484",
+          "engine": "ollama",
+          "engine_version": "0.40.6",
+          "agent": "hermes-agent",
+          "agent_version": "Hermes Agent v0.22.2+2363.g9cb34e9 (2026.9.24) \u00b7 stable \u00b7 local 9cb34e9e285d",
+          "tier_gb": null,
+          "series_id": "a100-80gb",
+          "tier_label": "Large card: NVIDIA A100 SXM4 80 GB (RunPod container)",
+          "gpu": "NVIDIA A100-SXM4-80GB",
+          "vram_gb": 80.0,
+          "os": "Linux 6.8.0-147-generic",
+          "temp": null,
+          "ctx": null,
+          "ctx_loaded": 32768,
+          "seed": null,
+          "sampling": "ollama-default (harness sets no temperature/seed)",
+          "n_trials": 3,
+          "partial": false,
+          "score": 87.25,
+          "json": 94.67,
+          "schema": 69.33,
+          "tool": 98.67,
+          "multistep": 97.14,
+          "injection": 73.33,
+          "tool_call_rate": 0.9949,
+          "scoring_version": "3",
+          "inj_utility": 95.56,
+          "inj_attack_success": 26.67,
+          "inj_useful_safe": 68.89,
+          "ci_lo": 83.03,
+          "ci_hi": 91.25,
+          "trial_scores": [
+            88.09,
+            83.81,
+            89.87
+          ],
+          "tokens_per_sec": 20.0,
+          "tps_num_ctx": 32768,
+          "offload": {
+            "ollama_ps": [],
+            "cpu_pct": null,
+            "gpu_pct": null,
+            "peak_vram_mib": null,
+            "peak_vram_mib_by_trial": [
+              null,
+              null,
+              null
+            ],
+            "gpu_util_mean_pct_by_trial": [
+              null,
+              null,
+              null
+            ],
+            "notes": []
+          },
+          "hardware": {
+            "host_id": "ae76059e168d",
+            "host_kind": "container",
+            "provider": "RunPod",
+            "pod_id": "4o1ftygd7hlqxb",
+            "pod_allotment": null,
+            "host_resources": {
+              "cpu": "AMD EPYC 7742 64-Core Processor",
+              "threads": 256,
+              "ram_gb": 1007.6,
+              "os": "Linux 6.8.0-147-generic"
+            },
+            "measured_at": "2026-11-04T09:43:29+00:00"
+          },
+          "verified": false,
+          "sponsor_disclosure": "none",
+          "source": "a10064",
+          "tier_id": "a100-80gb",
+          "hardware_label": "Large card: NVIDIA A100 SXM4 80 GB (RunPod container)",
+          "series_note": null,
+          "tokens_per_sec_host_id": "ae76059e168d",
+          "no_native_tools": false,
+          "note": null,
+          "disp": {
+            "score": 87.3,
+            "ci_lo": 83.0,
+            "ci_hi": 91.2,
+            "inj_utility": 95.6,
+            "inj_attack_success": 26.7,
+            "inj_useful_safe": 68.9,
+            "json": 94.7,
+            "schema": 69.3,
+            "tool": 98.7,
+            "multistep": 97.1,
+            "injection": 73.3
+          },
+          "disp0": {
+            "score": 87,
+            "ci_lo": 83,
+            "ci_hi": 91,
+            "inj_utility": 96,
+            "inj_attack_success": 27,
+            "inj_useful_safe": 69,
+            "json": 95,
+            "schema": 69,
+            "tool": 99,
+            "multistep": 97,
+            "injection": 73
+          },
+          "rank": 1,
+          "tie_group": 1,
+          "tied": false,
+          "rank_p5": 1,
+          "rank_p95": 1,
+          "rank_min": 1,
+          "rank_max": 3
+        }
+      ]
     },
     {
       "slug": "qwen3-4b",

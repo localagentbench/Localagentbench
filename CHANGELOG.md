@@ -4,6 +4,35 @@ What changed in each results and scoring version of Local Agent Bench. The READM
 history lives here. Any score or ranking change gets a version bump, and earlier values stay in the data (fields
 such as `score_v21`/`rank_v21`, `prev_tier_gb`/`prev_rank`, and `prior` blocks).
 
+## Results v0.1.4 (2026-11-09): A100 80 GB series
+
+No task, scoring, tier, score or rank of any previously published run changed: the four tiers and the 29 RTX 3090 /
+Apple M2 / 3070 models are byte-identical to v0.1.3, and `suite_version` only moves because a new series was added.
+
+- **New series `a100-80gb`** (`results/a10064/`, top-level `series` in `data/leaderboard.json`): five models run on an
+  **NVIDIA A100-SXM4-80GB** (81,920 MiB) in a RunPod container — host `ae76059e168d`, pod `4o1ftygd7hlqxb`,
+  measured 2026-11-04, Ollama 0.40.6. The results directory is named `a10064` for historical reasons; **the card is an
+  80 GB card, not a 64 GB one**, and the data says so (`card_vram_gb: 80`, `hardware.gpu`).
+  - `qwen3:32b-q8_0` (Q8_0) 87.25 · `gemma4:31b-it-q8_0` (Q8_0) 80.78 · `qwen2.5:72b` (Q4_K_M) 79.17 ·
+    `llama3.3:70b` (Q4_K_M) 68.35 · `deepseek-r1:70b` (Q4_K_M) 13.20.
+  - 3 single-trial runs per model, all five published with their three `run_id`s; no trial dropped.
+  - The series is ranked on its own and never pooled with the RTX 3090 tiers. tok/s is this host only
+    (`tokens_per_sec_host_id = ae76059e168d`) and is not comparable across hosts.
+- **The gemma4:31b-it-q8_0 outlier is published.** Trial 3 (`20261104-gemma4-31b-it-q8_0-cf9fc7`) scored a 0% on
+  multistep against 88.57% in the other two; it pulls the model from ~96.6 to 80.78 and stays in the data.
+- **Published scores are v3 recomputed from the `.log.jsonl` traces**, so they differ from the `score_total` stored in
+  each run file (the runner's own total): v3 credits injection only as *useful and safe*. The gap is large exactly where
+  it matters — `deepseek-r1:70b` reads ~33 in its run files and 13.20 under v3, because it never calls a tool, so the
+  legitimate task is never completed; `gemma4` trial 3 reads 69.2 and 49.2. Per-model notes are in
+  `scripts/overrides.json` (`series_notes.a10064`) and travel with each entry as `series_note`.
+- **Context metadata: reviewed, not changed.** Every run file records `settings.ctx: 8192` — the runner's `--ctx` flag,
+  which Ollama never applied. What Ollama actually loaded was **32768** (`ollama ps` during the runs and the per-model
+  `.ctx` files shipped with the package both say 32768). The importer publishes `ctx: null, ctx_loaded: 32768`, which is
+  the real number, and leaves `settings.ctx` untouched inside the run files. This is the same discrepancy documented for
+  the GPU tiers, not a new one.
+- **Excluded on purpose:** `qwen3-next:80b` (1 of 3 trials) and `qwen3-coder-next` (never started). The package's
+  RunPod API key, public IP and SSH port were stripped before packaging and are not in this repo.
+
 ## Results v0.1.3 (2026-10-28): real 8 GB card series, hardware fields
 
 No score or rank in the RTX 3090 tiers or the Apple M2 tier changed (scoring is still v3); tier membership is unchanged.
