@@ -1,0 +1,9 @@
+2026-11-12T17:51:41+00:00 WATCHDOG up: rate=0.2368 prior=0.0000 cap_total=1.0 -> terminate at uptime 15202s pod=xr3dqmr8q76676
+2026-11-12T17:54:51+00:00 SETUP ok: NVIDIA GeForce RTX 3090, 24576 MiB, 580.126.09 | ollama: library=CUDA compute=8.6 name=CUDA0 description="NVIDIA GeForce RTX 3090" libdirs=ollama,cuda_v13 driver=13.0 pci_id=0000:08:00.0 type=discrete total="23.6 GiB"
+2026-11-12T17:54:51+00:00 LABEL bolt-3090-ollama-0.40.10 ollama=0.40.10 NOT comparable to 0.40.6 series (see /root/localagentbench/results/gpu-batch4-bolt/NOT_COMPARABLE_TO_0.40.6.txt) | est_cost=$0.017
+2026-11-12T17:54:51+00:00 START bolt-3090-ollama-0.40.10 (ollama 0.40.10) gpu='NVIDIA GeForce RTX 3090' mem=24576MiB rate=0.2368 prior=0.0000 soft=0.85 hard=1.0 ctx=32768 | est_cost=$0.017
+2026-11-12T17:55:58+00:00 ollama ps after load nemotron-3.5-bolt:e4b: nemotron-3.5-bolt:e4b 69f2be39b309 1.2 GB 100% GPU 32768 llamacpp 4 minutes from now 
+2026-11-12T17:55:58+00:00 BEGIN nemotron-3.5-bolt:e4b sha=c8af2b8aea10a690a1d9491db744a9446660173cb38fc489612b556615a69612 ps=nemotron-3.5-bolt:e4b 69f2be39b309 1.2 GB 100% GPU 32768 llamacpp 4 minutes from now  | est_cost=$0.022
+2026-11-12T19:05:30+00:00 ps after run: nemotron-3.5-bolt:e4b 69f2be39b309 1.2 GB 100% GPU 32768 llamacpp 4 minutes from now  | est_cost=$0.296
+2026-11-12T19:05:30+00:00 DONE nemotron-3.5-bolt:e4b  | est_cost=$0.296
+2026-11-12T19:05:32+00:00 ALLDONE | est_cost=$0.296

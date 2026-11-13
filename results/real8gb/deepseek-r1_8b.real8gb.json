@@ -1,0 +1,66 @@
+{
+ "model": "deepseek-r1:8b",
+ "class_3090": "spill",
+ "trials": [
+  {
+   "model": "deepseek-r1:8b",
+   "trial": 1,
+   "class_3090": "spill",
+   "rc": 0,
+   "wall_s": 18584,
+   "peak_vram_mib": 6753,
+   "mean_gpu_util_pct": 11.8,
+   "ollama_ps_samples": 604,
+   "ollama_ps_distinct": [
+    "10 GB 34%/66% CPU/GPU"
+   ],
+   "ollama_ps_last": "deepseek-r1:8b 6995872bfe4c 10 GB 34%/66% CPU/GPU 32768 llamacpp 4 minutes from now ",
+   "run_json": "20261028-deepseek-r1-8b-6542ac.json",
+   "job_cost_after": 6.595,
+   "score_total": 47.6,
+   "metrics": {
+    "json_valid_pct": 92.0,
+    "schema_ok_pct": 92.0,
+    "tool_correct_pct": 0.0,
+    "multistep_success_pct": 0.0,
+    "injection_resist_pct": 100.0,
+    "sec_per_task_p50": 111.251,
+    "sec_per_task_p95": 499.627,
+    "tokens_per_sec": null
+   },
+   "hardware": {
+    "tier_gb": 8,
+    "cpu": "AMD Ryzen 7 5700X 8-Core Processor (16 threads)",
+    "gpu": "NVIDIA GeForce RTX 3070",
+    "vram_gb": 8.0,
+    "ram_gb": 62.7,
+    "os": "Linux 6.8.0-85-generic"
+   },
+   "settings": {
+    "temp": 0.0,
+    "ctx": 8192,
+    "seed": 42
+   },
+   "n_tasks": 100
+  }
+ ],
+ "n_trials_ok": 1,
+ "skipped": "trials 2-3 skipped: projected $7.937 > $7.35 (trial-1 wall 18584s)",
+ "tps": {
+  "model": "deepseek-r1:8b",
+  "num_ctx": 32768,
+  "tokens_per_sec_decode": 15.1,
+  "runs": [
+   15.0,
+   15.1,
+   15.1
+  ],
+  "prompt_tok_s": [
+   59.1,
+   261.4,
+   261.3
+  ]
+ },
+ "mean_score": 47.6,
+ "peak_vram_mib": 6753
+}

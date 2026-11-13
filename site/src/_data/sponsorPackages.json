@@ -1,0 +1,9 @@
+{
+  "status": "Launch prices",
+  "currency": "USD",
+  "packages": [
+    { "name": "Newsletter sponsor slot", "price": 29, "unit": "per issue", "details": "One clearly labelled sponsor block in a Beehiiv newsletter issue." },
+    { "name": "Leaderboard banner", "price": 49, "unit": "per month", "details": "Banner marked 'Sponsored', on one hardware-tier page or sitewide." },
+    { "name": "Founding sponsor bundle", "price": 199, "unit": "3 months", "details": "Newsletter slot + leaderboard banner for 3 months, launch pricing locked." }
+  ]
+}

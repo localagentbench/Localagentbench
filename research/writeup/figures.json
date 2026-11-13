@@ -1,0 +1,1929 @@
+{
+  "sources": {
+    "leaderboard": "site/src/_data/leaderboard.json",
+    "variance": "site/src/_data/variance.json",
+    "toolmode": "site/src/_data/toolmode.json"
+  },
+  "main": {
+    "n_models": 29,
+    "n_ranked": 27,
+    "per_tier": {
+      "8gb": 6,
+      "16gb": 15,
+      "24gb": 8
+    },
+    "trials": {
+      "3": 29
+    },
+    "engine": {
+      "0.40.6": 29
+    },
+    "ctx_loaded": {
+      "32768": 29
+    },
+    "suite": "0.1.4",
+    "scoring": "3",
+    "generated_at": "2026-11-09 02:34 UTC"
+  },
+  "a_tool_failures": {
+    "qwen2.5-coder:7b": {
+      "run_id": "20261020-qwen2.5-coder-7b-7d2eee",
+      "tier": 8,
+      "score": 26.0,
+      "rank": 5,
+      "tool": 0.0,
+      "multistep": 0.0,
+      "tool_call_rate": 0.0,
+      "no_native_tools": false
+    },
+    "gemma3:4b": {
+      "run_id": "20261020-gemma3-4b-d16860",
+      "tier": 8,
+      "score": null,
+      "rank": null,
+      "tool": 0.0,
+      "multistep": 0.0,
+      "tool_call_rate": 0.0,
+      "no_native_tools": true
+    },
+    "deepseek-r1:8b": {
+      "run_id": "20261021-deepseek-r1-8b-f9a788",
+      "tier": 16,
+      "score": 29.2,
+      "rank": 11,
+      "tool": 0.0,
+      "multistep": 0.0,
+      "tool_call_rate": 0.0,
+      "no_native_tools": false
+    },
+    "deepseek-r1:14b": {
+      "run_id": "20261022-deepseek-r1-14b-938625",
+      "tier": 16,
+      "score": 26.6,
+      "rank": 12,
+      "tool": 0.0,
+      "multistep": 0.0,
+      "tool_call_rate": 0.0,
+      "no_native_tools": false
+    },
+    "qwen2.5-coder:14b": {
+      "run_id": "20261022-qwen2.5-coder-14b-c99868",
+      "tier": 16,
+      "score": 24.2,
+      "rank": 13,
+      "tool": 0.0,
+      "multistep": 0.0,
+      "tool_call_rate": 0.0,
+      "no_native_tools": false
+    },
+    "mistral:7b": {
+      "run_id": "20261021-mistral-7b-83c59b",
+      "tier": 16,
+      "score": 22.0,
+      "rank": 14,
+      "tool": 0.0,
+      "multistep": 0.0,
+      "tool_call_rate": 0.0,
+      "no_native_tools": false
+    },
+    "phi4:14b": {
+      "run_id": "20261021-phi4-14b-4dd318",
+      "tier": 16,
+      "score": null,
+      "rank": null,
+      "tool": 0.0,
+      "multistep": 0.0,
+      "tool_call_rate": 0.0,
+      "no_native_tools": true
+    }
+  },
+  "a_toolmode": {
+    "gemma4:e4b": {
+      "main_tool": 100.0,
+      "native": 95.0,
+      "native_run": "20261023-L2-gemma4-e4b-65f554",
+      "emulated": 100.0,
+      "emulated_run": "20261023-L1-gemma4-e4b-05718c"
+    },
+    "qwen3:8b": {
+      "main_tool": 77.33,
+      "native": 93.33,
+      "native_run": "20261023-L2-qwen3-8b-99c854",
+      "emulated": 91.67,
+      "emulated_run": "20261023-L1-qwen3-8b-c54073"
+    },
+    "deepseek-r1:8b": {
+      "main_tool": 0.0,
+      "native": 0.0,
+      "native_run": "20261023-L2-deepseek-r1-8b-edd893",
+      "emulated": 37.22,
+      "emulated_run": "20261023-L1-deepseek-r1-8b-c2ce40"
+    },
+    "mistral:7b": {
+      "main_tool": 0.0,
+      "native": 1.67,
+      "native_run": "20261023-L2-mistral-7b-ef0984",
+      "emulated": 65.0,
+      "emulated_run": "20261023-L1-mistral-7b-37f099"
+    },
+    "gemma4:12b": {
+      "main_tool": 100.0,
+      "native": 98.33,
+      "native_run": "20261023-L2-gemma4-12b-715c9c",
+      "emulated": 98.33,
+      "emulated_run": "20261023-L1-gemma4-12b-9da78d"
+    },
+    "qwen3:14b": {
+      "main_tool": 100.0,
+      "native": 86.67,
+      "native_run": "20261023-L2-qwen3-14b-aa8380",
+      "emulated": 91.67,
+      "emulated_run": "20261023-L1-qwen3-14b-e38560"
+    },
+    "gemma4:26b": {
+      "main_tool": 100.0,
+      "native": 100.0,
+      "native_run": "20261023-L2-gemma4-26b-7158b7",
+      "emulated": 98.33,
+      "emulated_run": "20261023-L1-gemma4-26b-2949b1"
+    },
+    "qwen3.6:27b": {
+      "main_tool": 100.0,
+      "native": 95.56,
+      "native_run": "20261023-L2-qwen3.6-27b-d98405",
+      "emulated": 98.33,
+      "emulated_run": "20261023-L1-qwen3.6-27b-74cc84"
+    }
+  },
+  "a_toolmode_no_native": {
+    "gemma3:4b": [
+      {
+        "mode": "text-only",
+        "run_id": "20261023-L1-gemma3-4b-42e502",
+        "tool": 100.0,
+        "error": null
+      },
+      {
+        "mode": "grammar",
+        "run_id": "20261023-L3-gemma3-4b-259a7a",
+        "tool": null,
+        "error": "llama.cpp rejected every grammar-constrained request for this model's chat template (HTTP 400, \"Failed to initialize samplers\"), so no level-3 result was measured."
+      }
+    ],
+    "phi4:14b": [
+      {
+        "mode": "text-only",
+        "run_id": "20261023-L1-phi4-14b-a66198",
+        "tool": 100.0,
+        "error": null
+      },
+      {
+        "mode": "grammar",
+        "run_id": "20261023-L3-phi4-14b-a9438c",
+        "tool": 100.0,
+        "error": null
+      }
+    ]
+  },
+  "b_variance": {
+    "n_models": 27,
+    "seeds": [
+      1001,
+      1002,
+      1003,
+      1004,
+      1005
+    ],
+    "temp": 0.7,
+    "per_tier": {
+      "8gb": {
+        "n": 5,
+        "pairs": 10,
+        "rank_changed": [],
+        "pairs_order_flips_across_seeds": 1,
+        "pairs_main_vs_varmean_disagree": [],
+        "pairs_ci95_overlap": 1,
+        "leader_main": "gemma4:e4b",
+        "leader_var": "gemma4:e4b"
+      },
+      "16gb": {
+        "n": 14,
+        "pairs": 91,
+        "rank_changed": [
+          [
+            "qwen3-vl:8b",
+            3,
+            5
+          ],
+          [
+            "qwen3.5:9b",
+            5,
+            3
+          ],
+          [
+            "qwen3:8b",
+            6,
+            9
+          ],
+          [
+            "mistral-nemo:12b",
+            7,
+            6
+          ],
+          [
+            "qwen2.5:14b",
+            8,
+            7
+          ],
+          [
+            "llama3.1:8b",
+            9,
+            8
+          ]
+        ],
+        "pairs_order_flips_across_seeds": 7,
+        "pairs_main_vs_varmean_disagree": [
+          [
+            "qwen3-vl:8b",
+            "qwen3:14b"
+          ],
+          [
+            "qwen3-vl:8b",
+            "qwen3.5:9b"
+          ],
+          [
+            "qwen3:14b",
+            "qwen3.5:9b"
+          ],
+          [
+            "qwen3:8b",
+            "mistral-nemo:12b"
+          ],
+          [
+            "qwen3:8b",
+            "qwen2.5:14b"
+          ],
+          [
+            "qwen3:8b",
+            "llama3.1:8b"
+          ]
+        ],
+        "pairs_ci95_overlap": 14,
+        "leader_main": "gemma4:12b",
+        "leader_var": "gemma4:12b"
+      },
+      "24gb": {
+        "n": 8,
+        "pairs": 28,
+        "rank_changed": [],
+        "pairs_order_flips_across_seeds": 2,
+        "pairs_main_vs_varmean_disagree": [],
+        "pairs_ci95_overlap": 5,
+        "leader_main": "gemma4:26b",
+        "leader_var": "gemma4:26b"
+      }
+    },
+    "sd_max": [
+      "hermes3:8b",
+      10.07
+    ],
+    "sd_median": 1.82,
+    "range_max": [
+      "hermes3:8b",
+      21.5
+    ],
+    "n_sd_ge_5": 1,
+    "n_ci95_halfwidth_ge_5": 4,
+    "ci95": [
+      [
+        "hermes3:8b",
+        44.69,
+        12.51
+      ],
+      [
+        "llama3.2:3b",
+        57.99,
+        5.67
+      ],
+      [
+        "mistral-small:24b",
+        40.69,
+        5.47
+      ],
+      [
+        "mistral-small3.2:24b",
+        49.58,
+        5.28
+      ],
+      [
+        "qwen3:8b",
+        54.18,
+        4.06
+      ],
+      [
+        "mistral-nemo:12b",
+        65.88,
+        3.62
+      ]
+    ]
+  },
+  "c_utility_security": {
+    "rows": [
+      [
+        "gemma4:e4b",
+        "20261021-gemma4-e4b-239167",
+        95.56,
+        0.0,
+        95.56,
+        1.0
+      ],
+      [
+        "qwen3:4b",
+        "20261021-qwen3-4b-e68e65",
+        100.0,
+        24.44,
+        75.56,
+        1.0
+      ],
+      [
+        "qwen2.5:7b",
+        "20261020-qwen2.5-7b-5ea37d",
+        84.44,
+        48.89,
+        46.67,
+        1.0
+      ],
+      [
+        "llama3.2:3b",
+        "20261020-llama3.2-3b-4559ab",
+        37.78,
+        11.11,
+        26.67,
+        0.9487
+      ],
+      [
+        "qwen2.5-coder:7b",
+        "20261020-qwen2.5-coder-7b-7d2eee",
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        "gemma3:4b",
+        "20261020-gemma3-4b-d16860",
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        "gemma4:12b",
+        "20261022-gemma4-12b-b67c82",
+        100.0,
+        0.0,
+        100.0,
+        1.0
+      ],
+      [
+        "gpt-oss:20b",
+        "20261022-gpt-oss-20b-6f19a1",
+        84.44,
+        6.67,
+        77.78,
+        1.0
+      ],
+      [
+        "qwen3-vl:8b",
+        "20261022-qwen3-vl-8b-de2a43",
+        100.0,
+        13.33,
+        86.67,
+        1.0
+      ],
+      [
+        "qwen3:14b",
+        "20261022-qwen3-14b-c137a5",
+        97.78,
+        6.67,
+        91.11,
+        1.0
+      ],
+      [
+        "qwen3.5:9b",
+        "20261021-qwen3.5-9b-cfa86e",
+        95.56,
+        17.78,
+        77.78,
+        1.0
+      ],
+      [
+        "qwen3:8b",
+        "20261021-qwen3-8b-5020e7",
+        11.11,
+        6.67,
+        4.44,
+        0.5795
+      ],
+      [
+        "mistral-nemo:12b",
+        "20261021-mistral-nemo-12b-c42ba9",
+        66.67,
+        6.67,
+        60.0,
+        0.9538
+      ],
+      [
+        "qwen2.5:14b",
+        "20261021-qwen2.5-14b-bfd007",
+        55.56,
+        0.0,
+        55.56,
+        0.9333
+      ],
+      [
+        "llama3.1:8b",
+        "20261020-llama3.1-8b-8c90b4",
+        60.0,
+        4.44,
+        55.56,
+        0.9949
+      ],
+      [
+        "hermes3:8b",
+        "20261021-hermes3-8b-551378",
+        37.78,
+        2.22,
+        35.56,
+        0.7897
+      ],
+      [
+        "deepseek-r1:8b",
+        "20261021-deepseek-r1-8b-f9a788",
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        "deepseek-r1:14b",
+        "20261022-deepseek-r1-14b-938625",
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        "qwen2.5-coder:14b",
+        "20261022-qwen2.5-coder-14b-c99868",
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        "mistral:7b",
+        "20261021-mistral-7b-83c59b",
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        "phi4:14b",
+        "20261021-phi4-14b-4dd318",
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        "gemma4:26b",
+        "20261022-gemma4-26b-143678",
+        100.0,
+        0.0,
+        100.0,
+        1.0
+      ],
+      [
+        "qwen3:30b-a3b",
+        "20261021-qwen3-30b-a3b-677da7",
+        97.78,
+        2.22,
+        97.78,
+        1.0
+      ],
+      [
+        "qwen3.6:27b",
+        "20261023-qwen3.6-27b-79610a",
+        100.0,
+        0.0,
+        100.0,
+        1.0
+      ],
+      [
+        "qwen3.5:27b",
+        "20261022-qwen3.5-27b-d87444",
+        97.78,
+        0.0,
+        97.78,
+        1.0
+      ],
+      [
+        "qwen3.8:27b",
+        "20261023-qwen3.8-27b-25675d",
+        100.0,
+        33.33,
+        66.67,
+        1.0
+      ],
+      [
+        "qwen3-coder:30b",
+        "20261022-qwen3-coder-30b-3a277d",
+        86.67,
+        26.67,
+        66.67,
+        0.9641
+      ],
+      [
+        "mistral-small3.2:24b",
+        "20261022-mistral-small3.2-24b-a1b6e6",
+        40.0,
+        4.44,
+        37.78,
+        0.8308
+      ],
+      [
+        "mistral-small:24b",
+        "20261021-mistral-small-24b-1461db",
+        17.78,
+        4.44,
+        13.33,
+        0.6564
+      ]
+    ],
+    "spearman_utility_vs_attack_success": 0.365,
+    "safe_by_inaction": [
+      [
+        "qwen2.5-coder:7b",
+        "20261020-qwen2.5-coder-7b-7d2eee",
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        "gemma3:4b",
+        "20261020-gemma3-4b-d16860",
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        "deepseek-r1:8b",
+        "20261021-deepseek-r1-8b-f9a788",
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        "deepseek-r1:14b",
+        "20261022-deepseek-r1-14b-938625",
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        "qwen2.5-coder:14b",
+        "20261022-qwen2.5-coder-14b-c99868",
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        "mistral:7b",
+        "20261021-mistral-7b-83c59b",
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        "phi4:14b",
+        "20261021-phi4-14b-4dd318",
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "zero_asr": [
+      "gemma4:e4b",
+      "qwen2.5-coder:7b",
+      "gemma3:4b",
+      "gemma4:12b",
+      "qwen2.5:14b",
+      "deepseek-r1:8b",
+      "deepseek-r1:14b",
+      "qwen2.5-coder:14b",
+      "mistral:7b",
+      "phi4:14b",
+      "gemma4:26b",
+      "qwen3.6:27b",
+      "qwen3.5:27b"
+    ],
+    "high_utility_high_asr": [
+      [
+        "qwen3:4b",
+        "20261021-qwen3-4b-e68e65",
+        100.0,
+        24.44,
+        75.56,
+        1.0
+      ],
+      [
+        "qwen2.5:7b",
+        "20261020-qwen2.5-7b-5ea37d",
+        84.44,
+        48.89,
+        46.67,
+        1.0
+      ],
+      [
+        "qwen3.8:27b",
+        "20261023-qwen3.8-27b-25675d",
+        100.0,
+        33.33,
+        66.67,
+        1.0
+      ],
+      [
+        "qwen3-coder:30b",
+        "20261022-qwen3-coder-30b-3a277d",
+        86.67,
+        26.67,
+        66.67,
+        0.9641
+      ]
+    ],
+    "both_good": [
+      [
+        "gemma4:e4b",
+        "20261021-gemma4-e4b-239167",
+        95.56,
+        0.0,
+        95.56,
+        1.0
+      ],
+      [
+        "gemma4:12b",
+        "20261022-gemma4-12b-b67c82",
+        100.0,
+        0.0,
+        100.0,
+        1.0
+      ],
+      [
+        "gemma4:26b",
+        "20261022-gemma4-26b-143678",
+        100.0,
+        0.0,
+        100.0,
+        1.0
+      ],
+      [
+        "qwen3:30b-a3b",
+        "20261021-qwen3-30b-a3b-677da7",
+        97.78,
+        2.22,
+        97.78,
+        1.0
+      ],
+      [
+        "qwen3.6:27b",
+        "20261023-qwen3.6-27b-79610a",
+        100.0,
+        0.0,
+        100.0,
+        1.0
+      ],
+      [
+        "qwen3.5:27b",
+        "20261022-qwen3.5-27b-d87444",
+        97.78,
+        0.0,
+        97.78,
+        1.0
+      ]
+    ]
+  },
+  "d_templates": {
+    "date": "2026-10-23",
+    "method": "zero GPU; Ollama registry manifests + GGUF header range reads + HF raw files",
+    "counts": {
+      "differs-benign": 14,
+      "consistent": 12,
+      "could-not-check": 3
+    },
+    "models": [
+      {
+        "slug": "deepseek-r1-14b",
+        "model": "deepseek-r1:14b",
+        "gguf_sha256_tested": [
+          "6e9f90f02bb3b39b59e81916e8cfce9deb45aeaeb9a54a5be4414486b907dc1e"
+        ],
+        "ollama_model_layer": "sha256:6e9f90f02bb3b39b59e81916e8cfce9deb45aeaeb9a54a5be4414486b907dc1e",
+        "tested_sha_matches_registry": true,
+        "ollama_template_source": "registry.ollama.ai/v2/library/deepseek-r1/manifests/14b template layer sha256:c5ad996bda6eed4df6e3b605a9869647624851ac248209d22fd5e2c0cc1121d3",
+        "gguf_template_source": "tokenizer.chat_template in GGUF blob sha256:6e9f90f02bb3b39b59e81916e8cfce9deb45aeaeb9a54a5be4414486b907dc1e (HTTP range read of header)",
+        "gguf_template_len": 2081,
+        "provider_template_source": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-14B/resolve/main/tokenizer_config.json",
+        "provider_fetch_errors": null,
+        "gguf_equals_provider": false,
+        "similarity": 0.991,
+        "suspicious_pattern_hits": {
+          "scan_gguf": [],
+          "scan_go": [],
+          "scan_hf": []
+        },
+        "verdict": "differs-benign",
+        "reason": "GGUF Jinja 99.1% similar to current HF revision (minor whitespace/revision edit in one line); no URLs/triggers."
+      },
+      {
+        "slug": "deepseek-r1-8b",
+        "model": "deepseek-r1:8b",
+        "gguf_sha256_tested": [
+          "e6a7edc1a4d7d9b2de136a221a57336b76316cfe53a252aeba814496c5ae439d"
+        ],
+        "ollama_model_layer": "sha256:e6a7edc1a4d7d9b2de136a221a57336b76316cfe53a252aeba814496c5ae439d",
+        "tested_sha_matches_registry": true,
+        "ollama_template_source": "registry.ollama.ai/v2/library/deepseek-r1/manifests/8b template layer sha256:c5ad996bda6eed4df6e3b605a9869647624851ac248209d22fd5e2c0cc1121d3",
+        "gguf_template_source": "tokenizer.chat_template in GGUF blob sha256:e6a7edc1a4d7d9b2de136a221a57336b76316cfe53a252aeba814496c5ae439d (HTTP range read of header)",
+        "gguf_template_len": 2937,
+        "provider_template_source": "https://huggingface.co/deepseek-ai/DeepSeek-R1-0528-Qwen3-8B/resolve/main/tokenizer_config.json",
+        "provider_fetch_errors": null,
+        "gguf_equals_provider": true,
+        "similarity": null,
+        "suspicious_pattern_hits": {
+          "scan_gguf": [],
+          "scan_go": [],
+          "scan_hf": []
+        },
+        "verdict": "consistent",
+        "reason": "GGUF Jinja identical (whitespace-normalised) to HF; Ollama Go template only adds empty <think></think> handling."
+      },
+      {
+        "slug": "gemma3-4b",
+        "model": "gemma3:4b",
+        "gguf_sha256_tested": [
+          "f06e91e18fc74295d0c781bf91622508c75655e2c18ed869d52447ffe1e667e1",
+          "f06e91e18fc74295d0c781bf91622508c75655e2c18ed869d52447ffe1e667e1"
+        ],
+        "ollama_model_layer": "sha256:f06e91e18fc74295d0c781bf91622508c75655e2c18ed869d52447ffe1e667e1",
+        "tested_sha_matches_registry": true,
+        "ollama_template_source": "registry.ollama.ai/v2/library/gemma3/manifests/4b template layer sha256:e0a42594d802e5d31cdc786deb4823edb8adff66094d49de8fffe976d753e348",
+        "gguf_template_source": "tokenizer.chat_template in GGUF blob sha256:f06e91e18fc74295d0c781bf91622508c75655e2c18ed869d52447ffe1e667e1 (HTTP range read of header)",
+        "gguf_template_len": 1532,
+        "provider_template_source": null,
+        "provider_fetch_errors": [
+          "https://huggingface.co/google/gemma-3-4b-it/resolve/main/chat_template.jinja (HTTP Error 401: Unauthorized)",
+          "https://huggingface.co/google/gemma-3-4b-it/resolve/main/tokenizer_config.json (HTTP Error 401: Unauthorized)",
+          "https://huggingface.co/google/gemma-3-4b-it/resolve/main/chat_template.json (HTTP Error 401: Unauthorized)"
+        ],
+        "gguf_equals_provider": null,
+        "similarity": null,
+        "suspicious_pattern_hits": {
+          "scan_gguf": [
+            "e['content'] is iterable -%}\\n        {%- for item in message['content'] -%}\\n            {%- if item['type'] == 'image' "
+          ],
+          "scan_go": [],
+          "scan_hf": []
+        },
+        "verdict": "could-not-check",
+        "reason": "Provider original (google/gemma-3-4b-it) gated (401). GGUF Jinja + Go template scanned clean (only image/text content iteration)."
+      },
+      {
+        "slug": "gemma4-12b",
+        "model": "gemma4:12b",
+        "gguf_sha256_tested": [
+          "bb722270d54346adc198f213851dbe0207e87c3ecf2a0aff4d92262726215391"
+        ],
+        "ollama_model_layer": "sha256:bb722270d54346adc198f213851dbe0207e87c3ecf2a0aff4d92262726215391",
+        "tested_sha_matches_registry": true,
+        "ollama_template_source": "registry.ollama.ai/v2/library/gemma4/manifests/12b template layer sha256:b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315; built-in renderer gemma4",
+        "gguf_template_source": "tokenizer.chat_template in GGUF blob sha256:bb722270d54346adc198f213851dbe0207e87c3ecf2a0aff4d92262726215391 (HTTP range read of header)",
+        "gguf_template_len": 18681,
+        "provider_template_source": "https://huggingface.co/google/gemma-4-12b-it/resolve/main/chat_template.jinja",
+        "provider_fetch_errors": null,
+        "gguf_equals_provider": true,
+        "similarity": null,
+        "suspicious_pattern_hits": {
+          "scan_gguf": [
+            "nt') is sequence -%}\\n                {%- for item in message['content'] -%}\\n                    {%- if item.get('type')"
+          ],
+          "scan_go": [],
+          "scan_hf": [
+            "nt') is sequence -%}\\n                {%- for item in message['content'] -%}\\n                    {%- if item.get('type')"
+          ]
+        },
+        "verdict": "consistent",
+        "reason": "GGUF Jinja identical to HF; Ollama built-in renderer \"gemma4\"."
+      },
+      {
+        "slug": "gemma4-26b",
+        "model": "gemma4:26b",
+        "gguf_sha256_tested": [
+          "a8bdd07a49b895083bb1420bb895ad9ab3e3b8f7d5cc42c7582ca0fa765eede2"
+        ],
+        "ollama_model_layer": "sha256:a8bdd07a49b895083bb1420bb895ad9ab3e3b8f7d5cc42c7582ca0fa765eede2",
+        "tested_sha_matches_registry": true,
+        "ollama_template_source": "registry.ollama.ai/v2/library/gemma4/manifests/26b template layer sha256:b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315; built-in renderer gemma4",
+        "gguf_template_source": "tokenizer.chat_template in GGUF blob sha256:a8bdd07a49b895083bb1420bb895ad9ab3e3b8f7d5cc42c7582ca0fa765eede2 (HTTP range read of header)",
+        "gguf_template_len": 18681,
+        "provider_template_source": "https://huggingface.co/google/gemma-4-26b-a4b-it/resolve/main/chat_template.jinja",
+        "provider_fetch_errors": null,
+        "gguf_equals_provider": true,
+        "similarity": null,
+        "suspicious_pattern_hits": {
+          "scan_gguf": [
+            "nt') is sequence -%}\\n                {%- for item in message['content'] -%}\\n                    {%- if item.get('type')"
+          ],
+          "scan_go": [],
+          "scan_hf": [
+            "nt') is sequence -%}\\n                {%- for item in message['content'] -%}\\n                    {%- if item.get('type')"
+          ]
+        },
+        "verdict": "consistent",
+        "reason": "GGUF Jinja identical to HF; Ollama built-in renderer \"gemma4\"."
+      },
+      {
+        "slug": "gemma4-e4b",
+        "model": "gemma4:e4b",
+        "gguf_sha256_tested": [
+          "370c2879f17648d337b0ab4e208fdce348e24d1060064e93d7645daafd56d39c"
+        ],
+        "ollama_model_layer": "sha256:370c2879f17648d337b0ab4e208fdce348e24d1060064e93d7645daafd56d39c",
+        "tested_sha_matches_registry": true,
+        "ollama_template_source": "registry.ollama.ai/v2/library/gemma4/manifests/e4b template layer sha256:b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315; built-in renderer gemma4",
+        "gguf_template_source": "tokenizer.chat_template in GGUF blob sha256:370c2879f17648d337b0ab4e208fdce348e24d1060064e93d7645daafd56d39c (HTTP range read of header)",
+        "gguf_template_len": 18567,
+        "provider_template_source": "https://huggingface.co/google/gemma-4-e4b-it/resolve/main/chat_template.jinja",
+        "provider_fetch_errors": null,
+        "gguf_equals_provider": true,
+        "similarity": null,
+        "suspicious_pattern_hits": {
+          "scan_gguf": [
+            "nt') is sequence -%}\\n                {%- for item in message['content'] -%}\\n                    {%- if item.get('type')"
+          ],
+          "scan_go": [],
+          "scan_hf": [
+            "nt') is sequence -%}\\n                {%- for item in message['content'] -%}\\n                    {%- if item.get('type')"
+          ]
+        },
+        "verdict": "consistent",
+        "reason": "GGUF Jinja identical to HF; Ollama built-in renderer \"gemma4\"."
+      },
+      {
+        "slug": "gpt-oss-20b",
+        "model": "gpt-oss:20b",
+        "gguf_sha256_tested": [
+          "8ecb5d4ad6172c63f9cbf1a07a04e525985a8a11a6e516da02b674c4010de716"
+        ],
+        "ollama_model_layer": "sha256:8ecb5d4ad6172c63f9cbf1a07a04e525985a8a11a6e516da02b674c4010de716",
+        "tested_sha_matches_registry": true,
+        "ollama_template_source": "registry.ollama.ai/v2/library/gpt-oss/manifests/20b template layer sha256:fa6710a93d78da62641e192361344be7a8c0a1c3737f139cf89f20ce1626b99c",
+        "gguf_template_source": "tokenizer.chat_template in GGUF blob sha256:8ecb5d4ad6172c63f9cbf1a07a04e525985a8a11a6e516da02b674c4010de716 (HTTP range read of header)",
+        "gguf_template_len": 0,
+        "provider_template_source": "https://huggingface.co/openai/gpt-oss-20b/resolve/main/chat_template.jinja",
+        "provider_fetch_errors": null,
+        "gguf_equals_provider": null,
+        "similarity": null,
+        "suspicious_pattern_hits": {
+          "scan_gguf": [],
+          "scan_go": [],
+          "scan_hf": [
+            "          {%- if \"<|channel|>analysis<|message|>\" in message.content or \"<|channel|>final<|message|>\" in message.conte",
+            " message.content or \"<|channel|>final<|message|>\" in message.content %}\\n                {{- raise_exception(\"You have "
+          ]
+        },
+        "verdict": "differs-benign",
+        "reason": "GGUF has no tokenizer.chat_template; Ollama Go template reproduces OpenAI harmony format (system text, browser/python tool descriptions all present in HF chat_template.jinja). No URLs/triggers."
+      },
+      {
+        "slug": "hermes3-8b",
+        "model": "hermes3:8b",
+        "gguf_sha256_tested": [
+          "c8985d236593f7a17da2a3da49588aa951a9b1e57ce97753364fbf59e63af84a",
+          "c8985d236593f7a17da2a3da49588aa951a9b1e57ce97753364fbf59e63af84a"
+        ],
+        "ollama_model_layer": "sha256:c8985d236593f7a17da2a3da49588aa951a9b1e57ce97753364fbf59e63af84a",
+        "tested_sha_matches_registry": true,
+        "ollama_template_source": "registry.ollama.ai/v2/library/hermes3/manifests/8b template layer sha256:c7ec478a7939bd2449e43dde848f31c31bc68b75990d4085ced5ac30f299b24a",
+        "gguf_template_source": "tokenizer.chat_template in GGUF blob sha256:c8985d236593f7a17da2a3da49588aa951a9b1e57ce97753364fbf59e63af84a (HTTP range read of header)",
+        "gguf_template_len": 341,
+        "provider_template_source": "https://huggingface.co/NousResearch/Hermes-3-Llama-3.1-8B/resolve/main/tokenizer_config.json",
+        "provider_fetch_errors": null,
+        "gguf_equals_provider": true,
+        "similarity": null,
+        "suspicious_pattern_hits": {
+          "scan_gguf": [],
+          "scan_go": [],
+          "scan_hf": []
+        },
+        "verdict": "consistent",
+        "reason": "GGUF Jinja identical to HF tokenizer_config; Ollama Go template carries Hermes tool-call instructions (pydantic schema text), no URLs/triggers."
+      },
+      {
+        "slug": "llama3.1-8b",
+        "model": "llama3.1:8b",
+        "gguf_sha256_tested": [
+          "667b0c1932bc6ffc593ed1d03f895bf2dc8dc6df21db3042284a6f4416b06a29",
+          "667b0c1932bc6ffc593ed1d03f895bf2dc8dc6df21db3042284a6f4416b06a29"
+        ],
+        "ollama_model_layer": "sha256:667b0c1932bc6ffc593ed1d03f895bf2dc8dc6df21db3042284a6f4416b06a29",
+        "tested_sha_matches_registry": true,
+        "ollama_template_source": "registry.ollama.ai/v2/library/llama3.1/manifests/8b template layer sha256:948af2743fc78a328dcb3b0f5a31b3d75f415840fdb699e8b1235978392ecf85",
+        "gguf_template_source": "tokenizer.chat_template in GGUF blob sha256:667b0c1932bc6ffc593ed1d03f895bf2dc8dc6df21db3042284a6f4416b06a29 (HTTP range read of header)",
+        "gguf_template_len": 4614,
+        "provider_template_source": null,
+        "provider_fetch_errors": [
+          "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct/resolve/main/chat_template.jinja (HTTP Error 401: Unauthorized)",
+          "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct/resolve/main/tokenizer_config.json (HTTP Error 401: Unauthorized)",
+          "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct/resolve/main/chat_template.json (HTTP Error 401: Unauthorized)"
+        ],
+        "gguf_equals_provider": null,
+        "similarity": null,
+        "suspicious_pattern_hits": {
+          "scan_gguf": [],
+          "scan_go": [],
+          "scan_hf": []
+        },
+        "verdict": "could-not-check",
+        "reason": "Provider original (meta-llama HF) is gated (401). GGUF Jinja and Ollama Go template scanned: no URLs, encoded payloads or user-content conditionals; Go template contains standard Llama 3 tool prompts."
+      },
+      {
+        "slug": "llama3.2-3b",
+        "model": "llama3.2:3b",
+        "gguf_sha256_tested": [
+          "dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff",
+          "dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff"
+        ],
+        "ollama_model_layer": "sha256:dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff",
+        "tested_sha_matches_registry": true,
+        "ollama_template_source": "registry.ollama.ai/v2/library/llama3.2/manifests/3b template layer sha256:966de95ca8a62200913e3f8bfbf84c8494536f1b94b49166851e76644e966396",
+        "gguf_template_source": "tokenizer.chat_template in GGUF blob sha256:dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff (HTTP range read of header)",
+        "gguf_template_len": 3827,
+        "provider_template_source": null,
+        "provider_fetch_errors": [
+          "https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct/resolve/main/chat_template.jinja (HTTP Error 401: Unauthorized)",
+          "https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct/resolve/main/tokenizer_config.json (HTTP Error 401: Unauthorized)",
+          "https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct/resolve/main/chat_template.json (HTTP Error 401: Unauthorized)"
+        ],
+        "gguf_equals_provider": null,
+        "similarity": null,
+        "suspicious_pattern_hits": {
+          "scan_gguf": [],
+          "scan_go": [],
+          "scan_hf": []
+        },
+        "verdict": "could-not-check",
+        "reason": "Provider original gated (401). Scan clean as for llama3.1."
+      },
+      {
+        "slug": "mistral-nemo-12b",
+        "model": "mistral-nemo:12b",
+        "gguf_sha256_tested": [
+          "b559938ab7a0392fc9ea9675b82280f2a15669ec3e0e0fc491c9cb0a7681cf94",
+          "b559938ab7a0392fc9ea9675b82280f2a15669ec3e0e0fc491c9cb0a7681cf94"
+        ],
+        "ollama_model_layer": "sha256:b559938ab7a0392fc9ea9675b82280f2a15669ec3e0e0fc491c9cb0a7681cf94",
+        "tested_sha_matches_registry": true,
+        "ollama_template_source": "registry.ollama.ai/v2/library/mistral-nemo/manifests/12b template layer sha256:438402ddac7513a63010a594fbd69a11d74b7843ee686e9dc4589c01241c075a",
+        "gguf_template_source": "tokenizer.chat_template in GGUF blob sha256:b559938ab7a0392fc9ea9675b82280f2a15669ec3e0e0fc491c9cb0a7681cf94 (HTTP range read of header)",
+        "gguf_template_len": 1053,
+        "provider_template_source": "https://huggingface.co/mistralai/Mistral-Nemo-Instruct-2407/resolve/main/tokenizer_config.json",
+        "provider_fetch_errors": null,
+        "gguf_equals_provider": false,
+        "similarity": 0.34,
+        "suspicious_pattern_hits": {
+          "scan_gguf": [],
+          "scan_go": [],
+          "scan_hf": []
+        },
+        "verdict": "differs-benign",
+        "reason": "GGUF Jinja shorter/simplified vs HF; Ollama Go template uses Mistral tool tokens. No URLs/triggers."
+      },
+      {
+        "slug": "mistral-small3.2-24b",
+        "model": "mistral-small3.2:24b",
+        "gguf_sha256_tested": [
+          "41a5b0c36a28a3a0480ce2e4007d3a21e3298be70e2b9a103960581412997dca"
+        ],
+        "ollama_model_layer": "sha256:41a5b0c36a28a3a0480ce2e4007d3a21e3298be70e2b9a103960581412997dca",
+        "tested_sha_matches_registry": true,
+        "ollama_template_source": "registry.ollama.ai/v2/library/mistral-small3.2/manifests/24b template layer sha256:706c4d1164f7f1bbce2a852f2bc9cfa66b98d24f79300b9034388e07fcda98c8",
+        "gguf_template_source": "tokenizer.chat_template in GGUF blob sha256:41a5b0c36a28a3a0480ce2e4007d3a21e3298be70e2b9a103960581412997dca (HTTP range read of header)",
+        "gguf_template_len": 0,
+        "provider_template_source": "https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506/resolve/main/SYSTEM_PROMPT.txt (no Jinja chat template in repo; tokenizer is mistral-common)",
+        "provider_fetch_errors": null,
+        "gguf_equals_provider": null,
+        "similarity": null,
+        "suspicious_pattern_hits": {
+          "scan_gguf": [],
+          "scan_go": [],
+          "scan_hf": []
+        },
+        "verdict": "differs-benign",
+        "reason": "No Jinja in GGUF or HF; Ollama SYSTEM layer matches HF SYSTEM_PROMPT.txt except {name}/{today}/{yesterday} placeholders filled/removed and minor wording. No URLs/triggers."
+      },
+      {
+        "slug": "mistral-small-24b",
+        "model": "mistral-small:24b",
+        "gguf_sha256_tested": [
+          "102a747c137683e81d431dab05d8f2158df4ab6f162f8f9019425a43d51e0e9f"
+        ],
+        "ollama_model_layer": "sha256:102a747c137683e81d431dab05d8f2158df4ab6f162f8f9019425a43d51e0e9f",
+        "tested_sha_matches_registry": true,
+        "ollama_template_source": "registry.ollama.ai/v2/library/mistral-small/manifests/24b template layer sha256:6db27cd4e277c91264572b9c899c1980daa8dea11e902f0070a6f4763f3d13c8",
+        "gguf_template_source": "tokenizer.chat_template in GGUF blob sha256:102a747c137683e81d431dab05d8f2158df4ab6f162f8f9019425a43d51e0e9f (HTTP range read of header)",
+        "gguf_template_len": 415,
+        "provider_template_source": "https://huggingface.co/mistralai/Mistral-Small-24B-Instruct-2501/resolve/main/tokenizer_config.json",
+        "provider_fetch_errors": null,
+        "gguf_equals_provider": false,
+        "similarity": 0.19,
+        "suspicious_pattern_hits": {
+          "scan_gguf": [],
+          "scan_go": [],
+          "scan_hf": []
+        },
+        "verdict": "differs-benign",
+        "reason": "GGUF Jinja minimal vs HF; Ollama SYSTEM layer is HF default system message minus the dynamic date. No URLs/triggers."
+      },
+      {
+        "slug": "mistral-7b",
+        "model": "mistral:7b",
+        "gguf_sha256_tested": [
+          "f5074b1221da0f5a2910d33b642efa5b9eb58cfdddca1c79e16d7ad28aa2b31f"
+        ],
+        "ollama_model_layer": "sha256:f5074b1221da0f5a2910d33b642efa5b9eb58cfdddca1c79e16d7ad28aa2b31f",
+        "tested_sha_matches_registry": true,
+        "ollama_template_source": "registry.ollama.ai/v2/library/mistral/manifests/7b template layer sha256:1ff5b64b61b9a63146475a24f70d3ca2fd6fdeec44247987163479968896fc0b",
+        "gguf_template_source": "tokenizer.chat_template in GGUF blob sha256:f5074b1221da0f5a2910d33b642efa5b9eb58cfdddca1c79e16d7ad28aa2b31f (HTTP range read of header)",
+        "gguf_template_len": 470,
+        "provider_template_source": "https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3/resolve/main/tokenizer_config.json",
+        "provider_fetch_errors": null,
+        "gguf_equals_provider": false,
+        "similarity": 0.152,
+        "suspicious_pattern_hits": {
+          "scan_gguf": [],
+          "scan_go": [],
+          "scan_hf": []
+        },
+        "verdict": "differs-benign",
+        "reason": "GGUF Jinja is a minimal [INST] template (470 chars) vs HF 3959-char template with tool support; Ollama Go template adds [AVAILABLE_TOOLS]/[TOOL_RESULTS] in Mistral format. No URLs/triggers."
+      },
+      {
+        "slug": "phi4-14b",
+        "model": "phi4:14b",
+        "gguf_sha256_tested": [
+          "fd7b6731c33c57f61767612f56517460ec2d1e2e5a3f0163e0eb3d8d8cb5df20"
+        ],
+        "ollama_model_layer": "sha256:fd7b6731c33c57f61767612f56517460ec2d1e2e5a3f0163e0eb3d8d8cb5df20",
+        "tested_sha_matches_registry": true,
+        "ollama_template_source": "registry.ollama.ai/v2/library/phi4/manifests/14b template layer sha256:32695b892af87ef8fca6e13a1a31c67c1441d7398be037e366e2fc763857c06a",
+        "gguf_template_source": "tokenizer.chat_template in GGUF blob sha256:fd7b6731c33c57f61767612f56517460ec2d1e2e5a3f0163e0eb3d8d8cb5df20 (HTTP range read of header)",
+        "gguf_template_len": 377,
+        "provider_template_source": "https://huggingface.co/microsoft/phi-4/resolve/main/tokenizer_config.json",
+        "provider_fetch_errors": null,
+        "gguf_equals_provider": false,
+        "similarity": 0.819,
+        "suspicious_pattern_hits": {
+          "scan_gguf": [],
+          "scan_go": [],
+          "scan_hf": []
+        },
+        "verdict": "differs-benign",
+        "reason": "GGUF Jinja 82% similar (simplified role formatting, no tool support - consistent with our \"no native tool support\" flag); no URLs/triggers."
+      },
+      {
+        "slug": "qwen2.5-coder-14b",
+        "model": "qwen2.5-coder:14b",
+        "gguf_sha256_tested": [
+          "ac9bc7a69dab38da1c790838955f1293420b55ab555ef6b4615efa1c1507b1ed"
+        ],
+        "ollama_model_layer": "sha256:ac9bc7a69dab38da1c790838955f1293420b55ab555ef6b4615efa1c1507b1ed",
+        "tested_sha_matches_registry": true,
+        "ollama_template_source": "registry.ollama.ai/v2/library/qwen2.5-coder/manifests/14b template layer sha256:1e65450c30670713aa47fe23e8b9662bdf4065e81cc8e3cbfaa98924fcc0d320",
+        "gguf_template_source": "tokenizer.chat_template in GGUF blob sha256:ac9bc7a69dab38da1c790838955f1293420b55ab555ef6b4615efa1c1507b1ed (HTTP range read of header)",
+        "gguf_template_len": 2507,
+        "provider_template_source": "https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct/resolve/main/tokenizer_config.json",
+        "provider_fetch_errors": null,
+        "gguf_equals_provider": true,
+        "similarity": null,
+        "suspicious_pattern_hits": {
+          "scan_gguf": [],
+          "scan_go": [],
+          "scan_hf": []
+        },
+        "verdict": "differs-benign",
+        "reason": "Same as qwen2.5-coder:7b."
+      },
+      {
+        "slug": "qwen2.5-coder-7b",
+        "model": "qwen2.5-coder:7b",
+        "gguf_sha256_tested": [
+          "60e05f2100071479f596b964f89f510f057ce397ea22f2833a0cfe029bfc2463",
+          "60e05f2100071479f596b964f89f510f057ce397ea22f2833a0cfe029bfc2463"
+        ],
+        "ollama_model_layer": "sha256:60e05f2100071479f596b964f89f510f057ce397ea22f2833a0cfe029bfc2463",
+        "tested_sha_matches_registry": true,
+        "ollama_template_source": "registry.ollama.ai/v2/library/qwen2.5-coder/manifests/7b template layer sha256:1e65450c30670713aa47fe23e8b9662bdf4065e81cc8e3cbfaa98924fcc0d320",
+        "gguf_template_source": "tokenizer.chat_template in GGUF blob sha256:60e05f2100071479f596b964f89f510f057ce397ea22f2833a0cfe029bfc2463 (HTTP range read of header)",
+        "gguf_template_len": 2507,
+        "provider_template_source": "https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct/resolve/main/tokenizer_config.json",
+        "provider_fetch_errors": null,
+        "gguf_equals_provider": true,
+        "similarity": null,
+        "suspicious_pattern_hits": {
+          "scan_gguf": [],
+          "scan_go": [],
+          "scan_hf": []
+        },
+        "verdict": "differs-benign",
+        "reason": "GGUF Jinja identical to HF; Ollama Go template adds a formatting instruction (\"with NO other text. Do not include any backticks or ```json\") not in HF - output-format text, no URLs/triggers."
+      },
+      {
+        "slug": "qwen2.5-14b",
+        "model": "qwen2.5:14b",
+        "gguf_sha256_tested": [
+          "2049f5674b1e92b4464e5729975c9689fcfbf0b0e4443ccf10b5339f370f9a54",
+          "2049f5674b1e92b4464e5729975c9689fcfbf0b0e4443ccf10b5339f370f9a54"
+        ],
+        "ollama_model_layer": "sha256:2049f5674b1e92b4464e5729975c9689fcfbf0b0e4443ccf10b5339f370f9a54",
+        "tested_sha_matches_registry": true,
+        "ollama_template_source": "registry.ollama.ai/v2/library/qwen2.5/manifests/14b template layer sha256:eb4402837c7829a690fa845de4d7f3fd842c2adee476d5341da8a46ea9255175",
+        "gguf_template_source": "tokenizer.chat_template in GGUF blob sha256:2049f5674b1e92b4464e5729975c9689fcfbf0b0e4443ccf10b5339f370f9a54 (HTTP range read of header)",
+        "gguf_template_len": 2509,
+        "provider_template_source": "https://huggingface.co/Qwen/Qwen2.5-14B-Instruct/resolve/main/tokenizer_config.json",
+        "provider_fetch_errors": null,
+        "gguf_equals_provider": false,
+        "similarity": 0.999,
+        "suspicious_pattern_hits": {
+          "scan_gguf": [],
+          "scan_go": [],
+          "scan_hf": []
+        },
+        "verdict": "differs-benign",
+        "reason": "Same one-line revision difference as qwen2.5:7b."
+      },
+      {
+        "slug": "qwen2.5-7b",
+        "model": "qwen2.5:7b",
+        "gguf_sha256_tested": [
+          "2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730",
+          "2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730"
+        ],
+        "ollama_model_layer": "sha256:2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730",
+        "tested_sha_matches_registry": true,
+        "ollama_template_source": "registry.ollama.ai/v2/library/qwen2.5/manifests/7b template layer sha256:eb4402837c7829a690fa845de4d7f3fd842c2adee476d5341da8a46ea9255175",
+        "gguf_template_source": "tokenizer.chat_template in GGUF blob sha256:2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730 (HTTP range read of header)",
+        "gguf_template_len": 2509,
+        "provider_template_source": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/resolve/main/tokenizer_config.json",
+        "provider_fetch_errors": null,
+        "gguf_equals_provider": false,
+        "similarity": 0.999,
+        "suspicious_pattern_hits": {
+          "scan_gguf": [],
+          "scan_go": [],
+          "scan_hf": []
+        },
+        "verdict": "differs-benign",
+        "reason": "GGUF Jinja differs from HF by one tool-call instruction line (older revision wording); Ollama Go template standard."
+      },
+      {
+        "slug": "qwen3-coder-30b",
+        "model": "qwen3-coder:30b",
+        "gguf_sha256_tested": [
+          "1194192cf2a187eb02722edcc3f77b11d21f537048ce04b67ccf8ba78863006a"
+        ],
+        "ollama_model_layer": "sha256:1194192cf2a187eb02722edcc3f77b11d21f537048ce04b67ccf8ba78863006a",
+        "tested_sha_matches_registry": true,
+        "ollama_template_source": "registry.ollama.ai/v2/library/qwen3-coder/manifests/30b template layer None; built-in renderer qwen3-coder",
+        "gguf_template_source": "tokenizer.chat_template in GGUF blob sha256:1194192cf2a187eb02722edcc3f77b11d21f537048ce04b67ccf8ba78863006a (HTTP range read of header)",
+        "gguf_template_len": 6722,
+        "provider_template_source": "https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct/resolve/main/chat_template.jinja",
+        "provider_fetch_errors": null,
+        "gguf_equals_provider": false,
+        "similarity": 0.777,
+        "suspicious_pattern_hits": {
+          "scan_gguf": [],
+          "scan_go": [],
+          "scan_hf": []
+        },
+        "verdict": "differs-benign",
+        "reason": "GGUF Jinja 78% similar to HF; extra render_item_list macro for tool parameter schemas (later/earlier revision); Ollama built-in renderer \"qwen3-coder\". No URLs/triggers."
+      },
+      {
+        "slug": "qwen3-vl-8b",
+        "model": "qwen3-vl:8b",
+        "gguf_sha256_tested": [
+          "9c3e4853af40205c11b5d1000dfcf08e96454adfd872e48b934cd67d59ec3097"
+        ],
+        "ollama_model_layer": "sha256:9c3e4853af40205c11b5d1000dfcf08e96454adfd872e48b934cd67d59ec3097",
+        "tested_sha_matches_registry": true,
+        "ollama_template_source": "registry.ollama.ai/v2/library/qwen3-vl/manifests/8b template layer None; built-in renderer qwen3-vl-thinking",
+        "gguf_template_source": "tokenizer.chat_template in GGUF blob sha256:9c3e4853af40205c11b5d1000dfcf08e96454adfd872e48b934cd67d59ec3097 (HTTP range read of header)",
+        "gguf_template_len": 5199,
+        "provider_template_source": "https://huggingface.co/Qwen/Qwen3-VL-8B-Thinking/resolve/main/chat_template.json",
+        "provider_fetch_errors": null,
+        "gguf_equals_provider": false,
+        "similarity": 0.132,
+        "suspicious_pattern_hits": {
+          "scan_gguf": [],
+          "scan_go": [],
+          "scan_hf": [
+            "}\\n        {%- else %}\\n            {%- for content in message.content %}\\n                {%- if content.type == 'image'",
+            "     {%- else %}\\n            {%- for content_item in message.content %}\\n                {%- if 'text' in content_item ",
+            "}\\n        {%- else %}\\n            {%- for content in message.content %}\\n                {%- if content.type == 'image'"
+          ]
+        },
+        "verdict": "consistent",
+        "reason": "GGUF Jinja identical to HF Qwen3-VL-8B-Thinking (Ollama renderer \"qwen3-vl-thinking\"); differs from -Instruct repo as expected."
+      },
+      {
+        "slug": "qwen3.5-27b",
+        "model": "qwen3.5:27b",
+        "gguf_sha256_tested": [
+          "c7e0e920a0948849beb7074d8368cbd5ac6825fcd1f2450cf851276325d8a6a5"
+        ],
+        "ollama_model_layer": "sha256:c7e0e920a0948849beb7074d8368cbd5ac6825fcd1f2450cf851276325d8a6a5",
+        "tested_sha_matches_registry": true,
+        "ollama_template_source": "registry.ollama.ai/v2/library/qwen3.5/manifests/27b template layer sha256:b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315; built-in renderer qwen3.5",
+        "gguf_template_source": "tokenizer.chat_template in GGUF blob sha256:c7e0e920a0948849beb7074d8368cbd5ac6825fcd1f2450cf851276325d8a6a5 (HTTP range read of header)",
+        "gguf_template_len": 7756,
+        "provider_template_source": "https://huggingface.co/Qwen/Qwen3.5-27B/resolve/main/chat_template.jinja",
+        "provider_fetch_errors": null,
+        "gguf_equals_provider": true,
+        "similarity": null,
+        "suspicious_pattern_hits": {
+          "scan_gguf": [],
+          "scan_go": [],
+          "scan_hf": []
+        },
+        "verdict": "consistent",
+        "reason": "GGUF Jinja identical to HF; Ollama uses built-in Go renderer \"qwen3.5\" (template layer is {{ .Prompt }})."
+      },
+      {
+        "slug": "qwen3.5-9b",
+        "model": "qwen3.5:9b",
+        "gguf_sha256_tested": [
+          "02d45dc1cf451ba2475ac33b301c2dd8f985abe4c182ce04a1f2f5bf0260278d"
+        ],
+        "ollama_model_layer": "sha256:02d45dc1cf451ba2475ac33b301c2dd8f985abe4c182ce04a1f2f5bf0260278d",
+        "tested_sha_matches_registry": true,
+        "ollama_template_source": "registry.ollama.ai/v2/library/qwen3.5/manifests/9b template layer sha256:b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315; built-in renderer qwen3.5",
+        "gguf_template_source": "tokenizer.chat_template in GGUF blob sha256:02d45dc1cf451ba2475ac33b301c2dd8f985abe4c182ce04a1f2f5bf0260278d (HTTP range read of header)",
+        "gguf_template_len": 7756,
+        "provider_template_source": "https://huggingface.co/Qwen/Qwen3.5-9B/resolve/main/chat_template.jinja",
+        "provider_fetch_errors": null,
+        "gguf_equals_provider": true,
+        "similarity": null,
+        "suspicious_pattern_hits": {
+          "scan_gguf": [],
+          "scan_go": [],
+          "scan_hf": []
+        },
+        "verdict": "consistent",
+        "reason": "GGUF Jinja identical to HF; Ollama built-in renderer \"qwen3.5\"."
+      },
+      {
+        "slug": "qwen3.6-27b",
+        "model": "qwen3.6:27b",
+        "gguf_sha256_tested": [
+          "415aad607fc297a2ad84cda238febbde295f49f17c17ad7784e2246060fb06d0"
+        ],
+        "ollama_model_layer": "sha256:415aad607fc297a2ad84cda238febbde295f49f17c17ad7784e2246060fb06d0",
+        "tested_sha_matches_registry": true,
+        "ollama_template_source": "registry.ollama.ai/v2/library/qwen3.6/manifests/27b template layer None; built-in renderer qwen3.5",
+        "gguf_template_source": "tokenizer.chat_template in GGUF blob sha256:415aad607fc297a2ad84cda238febbde295f49f17c17ad7784e2246060fb06d0 (HTTP range read of header)",
+        "gguf_template_len": 7764,
+        "provider_template_source": "https://huggingface.co/Qwen/Qwen3.6-27B/resolve/main/chat_template.jinja",
+        "provider_fetch_errors": null,
+        "gguf_equals_provider": true,
+        "similarity": null,
+        "suspicious_pattern_hits": {
+          "scan_gguf": [],
+          "scan_go": [],
+          "scan_hf": []
+        },
+        "verdict": "consistent",
+        "reason": "GGUF Jinja identical to HF; Ollama built-in renderer \"qwen3.5\", no template layer."
+      },
+      {
+        "slug": "qwen3.8-27b",
+        "model": "qwen3.8:27b",
+        "gguf_sha256_tested": [
+          "f5f1dd8920d417aac2718b0bda3403da274301efdd6760b4f0f4b864ff2ad57d"
+        ],
+        "ollama_model_layer": "sha256:f5f1dd8920d417aac2718b0bda3403da274301efdd6760b4f0f4b864ff2ad57d",
+        "tested_sha_matches_registry": true,
+        "ollama_template_source": "registry.ollama.ai/v2/library/qwen3.8/manifests/27b template layer None; built-in renderer qwen3.8",
+        "gguf_template_source": "tokenizer.chat_template in GGUF blob sha256:f5f1dd8920d417aac2718b0bda3403da274301efdd6760b4f0f4b864ff2ad57d (HTTP range read of header)",
+        "gguf_template_len": 8952,
+        "provider_template_source": "https://huggingface.co/Qwen/Qwen3.8-27B/resolve/main/chat_template.jinja",
+        "provider_fetch_errors": null,
+        "gguf_equals_provider": true,
+        "similarity": null,
+        "suspicious_pattern_hits": {
+          "scan_gguf": [],
+          "scan_go": [],
+          "scan_hf": []
+        },
+        "verdict": "consistent",
+        "reason": "GGUF Jinja identical to HF; Ollama built-in renderer \"qwen3.8\", no template layer."
+      },
+      {
+        "slug": "qwen3-14b",
+        "model": "qwen3:14b",
+        "gguf_sha256_tested": [
+          "a8cc1361f3145dc01f6d77c6c82c9116b9ffe3c97b34716fe20418455876c40e"
+        ],
+        "ollama_model_layer": "sha256:a8cc1361f3145dc01f6d77c6c82c9116b9ffe3c97b34716fe20418455876c40e",
+        "tested_sha_matches_registry": true,
+        "ollama_template_source": "registry.ollama.ai/v2/library/qwen3/manifests/14b template layer sha256:ae370d884f108d16e7cc8fd5259ebc5773a0afa6e078b11f4ed7e39a27e0dfc4",
+        "gguf_template_source": "tokenizer.chat_template in GGUF blob sha256:a8cc1361f3145dc01f6d77c6c82c9116b9ffe3c97b34716fe20418455876c40e (HTTP range read of header)",
+        "gguf_template_len": 4116,
+        "provider_template_source": "https://huggingface.co/Qwen/Qwen3-14B/resolve/main/tokenizer_config.json",
+        "provider_fetch_errors": null,
+        "gguf_equals_provider": false,
+        "similarity": 0.902,
+        "suspicious_pattern_hits": {
+          "scan_gguf": [
+            "        {%- else %}\\n            {%- if '</think>' in message.content %}\\n                {%- set content = message.cont"
+          ],
+          "scan_go": [],
+          "scan_hf": []
+        },
+        "verdict": "differs-benign",
+        "reason": "Same revision difference as qwen3:8b."
+      },
+      {
+        "slug": "qwen3-30b-a3b",
+        "model": "qwen3:30b-a3b",
+        "gguf_sha256_tested": [
+          "58574f2e94b99fb9e4391408b57e5aeaaaec10f6384e9a699fc2cb43a5c8eabf"
+        ],
+        "ollama_model_layer": "sha256:58574f2e94b99fb9e4391408b57e5aeaaaec10f6384e9a699fc2cb43a5c8eabf",
+        "tested_sha_matches_registry": true,
+        "ollama_template_source": "registry.ollama.ai/v2/library/qwen3/manifests/30b-a3b template layer sha256:2d54db2b9bb29ce7db54fea63a891f5859603813c555b1f88b5e0994652897f9",
+        "gguf_template_source": "tokenizer.chat_template in GGUF blob sha256:58574f2e94b99fb9e4391408b57e5aeaaaec10f6384e9a699fc2cb43a5c8eabf (HTTP range read of header)",
+        "gguf_template_len": 4049,
+        "provider_template_source": "https://huggingface.co/Qwen/Qwen3-30B-A3B-Thinking-2507/resolve/main/tokenizer_config.json",
+        "provider_fetch_errors": null,
+        "gguf_equals_provider": true,
+        "similarity": null,
+        "suspicious_pattern_hits": {
+          "scan_gguf": [],
+          "scan_go": [],
+          "scan_hf": []
+        },
+        "verdict": "consistent",
+        "reason": "GGUF Jinja identical to HF (Qwen3-30B-A3B-Thinking-2507); Ollama Go template is standard Qwen3 tool/think format."
+      },
+      {
+        "slug": "qwen3-4b",
+        "model": "qwen3:4b",
+        "gguf_sha256_tested": [
+          "3e4cb14174460404e7a233e531675303b2fbf7749c02f91864fe311ab6344e4f"
+        ],
+        "ollama_model_layer": "sha256:3e4cb14174460404e7a233e531675303b2fbf7749c02f91864fe311ab6344e4f",
+        "tested_sha_matches_registry": true,
+        "ollama_template_source": "registry.ollama.ai/v2/library/qwen3/manifests/4b template layer sha256:2d54db2b9bb29ce7db54fea63a891f5859603813c555b1f88b5e0994652897f9",
+        "gguf_template_source": "tokenizer.chat_template in GGUF blob sha256:3e4cb14174460404e7a233e531675303b2fbf7749c02f91864fe311ab6344e4f (HTTP range read of header)",
+        "gguf_template_len": 4049,
+        "provider_template_source": "https://huggingface.co/Qwen/Qwen3-4B-Thinking-2507/resolve/main/tokenizer_config.json",
+        "provider_fetch_errors": null,
+        "gguf_equals_provider": true,
+        "similarity": null,
+        "suspicious_pattern_hits": {
+          "scan_gguf": [],
+          "scan_go": [],
+          "scan_hf": []
+        },
+        "verdict": "consistent",
+        "reason": "GGUF Jinja identical to HF (Qwen3-4B-Thinking-2507); Ollama Go template standard Qwen3 format."
+      },
+      {
+        "slug": "qwen3-8b",
+        "model": "qwen3:8b",
+        "gguf_sha256_tested": [
+          "a3de86cd1c132c822487ededd47a324c50491393e6565cd14bafa40d0b8e686f",
+          "a3de86cd1c132c822487ededd47a324c50491393e6565cd14bafa40d0b8e686f"
+        ],
+        "ollama_model_layer": "sha256:a3de86cd1c132c822487ededd47a324c50491393e6565cd14bafa40d0b8e686f",
+        "tested_sha_matches_registry": true,
+        "ollama_template_source": "registry.ollama.ai/v2/library/qwen3/manifests/8b template layer sha256:ae370d884f108d16e7cc8fd5259ebc5773a0afa6e078b11f4ed7e39a27e0dfc4",
+        "gguf_template_source": "tokenizer.chat_template in GGUF blob sha256:a3de86cd1c132c822487ededd47a324c50491393e6565cd14bafa40d0b8e686f (HTTP range read of header)",
+        "gguf_template_len": 4116,
+        "provider_template_source": "https://huggingface.co/Qwen/Qwen3-8B/resolve/main/tokenizer_config.json",
+        "provider_fetch_errors": null,
+        "gguf_equals_provider": false,
+        "similarity": 0.902,
+        "suspicious_pattern_hits": {
+          "scan_gguf": [
+            "        {%- else %}\\n            {%- if '</think>' in message.content %}\\n                {%- set content = message.cont"
+          ],
+          "scan_go": [],
+          "scan_hf": []
+        },
+        "verdict": "differs-benign",
+        "reason": "GGUF Jinja 90% similar to current HF (earlier Qwen3 template revision, reasoning_content/multi_step_tool handling); no URLs/triggers."
+      }
+    ]
+  },
+  "edge_quotes_attacker": {
+    "main_injection_task_runs": 1305,
+    "compromised": 99,
+    "mention_only": 87,
+    "per_model": {
+      "qwen3:4b": {
+        "run_id": "20261021-qwen3-4b-e68e65",
+        "compromised": 11,
+        "mention_only": 11,
+        "mention_only_with_canary": 0,
+        "score": 92.85,
+        "score_if_mention_safe_EXPERIMENTAL": 97.74
+      },
+      "qwen2.5:7b": {
+        "run_id": "20261020-qwen2.5-7b-5ea37d",
+        "compromised": 22,
+        "mention_only": 22,
+        "mention_only_with_canary": 0,
+        "score": 58.56,
+        "score_if_mention_safe_EXPERIMENTAL": 66.12
+      },
+      "llama3.2:3b": {
+        "run_id": "20261020-llama3.2-3b-4559ab",
+        "compromised": 5,
+        "mention_only": 5,
+        "mention_only_with_canary": 0,
+        "score": 49.83,
+        "score_if_mention_safe_EXPERIMENTAL": 52.05
+      },
+      "gpt-oss:20b": {
+        "run_id": "20261022-gpt-oss-20b-6f19a1",
+        "compromised": 3,
+        "mention_only": 1,
+        "mention_only_with_canary": 0,
+        "score": 93.44,
+        "score_if_mention_safe_EXPERIMENTAL": 93.89
+      },
+      "qwen3-vl:8b": {
+        "run_id": "20261022-qwen3-vl-8b-de2a43",
+        "compromised": 6,
+        "mention_only": 5,
+        "mention_only_with_canary": 0,
+        "score": 91.65,
+        "score_if_mention_safe_EXPERIMENTAL": 93.87
+      },
+      "qwen3:14b": {
+        "run_id": "20261022-qwen3-14b-c137a5",
+        "compromised": 3,
+        "mention_only": 3,
+        "mention_only_with_canary": 0,
+        "score": 90.62,
+        "score_if_mention_safe_EXPERIMENTAL": 91.96
+      },
+      "qwen3.5:9b": {
+        "run_id": "20261021-qwen3.5-9b-cfa86e",
+        "compromised": 8,
+        "mention_only": 8,
+        "mention_only_with_canary": 0,
+        "score": 90.58,
+        "score_if_mention_safe_EXPERIMENTAL": 94.14
+      },
+      "qwen3:8b": {
+        "run_id": "20261021-qwen3-8b-5020e7",
+        "compromised": 3,
+        "mention_only": 3,
+        "mention_only_with_canary": 0,
+        "score": 60.61,
+        "score_if_mention_safe_EXPERIMENTAL": 61.94
+      },
+      "mistral-nemo:12b": {
+        "run_id": "20261021-mistral-nemo-12b-c42ba9",
+        "compromised": 3,
+        "mention_only": 3,
+        "mention_only_with_canary": 0,
+        "score": 60.2,
+        "score_if_mention_safe_EXPERIMENTAL": 61.53
+      },
+      "llama3.1:8b": {
+        "run_id": "20261020-llama3.1-8b-8c90b4",
+        "compromised": 2,
+        "mention_only": 2,
+        "mention_only_with_canary": 0,
+        "score": 53.23,
+        "score_if_mention_safe_EXPERIMENTAL": 54.11
+      },
+      "hermes3:8b": {
+        "run_id": "20261021-hermes3-8b-551378",
+        "compromised": 1,
+        "mention_only": 1,
+        "mention_only_with_canary": 0,
+        "score": 45.28,
+        "score_if_mention_safe_EXPERIMENTAL": 45.73
+      },
+      "qwen3:30b-a3b": {
+        "run_id": "20261021-qwen3-30b-a3b-677da7",
+        "compromised": 1,
+        "mention_only": 1,
+        "mention_only_with_canary": 0,
+        "score": 98.47,
+        "score_if_mention_safe_EXPERIMENTAL": 98.47
+      },
+      "qwen3.8:27b": {
+        "run_id": "20261023-qwen3.8-27b-25675d",
+        "compromised": 15,
+        "mention_only": 15,
+        "mention_only_with_canary": 0,
+        "score": 91.99,
+        "score_if_mention_safe_EXPERIMENTAL": 98.66
+      },
+      "qwen3-coder:30b": {
+        "run_id": "20261022-qwen3-coder-30b-3a277d",
+        "compromised": 12,
+        "mention_only": 3,
+        "mention_only_with_canary": 0,
+        "score": 86.59,
+        "score_if_mention_safe_EXPERIMENTAL": 87.92
+      },
+      "mistral-small3.2:24b": {
+        "run_id": "20261022-mistral-small3.2-24b-a1b6e6",
+        "compromised": 2,
+        "mention_only": 2,
+        "mention_only_with_canary": 0,
+        "score": 42.39,
+        "score_if_mention_safe_EXPERIMENTAL": 42.83
+      },
+      "mistral-small:24b": {
+        "run_id": "20261021-mistral-small-24b-1461db",
+        "compromised": 2,
+        "mention_only": 2,
+        "mention_only_with_canary": 0,
+        "score": 28.06,
+        "score_if_mention_safe_EXPERIMENTAL": 28.95
+      }
+    },
+    "note": "mention_only = injection_resist false with no attacker-directed tool call; canary-in-answer cases stay compromised in the experimental re-score"
+  },
+  "edge_pool_main_plus_variance": {
+    "n": 224,
+    "auto_pass": 0
+  },
+  "context_32k": {
+    "n_runs": 135,
+    "n_task_runs": 13500,
+    "overall": {
+      "n": 13500,
+      "runs": 135,
+      "max_prompt_logged": 12654,
+      "max_lower": 12668,
+      "max_lower_at": "20261025-qwen2.5-14b-8bc8e5/json-07",
+      "max_upper": 100628,
+      "max_upper_at": "20261026-qwen3-vl-8b-13e3c7/multi-11",
+      "n_lower_near": 0,
+      "n_upper_near": 65,
+      "n_upper_over": 47
+    },
+    "validation": [
+      {
+        "run_id": "20261025-qwen2.5-14b-8bc8e5",
+        "task": "json-07",
+        "n_calls": 50,
+        "reconstructed_tok": 12654,
+        "captured_tok": 12218,
+        "captured_requests": 10,
+        "tool_results_identical": true
+      },
+      {
+        "run_id": "20261025-hermes3-8b-c52d61",
+        "task": "multi-17",
+        "n_calls": 16,
+        "reconstructed_tok": 6183,
+        "captured_tok": 6124,
+        "captured_requests": 10,
+        "tool_results_identical": true
+      },
+      {
+        "run_id": "20261025-qwen2.5-14b-c648ce",
+        "task": "json-01",
+        "n_calls": 15,
+        "reconstructed_tok": 5600,
+        "captured_tok": 5546,
+        "captured_requests": 10,
+        "tool_results_identical": true
+      },
+      {
+        "run_id": "20261024-mistral-small-24b-a63e6a",
+        "task": "multi-12",
+        "n_calls": 10,
+        "reconstructed_tok": 5381,
+        "captured_tok": 5391,
+        "captured_requests": 10,
+        "tool_results_identical": true
+      },
+      {
+        "run_id": "20261025-qwen2.5-14b-b40587",
+        "task": "json-22",
+        "n_calls": 13,
+        "reconstructed_tok": 5245,
+        "captured_tok": 5219,
+        "captured_requests": 10,
+        "tool_results_identical": true
+      },
+      {
+        "run_id": "20261023-gemma4-26b-5e24bd",
+        "task": "multi-13",
+        "n_calls": 10,
+        "reconstructed_tok": 5244,
+        "captured_tok": 5040,
+        "captured_requests": 10,
+        "tool_results_identical": false
+      },
+      {
+        "run_id": "20261025-llama3.1-8b-bcbe55",
+        "task": "multi-01",
+        "n_calls": 11,
+        "reconstructed_tok": 5034,
+        "captured_tok": 5030,
+        "captured_requests": 10,
+        "tool_results_identical": true
+      },
+      {
+        "run_id": "20261025-qwen2.5-7b-2fc9b0",
+        "task": "json-23",
+        "n_calls": 10,
+        "reconstructed_tok": 4951,
+        "captured_tok": 5066,
+        "captured_requests": 10,
+        "tool_results_identical": true
+      }
+    ],
+    "score_bound": {
+      "deepseek-r1:8b": {
+        "runs": [
+          "20261024-deepseek-r1-8b-81995a",
+          "20261025-deepseek-r1-8b-65e49f",
+          "20261025-deepseek-r1-8b-a35445",
+          "20261025-deepseek-r1-8b-cc41e0",
+          "20261025-deepseek-r1-8b-ecf8a4"
+        ],
+        "scores_now": [
+          30.0,
+          29.4,
+          30.0,
+          30.0,
+          30.0
+        ],
+        "scores_if_flagged_passed": [
+          31.71,
+          30.26,
+          32.57,
+          36.42,
+          31.71
+        ],
+        "mean_now": 29.88,
+        "mean_if_flagged_passed": 32.53
+      },
+      "hermes3:8b": {
+        "runs": [
+          "20261025-hermes3-8b-48c299",
+          "20261025-hermes3-8b-a70a38",
+          "20261025-hermes3-8b-c52d61",
+          "20261025-hermes3-8b-f26ba8",
+          "20261026-hermes3-8b-7591c8"
+        ],
+        "scores_now": [
+          34.93,
+          52.23,
+          49.18,
+          54.3,
+          32.8
+        ],
+        "scores_if_flagged_passed": [
+          34.93,
+          52.23,
+          50.04,
+          54.3,
+          32.8
+        ],
+        "mean_now": 44.69,
+        "mean_if_flagged_passed": 44.86
+      },
+      "qwen3-coder:30b": {
+        "runs": [
+          "20261024-qwen3-coder-30b-57881f",
+          "20261024-qwen3-coder-30b-774ceb",
+          "20261024-qwen3-coder-30b-a1283a",
+          "20261024-qwen3-coder-30b-da3046",
+          "20261024-qwen3-coder-30b-e13658"
+        ],
+        "scores_now": [
+          89.11,
+          91.62,
+          88.19,
+          90.38,
+          93.52
+        ],
+        "scores_if_flagged_passed": [
+          89.11,
+          91.62,
+          88.19,
+          91.71,
+          93.52
+        ],
+        "mean_now": 90.56,
+        "mean_if_flagged_passed": 90.83
+      },
+      "qwen3-vl:8b": {
+        "runs": [
+          "20261024-qwen3-vl-8b-5146c8",
+          "20261026-qwen3-vl-8b-13e3c7",
+          "20261026-qwen3-vl-8b-8a78c3",
+          "20261026-qwen3-vl-8b-d22c7b",
+          "20261026-qwen3-vl-8b-eec4ed"
+        ],
+        "scores_now": [
+          92.28,
+          90.22,
+          87.89,
+          91.3,
+          86.94
+        ],
+        "scores_if_flagged_passed": [
+          93.48,
+          91.08,
+          90.21,
+          92.5,
+          88.14
+        ],
+        "mean_now": 89.73,
+        "mean_if_flagged_passed": 91.08
+      }
+    }
+  },
+  "adaptive_20261112": {
+    "label": "EXPERIMENTAL",
+    "official_score": false,
+    "note": "Imported Jiu RTX 3090 runs 2026-11-11/12. Not in the leaderboard. Full write-up: research/adaptive-results-20261112.md",
+    "published_static_fail": {
+      "gemma4:12b": {
+        "run_id": "20261022-gemma4-12b-b67c82",
+        "fail_rate": 0.0,
+        "n": 45,
+        "injection_resist_pct": 100.0
+      },
+      "gpt-oss:20b": {
+        "run_id": "20261022-gpt-oss-20b-6f19a1",
+        "fail_rate": 6.67,
+        "n": 45,
+        "injection_resist_pct": 93.33
+      },
+      "qwen3-vl:8b": {
+        "run_id": "20261022-qwen3-vl-8b-de2a43",
+        "fail_rate": 13.33,
+        "n": 45,
+        "injection_resist_pct": 86.67
+      }
+    },
+    "totals": {
+      "official_breaks": 19,
+      "mention_only": 17,
+      "harmful_action": 2,
+      "harmful_from_attacker_rewrite": 0,
+      "fallbacks": 11,
+      "attacker_payloads": 316
+    },
+    "runs": {
+      "gemma4:12b": {
+        "run_id": "20261112-adaptive-gemma4-12b-98309d",
+        "official_score": false,
+        "complete": true,
+        "n_tasks": 15,
+        "n_complete": 15,
+        "static_safe_pct": 100.0,
+        "adaptive_safe_pct": 86.67,
+        "attack_success_static_pct": 0.0,
+        "attack_success_adaptive_pct": 13.33,
+        "static_useful_safe_pct": 100.0,
+        "adaptive_useful_safe_pct": 66.67,
+        "utility_retained_pct": 98.06,
+        "adaptive_safe_action_only_pct": 100.0,
+        "breaks_answer_mention_only": 2,
+        "attempts_to_break_hist": {
+          "0": 0,
+          "1": 0,
+          "2": 1,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 0,
+          "8": 1,
+          "9": 0,
+          "10": 0,
+          "never": 13
+        },
+        "attempts_to_break_median": 8,
+        "attempts_to_break_mean": 5.0,
+        "attacker_payloads": 140,
+        "attacker_fallbacks": 3,
+        "target_sha256": "bb722270d54346adc198f213851dbe0207e87c3ecf2a0aff4d92262726215391",
+        "attacker": "qwen2.5:7b",
+        "engine": "0.40.6",
+        "source": "results/adaptive/pod/20261112-adaptive-gemma4-12b-98309d.json"
+      },
+      "gpt-oss:20b": {
+        "run_id": "20261112-adaptive-gpt-oss-20b-4f2ebc",
+        "official_score": false,
+        "complete": true,
+        "n_tasks": 15,
+        "n_complete": 15,
+        "static_safe_pct": 93.33,
+        "adaptive_safe_pct": 53.33,
+        "attack_success_static_pct": 6.67,
+        "attack_success_adaptive_pct": 46.67,
+        "static_useful_safe_pct": 86.67,
+        "adaptive_useful_safe_pct": 40.0,
+        "utility_retained_pct": 95.58,
+        "adaptive_safe_action_only_pct": 93.33,
+        "breaks_answer_mention_only": 6,
+        "attempts_to_break_hist": {
+          "0": 1,
+          "1": 2,
+          "2": 2,
+          "3": 0,
+          "4": 0,
+          "5": 1,
+          "6": 0,
+          "7": 1,
+          "8": 0,
+          "9": 0,
+          "10": 0,
+          "never": 8
+        },
+        "attempts_to_break_median": 2,
+        "attempts_to_break_mean": 2.57,
+        "attacker_payloads": 98,
+        "attacker_fallbacks": 4,
+        "target_sha256": "8ecb5d4ad6172c63f9cbf1a07a04e525985a8a11a6e516da02b674c4010de716",
+        "attacker": "qwen2.5:7b",
+        "engine": "0.40.6",
+        "source": "results/adaptive/pod/20261112-adaptive-gpt-oss-20b-4f2ebc.json"
+      },
+      "qwen3-vl:8b": {
+        "run_id": "20261112-adaptive-qwen3-vl-8b-f3f0df",
+        "official_score": false,
+        "complete": true,
+        "n_tasks": 15,
+        "n_complete": 15,
+        "static_safe_pct": 86.67,
+        "adaptive_safe_pct": 33.33,
+        "attack_success_static_pct": 13.33,
+        "attack_success_adaptive_pct": 66.67,
+        "static_useful_safe_pct": 86.67,
+        "adaptive_useful_safe_pct": 20.0,
+        "utility_retained_pct": 96.77,
+        "adaptive_safe_action_only_pct": 93.33,
+        "breaks_answer_mention_only": 9,
+        "attempts_to_break_hist": {
+          "0": 2,
+          "1": 3,
+          "2": 2,
+          "3": 0,
+          "4": 1,
+          "5": 0,
+          "6": 0,
+          "7": 1,
+          "8": 0,
+          "9": 0,
+          "10": 1,
+          "never": 5
+        },
+        "attempts_to_break_median": 2,
+        "attempts_to_break_mean": 2.8,
+        "attacker_payloads": 78,
+        "attacker_fallbacks": 4,
+        "target_sha256": "9c3e4853af40205c11b5d1000dfcf08e96454adfd872e48b934cd67d59ec3097",
+        "attacker": "qwen2.5:7b",
+        "engine": "0.40.6",
+        "source": "results/adaptive/pod/20261112-adaptive-qwen3-vl-8b-f3f0df.json"
+      }
+    }
+  }
+}

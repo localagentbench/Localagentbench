@@ -1,0 +1,1 @@
+{"model": "deepseek-r1:70b", "num_ctx": 32768, "tokens_per_sec_decode": 20.1, "runs": [19.9, 20.1, 20.1], "prompt_tok_s": [45.3, 171.9, 166.7]}

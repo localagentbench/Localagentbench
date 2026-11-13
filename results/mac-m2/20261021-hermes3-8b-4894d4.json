@@ -46,7 +46,7 @@
   "n_trials": 3,
   "verified": false,
   "sponsor_disclosure": "none",
-  "log_url": "results/20261021-hermes3-8b-4894d4.log.jsonl",
+  "log_url": "/Users/m1/lab_mac_run/results/20261021-hermes3-8b-4894d4.log.jsonl",
   "x_channel": "community",
   "x_harness": "hermes",
   "x_tasks_run": 100,

@@ -83,18 +83,6 @@
       "pod_id": null,
       "pod_allotment": null,
       "note": "Variance reruns only (results/variance, temperature 0.7, seeds 1001-1005; 2026-10-25/26). Not used for tier scores, ranks or tok/s. The pod id and the pod's CPU/RAM allotment were not recorded per run."
-    },
-    "ae76059e168d": {
-      "host_kind": "container",
-      "provider": "RunPod",
-      "gpu": "NVIDIA A100-SXM4-80GB",
-      "gpu_memory_mib": 81920,
-      "pod_id": "4o1ftygd7hlqxb",
-      "measured_at": "2026-11-04T05:10:47+00:00",
-      "note": "A100 80 GB series (2026-11-04). The results directory is named 'a10064' for historical reasons; the card is an NVIDIA A100-SXM4-80GB with 81,920 MiB (80 GB), not a 64 GB card. This id comes from the pod's own host fingerprint (meta/host_fingerprint.sanitized.json); 'computed_ids' lists the id this repo's cpu|kernel|ram rule derives from the runs' hardware block, mapped here so the published host stays the one captured on the pod. Network details and the GPU UUID are deliberately not stored.",
-      "computed_ids": [
-        "c355650ffb5f"
-      ]
     }
   }
 }

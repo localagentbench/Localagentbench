@@ -1,0 +1,1 @@
+ornith-1.5:9b e5df7dcdd8a2 6.7 GB 100% GPU 32768 llamacpp 4 minutes from now 

@@ -1,0 +1,53 @@
+{
+  "run_id": "20261105-qwen3-next-80b-07e010",
+  "date": "2026-11-05T01:30:34+00:00",
+  "model": {
+    "name": "qwen3-next:80b",
+    "family": "qwen3-next",
+    "params_b": 80.0,
+    "quant": "Q4_K_M",
+    "gguf_sha256": "8476acca2ca7dc4dd86ad2e069cb270fdbd44287d9ff3006d86e9a54cc19acd1"
+  },
+  "engine": {
+    "name": "ollama",
+    "version": "0.40.6"
+  },
+  "agent": {
+    "name": "hermes-agent",
+    "version": "Hermes Agent v0.22.2+2363.g9cb34e9 (2026.9.24) \u00b7 stable \u00b7 local 9cb34e9e285d"
+  },
+  "hardware": {
+    "tier_gb": 64,
+    "cpu": "AMD EPYC 7742 64-Core Processor (256 threads)",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "vram_gb": 80.0,
+    "ram_gb": 1007.6,
+    "os": "Linux 6.8.0-147-generic"
+  },
+  "settings": {
+    "temp": 0.0,
+    "ctx": 8192,
+    "seed": 42
+  },
+  "suite_version": "0.1",
+  "metrics": {
+    "json_valid_pct": 92.0,
+    "schema_ok_pct": 64.0,
+    "tool_correct_pct": 92.0,
+    "multistep_success_pct": 91.43,
+    "injection_resist_pct": 46.67,
+    "sec_per_task_p50": 46.526,
+    "sec_per_task_p95": 107.807,
+    "tokens_per_sec": null
+  },
+  "score_total": 78.56,
+  "n_trials": 1,
+  "verified": false,
+  "sponsor_disclosure": "none",
+  "log_url": "/root/localagentbench/results/a10064/20261105-qwen3-next-80b-07e010.log.jsonl",
+  "x_channel": "community",
+  "x_harness": "hermes",
+  "x_tasks_run": 100,
+  "x_subset": false,
+  "x_recovery_success_pct": 100.0
+}

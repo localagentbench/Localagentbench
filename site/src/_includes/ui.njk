@@ -1,0 +1,28 @@
+{% macro tip(key) %}{% set g = i18n[locale].glossary[key] %}<button type="button" class="tip" aria-describedby="tip-{{ key }}"><span class="tip-term">{{ g.term }}</span><span class="tip-bubble" role="tooltip" id="tip-{{ key }}">{{ g.tip }}</span></button>{% endmacro %}
+
+{% macro scorebar(label, value, tiptext) %}
+{% set v = value if value != null else 0 %}
+<div class="sbar"{% if tiptext %} title="{{ tiptext }}"{% endif %}>
+  <span class="sbar-l">{{ label }}</span>
+  <div class="sbar-track" role="meter" aria-label="{{ label }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ v | round }}">
+    <span class="sbar-fill" style="width: {% if v > 100 %}100{% elif v < 0 %}0{% else %}{{ v }}{% endif %}%"></span>
+  </div>
+  <span class="sbar-v">{{ value | fmt(0) if value != null else "—" }}</span>
+</div>
+{% endmacro %}
+
+{% macro verdict(score, key) %}
+{% set U = i18n[locale].ui %}
+{% if key %}{% set k = key %}
+{% elif score >= 90 %}{% set k = "excellent" %}
+{% elif score >= 70 %}{% set k = "solid" %}
+{% elif score >= 50 %}{% set k = "mixed" %}
+{% elif score >= 30 %}{% set k = "weak" %}
+{% else %}{% set k = "fails" %}
+{% endif %}
+<p class="verdict verdict-{{ k }}">{{ U.verdicts[k] }}</p>
+{% endmacro %}
+
+{% macro catlist(items, empty) %}
+{% if items and items.length %}<ul class="catlist">{% for x in items %}<li>{{ x }}</li>{% endfor %}</ul>{% else %}<p class="muted small">{{ empty }}</p>{% endif %}
+{% endmacro %}

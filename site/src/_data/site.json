@@ -1,0 +1,2 @@
+{ "name": "Local Agent Bench", "url": "https://localagentbench.com", "tagline": "Which local LLMs actually work for agents?",
+  "description": "Leaderboard of local LLMs on agent tool-calling — JSON, schema, tool selection, multi-step and prompt-injection resistance — by VRAM tier (fits in 8/16/24 GB) on Ollama." }

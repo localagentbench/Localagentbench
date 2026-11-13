@@ -1,0 +1,1 @@
+nemotron-3-nano:4b d94b6dfae26d 3.5 GB 100% GPU 32768 llamacpp 4 minutes from now 

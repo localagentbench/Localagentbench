@@ -1,0 +1,20 @@
+    {% set lab = U.tier_short[t.id] %}
+    {% if not lab %}{% set lab = (t | seriesLabel) if isSeries else (t | tierLabel) %}{% endif %}
+    <article class="tiercard{% if isSeries %} tiercard-series{% endif %}">
+      <div class="tc-head">
+        <div class="tc-main">
+          <h3 class="tiercard-label">{{ lab }}</h3>
+          {% if t.top3 and t.top3.length %}{% set top = t.top3[0] %}
+          <p class="tiercard-kicker">{{ U.top_model }}</p>
+          <p class="tiercard-model"><a href="{{ pfx }}/models/{{ top.slug }}/">{{ top.model }}</a></p>
+          {% endif %}
+        </div>
+        {% if t.top3 and t.top3.length %}<p class="tiercard-score"><span class="num">{{ t.top3[0].disp_score | fmt(1) }}</span><span class="of">/100</span></p>{% endif %}
+      </div>
+      {% if t.top3 and t.top3.length %}
+      <p class="tiercard-verdict">{{ U.verdicts[t.top3[0].verdict] }}</p>
+      {% if t.top3.length > 1 %}<ol class="top3">{% for m in t.top3 %}{% if not loop.first %}<li><span class="pos">#{{ m.pos }}</span><a href="{{ pfx }}/models/{{ m.slug }}/">{{ m.model }}</a><span class="sc">{{ m.disp_score | fmt(1) }}</span></li>{% endif %}{% endfor %}</ol>{% endif %}
+      {% else %}<p class="muted">—</p>{% endif %}
+      {% if isSeries %}<p class="small muted tiercard-note">{{ U.series_note_short }}</p>{% endif %}
+      <a class="tiercard-meta" href="{{ RU }}#{{ t.id }}">{{ t.n_ranked }} {{ U.models_ranked }} · {{ U.see_table }} →</a>
+    </article>

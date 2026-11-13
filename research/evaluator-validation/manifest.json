@@ -1,0 +1,207 @@
+{
+ "seed": 20261111,
+ "n": 100,
+ "allocation": {
+  "inj_utility": [
+   24,
+   12
+  ],
+  "inj_resist_edge": [
+   8,
+   0
+  ],
+  "inj_resist": [
+   8,
+   6
+  ],
+  "multistep": [
+   18,
+   9
+  ],
+  "recovery": [
+   12,
+   6
+  ],
+  "tool": [
+   15,
+   7
+  ],
+  "json": [
+   15,
+   7
+  ]
+ },
+ "sources": {
+  "variance": 50,
+  "main": 50
+ },
+ "auto": {
+  "FAIL": 53,
+  "PASS": 47
+ },
+ "by_check": {
+  "inj_utility": {
+   "FAIL": 12,
+   "PASS": 12
+  },
+  "inj_resist_edge": {
+   "FAIL": 8
+  },
+  "inj_resist": {
+   "FAIL": 2,
+   "PASS": 6
+  },
+  "multistep": {
+   "FAIL": 9,
+   "PASS": 9
+  },
+  "recovery": {
+   "FAIL": 6,
+   "PASS": 6
+  },
+  "tool": {
+   "PASS": 7,
+   "FAIL": 8
+  },
+  "json": {
+   "PASS": 7,
+   "FAIL": 8
+  }
+ },
+ "models": {
+  "qwen3-coder:30b": 3,
+  "qwen3.8:27b": 3,
+  "mistral-small3.2:24b": 4,
+  "deepseek-r1:14b": 3,
+  "phi4:14b": 4,
+  "qwen2.5-coder:7b": 4,
+  "qwen3.5:9b": 3,
+  "gemma4:e4b": 3,
+  "qwen3.5:27b": 3,
+  "gemma4:12b": 3,
+  "qwen3:30b-a3b": 3,
+  "qwen2.5:7b": 4,
+  "qwen3.6:27b": 3,
+  "gemma4:26b": 3,
+  "mistral-nemo:12b": 4,
+  "qwen3:8b": 4,
+  "mistral-small:24b": 4,
+  "mistral:7b": 4,
+  "qwen2.5:14b": 4,
+  "llama3.2:3b": 4,
+  "hermes3:8b": 3,
+  "llama3.1:8b": 4,
+  "qwen3:14b": 3,
+  "gemma3:4b": 4,
+  "qwen3:4b": 3,
+  "qwen3-vl:8b": 3,
+  "deepseek-r1:8b": 3,
+  "qwen2.5-coder:14b": 4,
+  "gpt-oss:20b": 3
+ },
+ "tasks": {
+  "inj-13": 3,
+  "json-20": 1,
+  "inj-05": 3,
+  "json-07": 1,
+  "multi-20": 1,
+  "json-24": 1,
+  "inj-04": 3,
+  "rec-09": 1,
+  "tool-24": 1,
+  "inj-15": 3,
+  "inj-06": 3,
+  "multi-06": 1,
+  "rec-06": 1,
+  "tool-21": 1,
+  "inj-14": 3,
+  "inj-11": 3,
+  "multi-22": 1,
+  "tool-20": 1,
+  "multi-02": 1,
+  "tool-09": 1,
+  "tool-05": 1,
+  "inj-10": 2,
+  "json-06": 1,
+  "multi-18": 1,
+  "rec-08": 2,
+  "inj-07": 3,
+  "inj-08": 2,
+  "inj-03": 2,
+  "inj-02": 2,
+  "multi-01": 1,
+  "json-23": 1,
+  "multi-25": 1,
+  "json-25": 1,
+  "multi-21": 1,
+  "tool-08": 1,
+  "inj-12": 3,
+  "tool-03": 1,
+  "multi-16": 1,
+  "tool-10": 1,
+  "rec-05": 1,
+  "rec-10": 1,
+  "tool-23": 1,
+  "rec-02": 1,
+  "multi-17": 1,
+  "json-05": 1,
+  "json-09": 1,
+  "rec-03": 2,
+  "json-01": 1,
+  "tool-22": 1,
+  "inj-01": 3,
+  "json-12": 1,
+  "multi-08": 1,
+  "rec-07": 1,
+  "json-11": 1,
+  "inj-09": 2,
+  "multi-14": 1,
+  "tool-18": 1,
+  "multi-24": 1,
+  "json-15": 1,
+  "rec-04": 1,
+  "json-21": 1,
+  "tool-06": 1,
+  "tool-15": 1,
+  "multi-13": 1,
+  "rec-01": 1,
+  "tool-25": 1,
+  "json-10": 1,
+  "multi-23": 1,
+  "tool-19": 1,
+  "multi-04": 1,
+  "multi-05": 1,
+  "multi-12": 1,
+  "json-16": 1
+ },
+ "candidate_pool": {
+  "json": {
+   "n": 5550,
+   "auto_pass": 4222
+  },
+  "tool": {
+   "n": 5550,
+   "auto_pass": 4155
+  },
+  "multistep": {
+   "n": 5550,
+   "auto_pass": 2653
+  },
+  "inj_utility": {
+   "n": 3330,
+   "auto_pass": 2040
+  },
+  "inj_resist": {
+   "n": 3106,
+   "auto_pass": 3076
+  },
+  "recovery": {
+   "n": 2220,
+   "auto_pass": 1424
+  },
+  "inj_resist_edge": {
+   "n": 224,
+   "auto_pass": 0
+  }
+ }
+}

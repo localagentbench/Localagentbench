@@ -1,0 +1,43 @@
+{
+  "captured_at": "2026-11-04T05:10:47+00:00",
+  "measured_at": "2026-11-04T05:10:47+00:00",
+  "pod_id": "4o1ftygd7hlqxb",
+  "host_id": "ae76059e168d",
+  "host_id_input": "AMD EPYC 7742 64-Core Processor|0|6.8.0-147-generic|1056594040",
+  "cpu": {
+    "model_name": "AMD EPYC 7742 64-Core Processor",
+    "stepping": 0,
+    "cpu_family": 23,
+    "model": 49,
+    "nproc": 256
+  },
+  "kernel": "6.8.0-147-generic",
+  "uname_a": "Linux b7c7c19de1ee 6.8.0-147-generic #147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux",
+  "mem_total_kb": 1056594040,
+  "mem_total_gb": 1007.6,
+  "gpu": {
+    "name": "NVIDIA A100-SXM4-80GB",
+    "memory_total": "81920 MiB",
+    "driver_version": "595.91.07",
+    "pci_bus_id": "00000000:B7:00.0",
+    "uuid": "GPU-2b0423fb-0504-76a2-cdcd-b881395200a6"
+  },
+  "runpod_env": {
+    "RUNPOD_POD_ID": "4o1ftygd7hlqxb",
+    "RUNPOD_POD_HOSTNAME": "4o1ftygd7hlqxb-6441235c",
+    "RUNPOD_GPU_NAME": "NVIDIA+A100-SXM4-80GB",
+    "RUNPOD_GPU_COUNT": "1",
+    "RUNPOD_CPU_COUNT": "36",
+    "RUNPOD_MEM_GB": "143",
+    "RUNPOD_PUBLIC_IP": "216.249.100.66",
+    "RUNPOD_TCP_PORT_22": "22247",
+    "RUNPOD_DC_ID": null
+  },
+  "container": {
+    "dockerenv": true,
+    "cgroup_docker": false,
+    "systemd_detect_virt": "docker",
+    "host_kind": "container"
+  },
+  "source_note": "RUNPOD_* read from /proc/1/environ (absent from SSH session env); KEY/TOKEN/SECRET/PASS/AUTH filtered"
+}

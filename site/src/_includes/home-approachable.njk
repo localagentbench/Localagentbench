@@ -1,0 +1,51 @@
+{% set U = i18n[locale].ui %}{% set pfx = "/es" if locale == "es" else "" %}{% set RU = i18n[locale].results_url %}
+{% from "ui.njk" import tip with context %}
+<section class="hero hero-plain">
+  <p class="eyebrow">Local Agent Bench <span class="eyebrow-v">· suite v{{ plain.suite }}</span></p>
+  <h1>{{ U.hero_title }}</h1>
+  <p class="lead">{{ U.hero_plain }}</p>
+  <p class="hero-actions">
+    <a class="btn" href="{{ RU }}">{{ U.hero_cta_tables }}</a>
+    <a class="btn btn-ghost" href="{{ pfx }}/methodology/">{{ U.hero_cta_method }}</a>
+  </p>
+  <p class="small muted hero-gloss">{{ tip("vram") }} · {{ tip("tools") }} · {{ tip("toks") }} · {{ tip("quant") }} · {{ tip("ci") }} · {{ tip("inj") }}</p>
+</section>
+
+<section class="sec pick" aria-labelledby="pick-title">
+  <h2 id="pick-title">{{ U.pick_title }}</h2>
+  <p class="muted">{{ U.pick_sub }}</p>
+  <div class="tiergrid">
+  {% for t in plain.tiers %}{% if t.vram_gb %}{% set isSeries = false %}{% include "tiercard.njk" %}{% endif %}{% endfor %}
+  {% for t in plain.tiers %}{% if not t.vram_gb %}{% set isSeries = false %}{% include "tiercard.njk" %}{% endif %}{% endfor %}
+  {% for t in plain.series %}{% set isSeries = true %}{% include "tiercard.njk" %}{% endfor %}
+  </div>
+  <p class="small muted">{{ U.tied_note }}</p>
+</section>
+
+<div class="twocol">
+<section class="sec howto" aria-labelledby="howto-title">
+  <h2 id="howto-title">{{ U.howto_title }}</h2>
+  <ol class="steps">
+    <li><span class="stepnum" aria-hidden="true">1</span><div><strong>{{ U.howto_1_t }}</strong><span>{{ U.howto_1_d }}</span></div></li>
+    <li><span class="stepnum" aria-hidden="true">2</span><div><strong>{{ U.howto_2_t }}</strong><span>{{ U.howto_2_d }}</span></div></li>
+    <li><span class="stepnum" aria-hidden="true">3</span><div><strong>{{ U.howto_3_t }}</strong><span>{{ U.howto_3_d }}</span></div></li>
+  </ol>
+</section>
+<section class="sec scoring" aria-labelledby="score-title">
+  <h2 id="score-title">{{ U.score_title }}</h2>
+  <p class="muted">{{ U.score_sub }}</p>
+  <ul class="wbars">{% for k, w in {json: 15, schema: 15, tool: 20, multistep: 30, inj: 20} %}
+    <li><div class="wbar-top"><span>{{ U.score_cats[k] }}</span><b>{{ w }}%</b></div><div class="wbar-track"><span style="width:{{ (w / 30 * 100) | round(1) }}%"></span></div></li>{% endfor %}
+  </ul>
+  <ul class="dotnotes small muted">{% for n in U.score_notes %}<li>{{ n }}</li>{% endfor %}</ul>
+  <p class="small"><a href="{{ pfx }}/methodology/">{{ U.score_more }} →</a></p>
+</section>
+</div>
+
+<section class="sec cta-results" id="full-results">
+  <div><h2>{{ U.full_results }}</h2><p class="muted">{{ U.full_results_sub }}</p></div>
+  <p><a class="btn" href="{{ RU }}">{{ U.open_results }} →</a></p>
+</section>
+{% set C = i18n[locale].common %}
+<aside class="sec rent" id="rent-gpu"><div><h2>{{ C.rent_title }}</h2><p>{{ C.rent_body }} <span class="small muted">{{ C.sponsored_note }}</span></p></div>
+<p><a class="btn btn-ghost" href="https://runpod.io?ref=rf178aun" rel="sponsored noopener" target="_blank">{{ C.rent_btn }}</a></p></aside>

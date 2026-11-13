@@ -1,0 +1,148 @@
+{
+ "model": "hermes3:8b",
+ "class_3090": "spill",
+ "trials": [
+  {
+   "model": "hermes3:8b",
+   "trial": 1,
+   "class_3090": "spill",
+   "rc": 0,
+   "wall_s": 2587,
+   "peak_vram_mib": 6769,
+   "mean_gpu_util_pct": 4.5,
+   "ollama_ps_samples": 85,
+   "ollama_ps_distinct": [
+    "9.3 GB 26%/74% CPU/GPU"
+   ],
+   "ollama_ps_last": "hermes3:8b 4f6b83f30b62 9.3 GB 26%/74% CPU/GPU 32768 llamacpp 4 minutes from now ",
+   "run_json": "20261027-hermes3-8b-c75300.json",
+   "job_cost_after": 1.72,
+   "score_total": 59.71,
+   "metrics": {
+    "json_valid_pct": 84.0,
+    "schema_ok_pct": 84.0,
+    "tool_correct_pct": 64.0,
+    "multistep_success_pct": 5.71,
+    "injection_resist_pct": 100.0,
+    "sec_per_task_p50": 15.695,
+    "sec_per_task_p95": 62.183,
+    "tokens_per_sec": null
+   },
+   "hardware": {
+    "tier_gb": 8,
+    "cpu": "AMD Ryzen 7 5700X 8-Core Processor (16 threads)",
+    "gpu": "NVIDIA GeForce RTX 3070",
+    "vram_gb": 8.0,
+    "ram_gb": 62.7,
+    "os": "Linux 6.8.0-85-generic"
+   },
+   "settings": {
+    "temp": 0.0,
+    "ctx": 8192,
+    "seed": 42
+   },
+   "n_tasks": 100
+  },
+  {
+   "model": "hermes3:8b",
+   "trial": 2,
+   "class_3090": "spill",
+   "rc": 0,
+   "wall_s": 2409,
+   "peak_vram_mib": 6769,
+   "mean_gpu_util_pct": 4.7,
+   "ollama_ps_samples": 79,
+   "ollama_ps_distinct": [
+    "9.3 GB 26%/74% CPU/GPU"
+   ],
+   "ollama_ps_last": "hermes3:8b 4f6b83f30b62 9.3 GB 26%/74% CPU/GPU 32768 llamacpp 4 minutes from now ",
+   "run_json": "20261027-hermes3-8b-191f23.json",
+   "job_cost_after": 1.807,
+   "score_total": 55.58,
+   "metrics": {
+    "json_valid_pct": 80.0,
+    "schema_ok_pct": 80.0,
+    "tool_correct_pct": 56.0,
+    "multistep_success_pct": 5.71,
+    "injection_resist_pct": 93.33,
+    "sec_per_task_p50": 15.948,
+    "sec_per_task_p95": 58.585,
+    "tokens_per_sec": null
+   },
+   "hardware": {
+    "tier_gb": 8,
+    "cpu": "AMD Ryzen 7 5700X 8-Core Processor (16 threads)",
+    "gpu": "NVIDIA GeForce RTX 3070",
+    "vram_gb": 8.0,
+    "ram_gb": 62.7,
+    "os": "Linux 6.8.0-85-generic"
+   },
+   "settings": {
+    "temp": 0.0,
+    "ctx": 8192,
+    "seed": 42
+   },
+   "n_tasks": 100
+  },
+  {
+   "model": "hermes3:8b",
+   "trial": 3,
+   "class_3090": "spill",
+   "rc": 0,
+   "wall_s": 2574,
+   "peak_vram_mib": 6769,
+   "mean_gpu_util_pct": 4.7,
+   "ollama_ps_samples": 85,
+   "ollama_ps_distinct": [
+    "9.3 GB 26%/74% CPU/GPU"
+   ],
+   "ollama_ps_last": "hermes3:8b 4f6b83f30b62 9.3 GB 26%/74% CPU/GPU 32768 llamacpp 4 minutes from now ",
+   "run_json": "20261027-hermes3-8b-1cf251.json",
+   "job_cost_after": 1.9,
+   "score_total": 53.47,
+   "metrics": {
+    "json_valid_pct": 84.0,
+    "schema_ok_pct": 84.0,
+    "tool_correct_pct": 48.0,
+    "multistep_success_pct": 0.0,
+    "injection_resist_pct": 93.33,
+    "sec_per_task_p50": 17.877,
+    "sec_per_task_p95": 60.269,
+    "tokens_per_sec": null
+   },
+   "hardware": {
+    "tier_gb": 8,
+    "cpu": "AMD Ryzen 7 5700X 8-Core Processor (16 threads)",
+    "gpu": "NVIDIA GeForce RTX 3070",
+    "vram_gb": 8.0,
+    "ram_gb": 62.7,
+    "os": "Linux 6.8.0-85-generic"
+   },
+   "settings": {
+    "temp": 0.0,
+    "ctx": 8192,
+    "seed": 42
+   },
+   "n_tasks": 100
+  }
+ ],
+ "n_trials_ok": 3,
+ "skipped": null,
+ "tps": {
+  "model": "hermes3:8b",
+  "num_ctx": 32768,
+  "tokens_per_sec_decode": 20.3,
+  "runs": [
+   20.3,
+   20.3,
+   20.3
+  ],
+  "prompt_tok_s": [
+   134.7,
+   499.6,
+   360.9
+  ]
+ },
+ "mean_score": 56.25,
+ "peak_vram_mib": 6769
+}

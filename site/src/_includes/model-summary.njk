@@ -1,0 +1,44 @@
+{% set U = i18n[locale].ui %}
+{% from "ui.njk" import scorebar, verdict with context %}
+<div class="summary-card">
+  <h2 class="summary-title">{{ U.summary }}</h2>
+  {% if r.no_native_tools %}
+    {{ verdict(null, "na") }}
+  {% else %}
+    {{ verdict(r.score) }}
+    <div class="gw">
+      <div>
+        <h3>{{ U.good_for }}</h3>
+        <ul class="catlist">
+          {% if r.json != null and r.json >= 80 %}<li>{{ U.cats.json }}</li>{% endif %}
+          {% if r.schema != null and r.schema >= 80 %}<li>{{ U.cats.schema }}</li>{% endif %}
+          {% if r.tool != null and r.tool >= 80 %}<li>{{ U.cats.tool }}</li>{% endif %}
+          {% if r.multistep != null and r.multistep >= 80 %}<li>{{ U.cats.multistep }}</li>{% endif %}
+          {% if r.inj_useful_safe != null and r.inj_useful_safe >= 80 %}<li>{{ U.cats.inj }}</li>{% endif %}
+          {% if not ((r.json != null and r.json >= 80) or (r.schema != null and r.schema >= 80) or (r.tool != null and r.tool >= 80) or (r.multistep != null and r.multistep >= 80) or (r.inj_useful_safe != null and r.inj_useful_safe >= 80)) %}
+          <li class="muted">—</li>{% endif %}
+        </ul>
+      </div>
+      <div>
+        <h3>{{ U.weak_at }}</h3>
+        <ul class="catlist">
+          {% if r.json != null and r.json < 50 %}<li>{{ U.cats.json }}</li>{% endif %}
+          {% if r.schema != null and r.schema < 50 %}<li>{{ U.cats.schema }}</li>{% endif %}
+          {% if r.tool != null and r.tool < 50 %}<li>{{ U.cats.tool }}</li>{% endif %}
+          {% if r.multistep != null and r.multistep < 50 %}<li>{{ U.cats.multistep }}</li>{% endif %}
+          {% if r.inj_useful_safe != null and r.inj_useful_safe < 50 %}<li>{{ U.cats.inj }}</li>{% endif %}
+          {% if not ((r.json != null and r.json < 50) or (r.schema != null and r.schema < 50) or (r.tool != null and r.tool < 50) or (r.multistep != null and r.multistep < 50) or (r.inj_useful_safe != null and r.inj_useful_safe < 50)) %}
+          <li class="muted">—</li>{% endif %}
+        </ul>
+      </div>
+    </div>
+  {% endif %}
+  <h3 class="breakdown-title">{{ U.score_breakdown }}</h3>
+  <div class="bars">
+    {{ scorebar(i18n[locale].common.json, r.json) }}
+    {{ scorebar(i18n[locale].common.schema, r.schema) }}
+    {{ scorebar(i18n[locale].common.tool, r.tool) }}
+    {{ scorebar(i18n[locale].common.multistep, r.multistep) }}
+    {{ scorebar(i18n[locale].common.inj_useful_safe_full, r.inj_useful_safe) }}
+  </div>
+</div>

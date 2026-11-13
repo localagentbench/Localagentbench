@@ -1,0 +1,94 @@
+export default function (cfg) {
+  cfg.addPassthroughCopy({ "src/assets": "assets" });
+  cfg.addPassthroughCopy({ "src/_redirects": "_redirects" });
+  cfg.addPassthroughCopy({ "src/icons": "/" });
+  cfg.addGlobalData("locale", "en");
+  cfg.addFilter("min", (a, b) => Math.min(Number(a), Number(b)));
+  cfg.addFilter("fmt", (v, d = 1) => (v === null || v === undefined ? "—" : Number(v).toFixed(d)));
+  // display value rounded once from full precision by the importer (disp = 1 dp, disp0 = 0 dp); falls back to the stored field
+  cfg.addFilter("dv", (r, k, d = 1) => { const t = d === 0 ? r.disp0 : r.disp; const v = t && k in t ? t[k] : r[k]; return v === null || v === undefined ? "—" : Number(v).toFixed(d); });
+  // number of distinct tok/s hosts in a list of entries: tok/s is only shown in a table whose rows all come from one host
+  cfg.addFilter("nhosts", (es) => new Set((es || []).map((e) => e.tokens_per_sec_host_id).filter(Boolean)).size);
+  cfg.addFilter("json", (v) => JSON.stringify(v));
+  cfg.addFilter("isoDate", (d) => new Date(d).toISOString().slice(0, 10));
+  // Locale helpers
+  cfg.addFilter("t", function (key) {
+    const loc = (this.ctx && this.ctx.locale) || "en";
+    const i18n = this.ctx && this.ctx.i18n;
+    if (!i18n) return key;
+    const pack = i18n[loc] || i18n.en;
+    return key.split(".").reduce((o, k) => (o && o[k] != null ? o[k] : null), pack) ?? key;
+  });
+  cfg.addFilter("tierLabel", function (t) {
+    const loc = (this.ctx && this.ctx.locale) || "en";
+    const i18n = this.ctx && this.ctx.i18n;
+    const mapped = i18n && i18n[loc] && i18n[loc].tiers && i18n[loc].tiers[t.id];
+    return (mapped && mapped.label) || t.label;
+  });
+  cfg.addFilter("seriesLabel", function (s) {
+    const loc = (this.ctx && this.ctx.locale) || "en";
+    const i18n = this.ctx && this.ctx.i18n;
+    const mapped = i18n && i18n[loc] && i18n[loc].series && i18n[loc].series[s.id];
+    return (mapped && mapped.label) || s.label;
+  });
+  cfg.addFilter("badgeLabel", function (b) {
+    const loc = (this.ctx && this.ctx.locale) || "en";
+    const lb = this.ctx && this.ctx.leaderboard;
+    if (!lb || !lb.badges || !lb.badges[b]) return b;
+    const badge = lb.badges[b];
+    if (loc === "es" && badge.label_es) return badge.label_es;
+    return badge.label;
+  });
+  cfg.addFilter("enPath", (url) => {
+    if (!url) return "/";
+    if (url === "/es/resultados/") return "/results/";
+    if (url === "/es/" || url === "/es") return "/";
+    if (url.startsWith("/es/")) return url.slice(3) || "/";
+    return url;
+  });
+  cfg.addFilter("esPath", (url) => {
+    if (!url) return "/es/";
+    if (url === "/results/") return "/es/resultados/";
+    if (url.startsWith("/es/") || url === "/es/" || url === "/es") return url.endsWith("/") || url.includes(".") ? url : url + "/";
+    if (url === "/") return "/es/";
+    return "/es" + url;
+  });
+
+  cfg.addFilter("hostNote", function (h) {
+    const loc = (this.ctx && this.ctx.locale) || "en";
+    const i18n = this.ctx && this.ctx.i18n;
+    if (loc === "es" && i18n && i18n.es && i18n.es.hosts && i18n.es.hosts[h.host_id] && i18n.es.hosts[h.host_id].note) {
+      return i18n.es.hosts[h.host_id].note;
+    }
+    return h.note || "";
+  });
+  cfg.addFilter("seriesNote", function (note, seriesId, model) {
+    const loc = (this.ctx && this.ctx.locale) || "en";
+    const i18n = this.ctx && this.ctx.i18n;
+    if (!note) return "";
+    if (loc !== "es" || !i18n || !i18n.es) return note;
+    const key = (seriesId || "") + "|" + (model || "");
+    if (i18n.es.series_notes && i18n.es.series_notes[key]) return i18n.es.series_notes[key];
+    if (i18n.es.series_notes_by_en && i18n.es.series_notes_by_en[note]) return i18n.es.series_notes_by_en[note];
+    return note;
+  });
+  cfg.addFilter("skipReason", function (s, tierId) {
+    const loc = (this.ctx && this.ctx.locale) || "en";
+    const i18n = this.ctx && this.ctx.i18n;
+    if (loc === "es" && i18n && i18n.es && i18n.es.skipped) {
+      const k = (tierId || "") + "|" + (s.model || "");
+      if (i18n.es.skipped[k] && i18n.es.skipped[k].reason) return i18n.es.skipped[k].reason;
+    }
+    return s.reason;
+  });
+  cfg.addFilter("skipToolSupport", function (s, tierId) {
+    const loc = (this.ctx && this.ctx.locale) || "en";
+    const i18n = this.ctx && this.ctx.i18n;
+    if (loc === "es" && i18n && i18n.es && i18n.es.skipped) {
+      const k = (tierId || "") + "|" + (s.model || "");
+      if (i18n.es.skipped[k] && i18n.es.skipped[k].tool_support) return i18n.es.skipped[k].tool_support;
+    }
+    return s.tool_support || "n/a";
+  });
+  return { markdownTemplateEngine: "njk", htmlTemplateEngine: "njk", dir: { input: "src", output: "_site" } };
+}

@@ -1,0 +1,1 @@
+{"model": "qwen3-next:80b", "num_ctx": 32768, "tokens_per_sec_decode": 57.5, "runs": [57.8, 57.5, 55.9], "prompt_tok_s": [23.4, 256.3, 206.7]}

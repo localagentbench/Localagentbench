@@ -153,7 +153,7 @@ def main(argv=None):
            "engine": {"name": a.engine, "version": a.engine_version}, "agent": {"name": a.agent, "version": a.agent_version},
            "hardware": hw, "settings": {"temp": a.temp, "ctx": a.ctx, "seed": a.seed}, "suite_version": SUITE_VERSION,
            "metrics": metrics, "score_total": S.total({k: (v or 0) for k, v in metrics.items()}), "n_trials": a.trials,
-           "verified": False, "sponsor_disclosure": a.sponsor_disclosure, "log_url": a.log_url or os.path.basename(logp),
+           "verified": False, "sponsor_disclosure": a.sponsor_disclosure, "log_url": a.log_url or os.path.abspath(logp),
            "x_channel": a.channel, "x_harness": a.harness, "x_tasks_run": len(tasks), "x_subset": bool(a.per_category or a.categories),
            "x_recovery_success_pct": pct(agg.get("recovery_success"))}
     p = os.path.join(a.out, run_id + ".json")

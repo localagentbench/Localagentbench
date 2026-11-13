@@ -1,12 +1,33 @@
-__pycache__/
-*.py[cod]
-.venv/
-venv/
+# Secrets — never commit
 .env
 .env.*
-*.log
-*.stdout
-results/dev/
-results/**/done/
-site/
+ops/.runpod_key
+**/.runpod_key
+*.pem
+*.key
+id_rsa
+id_ed25519
+id_ed25519.pub
+.ssh/
+**/.ssh/
+
+# Build and caches
+node_modules/
+site/node_modules/
+site/_site/
+__pycache__/
+*.pyc
+.pytest_cache/
+.wrangler/
+.cache/
+*.onnx
+*.b64
+
+# Editor / OS
 .DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Scaleway/Mac operator private key — never commit
+ops/scw_mac

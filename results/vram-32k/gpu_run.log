@@ -1,0 +1,9 @@
+2026-11-13T14:54:11+00:00 WATCHDOG up: rate=0.2368 prior=0.0000 cap_total=0.75 -> terminate at uptime 11402s pod=5fv02985hffa0a
+2026-11-13T14:57:25+00:00 SETUP ok: NVIDIA GeForce RTX 3090, 24576 MiB, 580.65.06 | ollama: 0.40.6 ctx=32768
+2026-11-13T14:57:25+00:00 START vram-32k measure (ollama 0.40.6) gpu='NVIDIA GeForce RTX 3090' — no suite, ctx=32768 | est_cost=$0.017
+2026-11-13T14:58:41+00:00 MEASURE nemotron-3-nano:4b sha=527db2cf6c705d8fabb95693d038d9c06b4a2b0b8b0a4bbdbd01212d37242970 ps=nemotron-3-nano:4b d94b6dfae26d 3.5 GB 100% GPU 32768 llamacpp 4 minutes from now  | est_cost=$0.022
+2026-11-13T14:59:03+00:00 MEASURE ministral-3:8b sha=3ea32f882c990baebcfe6ab5cda2e3167d54ab16d7937c0b9aa3db11aba01574 ps=ministral-3:8b 1922accd5827 9.8 GB 100% GPU 32768 llamacpp 4 minutes from now  | est_cost=$0.024
+2026-11-13T14:59:29+00:00 MEASURE ornith-1.5:9b sha=852922174ee4f76621df26105333f1dfe2171cdfb60ebe5a4b013836681a8a77 ps=ornith-1.5:9b e5df7dcdd8a2 6.7 GB 100% GPU 32768 llamacpp 4 minutes from now  | est_cost=$0.026
+2026-11-13T14:59:30+00:00 MEASURE ministral-3:14b sha=bfb40fc6bb9c3b2ed529b480e04f824c005ea8f86733d4ebbf0c204de484891e ps= | est_cost=$0.026
+2026-11-13T15:00:52+00:00 MEASURE glm-4.7-flash:q4_K_M sha=9eba2761cf0b88b8bc11a065a7b5b47f1b13ce820e8e492cb1010b450f9ec950 ps=glm-4.7-flash:q4_K_M 4475827791a2 20 GB 100% GPU 32768 llamacpp 4 minutes from now  | est_cost=$0.031
+2026-11-13T15:00:54+00:00 ALLDONE | est_cost=$0.031

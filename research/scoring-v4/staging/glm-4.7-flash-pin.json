@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-11-12T11:29:00-06:00",
+  "source": "https://registry.ollama.ai/v2/library/glm-4.7-flash/manifests/{tag}",
+  "tags_api": "https://ollama.com/library/glm-4.7-flash/tags",
+  "run_id": "20261112-glm-4.7-flash-latest-d1fa5d",
+  "run_recorded_tag": "glm-4.7-flash:latest",
+  "gguf_sha256": "9eba2761cf0b88b8bc11a065a7b5b47f1b13ce820e8e492cb1010b450f9ec950",
+  "fixed_tag": "glm-4.7-flash:q4_K_M",
+  "reason": "The model layer digest in the 12 Nov run is sha256:9eba2761cf0b88b8bc11a065a7b5b47f1b13ce820e8e492cb1010b450f9ec950 (19,019,269,280 bytes). On 2026-11-12, the official manifests for both glm-4.7-flash:latest and glm-4.7-flash:q4_K_M are byte-identical and carry that same layer. q8_0 is a different digest. The explicit quant tag q4_K_M is the pin: latest can drift on a republish.",
+  "manifest_config_digest": "sha256:89d1ec0bb8381384b592647db2b6dd223e6ddc59fa3991ba940afd867540a9b8",
+  "manifests_latest_and_q4_K_M_identical": true,
+  "layer_size_bytes": 19019269280,
+  "evidence_files": [
+    "research/scoring-v4/staging/glm-4.7-flash-latest.manifest.json",
+    "research/scoring-v4/staging/glm-4.7-flash-q4_K_M.manifest.json"
+  ]
+}

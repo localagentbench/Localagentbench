@@ -44,7 +44,7 @@
   "n_trials": 3,
   "verified": false,
   "sponsor_disclosure": "none",
-  "log_url": "results/gpu/20261020-qwen2.5-7b-5ea37d.log.jsonl",
+  "log_url": "/root/localagentbench/results/gpu/20261020-qwen2.5-7b-5ea37d.log.jsonl",
   "x_channel": "community",
   "x_harness": "hermes",
   "x_tasks_run": 100,

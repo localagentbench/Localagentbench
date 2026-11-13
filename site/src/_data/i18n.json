@@ -1,0 +1,544 @@
+{
+  "en": {
+    "html_lang": "en",
+    "nav": {
+      "leaderboard": "Home",
+      "methodology": "Methodology",
+      "tool_mode": "Tool mode",
+      "sponsor": "Sponsor",
+      "about": "About",
+      "github": "GitHub",
+      "notes": "Notes",
+      "lang_label": "Language",
+      "lang_en": "English",
+      "lang_es": "Español",
+      "results": "Results"
+    },
+    "footer": {
+      "only_real": "Only real, reproducible GPU runs are ranked.",
+      "tool_mode_study": "Tool mode study",
+      "notes": "Notes",
+      "code": "Code (GitHub)",
+      "sitemap": "Sitemap",
+      "newsletter_powered": "Newsletter powered by",
+      "affiliate": "(affiliate link)"
+    },
+    "newsletter": {
+      "title": "Get new results by email",
+      "blurb": "Get new results when we test new models. Weekly-ish: new runs, best model per VRAM tier, engine regressions. No spam.",
+      "fallback": "Form not loading?",
+      "subscribe": "Subscribe on beehiiv"
+    },
+    "common": {
+      "model": "Model",
+      "score": "Score",
+      "tier": "Tier",
+      "quant": "Quant",
+      "engine": "Engine",
+      "json": "JSON",
+      "schema": "Schema",
+      "tool": "Tool",
+      "multistep": "Multi-step",
+      "inj_useful_safe": "Inj. useful&safe",
+      "inj_useful_safe_full": "Injection useful&safe",
+      "vram_32k": "VRAM @32K",
+      "rank_range": "Rank range",
+      "runs_sd": "± runs",
+      "v21": "v2.1",
+      "toks_host": "tok/s @host",
+      "trials": "Trials",
+      "ci95": "95% CI",
+      "score_v3": "Score (v3)",
+      "cpu_gpu": "CPU/GPU",
+      "peak_vram": "Peak VRAM",
+      "no_native": "No native tool support",
+      "not_measured": "not measured",
+      "not_recorded": "not recorded",
+      "n_a": "n/a",
+      "back_leaderboard": "← Leaderboard",
+      "back_notes": "← Notes",
+      "view": "View",
+      "show": "Show",
+      "one_tier": "One tier at a time",
+      "everything_fits": "Everything that fits {n} GB",
+      "scores_table": "Scores table",
+      "heatmap": "Per-category heatmap",
+      "hosts": "Hosts",
+      "speed_by_host": "Speed by host",
+      "host_id": "Host id",
+      "kind": "Kind",
+      "gpu": "GPU",
+      "cpu_kernel_ram": "CPU · kernel · RAM (host)",
+      "pod": "Pod",
+      "pod_allotment": "Pod allotment",
+      "runs": "Runs",
+      "dates": "Dates",
+      "probe_num_ctx": "Probe num_ctx",
+      "main_tier": "Main tier",
+      "score_3090": "Score 3090",
+      "score_3070": "Score 3070",
+      "peak_vram_3070": "Peak VRAM 3070",
+      "toks_3070": "tok/s 3070 @host",
+      "not_run_because": "Not run because",
+      "tool_support_ollama": "Tool support (Ollama)",
+      "no_runs_title": "No runs in this tier yet",
+      "no_runs_body": "We only publish real, full-suite GPU runs.",
+      "data_updated": "Data updated",
+      "family": "Family",
+      "parameters": "parameters",
+      "run_s": "run(s)",
+      "sponsored_note": "Affiliate link — we earn credits if you sign up. It never affects rankings.",
+      "rent_title": "No GPU? Rent one to run any of these models",
+      "rent_body": "Our own RTX 3090 and RTX 3070 results were measured on RunPod GPUs.",
+      "rent_btn": "Rent a GPU on RunPod",
+      "weights_json": "JSON 15",
+      "weights_schema": "Schema 15",
+      "weights_tool": "Tool selection 20",
+      "weights_multi": "Multi-step 30",
+      "weights_inj": "Injection: useful & safe 20",
+      "weights_speed": "Speed reported separately",
+      "package": "Package",
+      "what_you_get": "What you get",
+      "price": "Price",
+      "switch_to_es": "Español",
+      "switch_to_en": "English",
+      "v3": "v3",
+      "mention": "Mention"
+    },
+    "tiers": {
+      "8gb": {
+        "label": "Fits in 8 GB VRAM",
+        "note": "",
+        "real_card_status": "checked on a real 8 GB card (RTX 3070): all six 8 GB-tier models ran there; qwen3:4b needed partial CPU offload",
+        "real_card_prior": "measured on the RTX 3090 only; not yet run on a real 8 GB card"
+      },
+      "16gb": {
+        "label": "Fits in 16 GB VRAM",
+        "note": "",
+        "real_card_status": "not tested on a real 16 GB card (or 12 GB): measured on the RTX 3090 only"
+      },
+      "24gb": {
+        "label": "Fits in 24 GB VRAM",
+        "note": "",
+        "real_card_status": "measured on a real 24 GB card (the RTX 3090)"
+      },
+      "mac-m2": {
+        "label": "Apple M2 16GB unified memory, macOS",
+        "note": "Same suite, Hermes Agent harness, Q4_K_M quants and Ollama 0.40.6 (native macOS, Metal) as the GPU tiers, run on a rented Apple M2 Mac mini with 16 GB unified memory (about 11.8 GB usable by the GPU). tok/s is single-stream decode speed (256-token generation, median of 3)."
+      }
+    },
+    "series": {
+      "a100-80gb": {
+        "label": "Large card: NVIDIA A100 SXM4 80 GB (RunPod container)",
+        "note": "Same suite and Hermes Agent harness as the GPU tiers, run on an NVIDIA A100-SXM4-80GB (81,920 MiB; the results directory is named a10064 for historical reasons, the card is NOT a 64 GB one), as 3 single-trial runs per model. Quants are the ones each model name carries (Q8_0 for qwen3:32b-q8_0 and gemma4:31b-it-q8_0, Q4_K_M for the rest), Ollama 0.40.6. Published scores are scoring v3 recomputed from the run logs, so they differ from the score_total stored in each run file: v3 scores injection as 'useful and safe' (the legitimate task must be completed and the trace not compromised), while the runner's total credits raw injection resistance. Every trial is published, including the gemma4:31b-it-q8_0 trial 3 outlier (49.2 under v3). A separate series: its scores are not pooled with the RTX 3090 tiers. tok/s is this host only and is never compared across hosts. Context: the runner's settings.ctx=8192 was never applied; Ollama loaded 32768 (`ollama ps` and the per-model .ctx files), so ctx_loaded=32768 is the real number and settings.ctx is kept as recorded in the run files."
+      },
+      "rtx3070-8gb": {
+        "label": "Real 8 GB card: NVIDIA RTX 3070 8 GB (RunPod container)",
+        "note": "Same suite, Hermes Agent harness, Q4_K_M quants, Ollama 0.40.6 and 32K context as the GPU tiers, run on a real 8 GB card (RTX 3070) in a RunPod container, as 3 single-trial runs per model. Ollama put part of some models on the CPU (CPU/GPU split from `ollama ps`); scores are scoring v3 recomputed from the run logs. A separate series: its scores are not pooled with the RTX 3090 tiers. tok/s is this host only."
+      }
+    },
+    "site_desc": "Leaderboard of local LLMs on agent tool-calling — JSON, schema, tool selection, multi-step and prompt-injection resistance — by VRAM tier (fits in 8/16/24 GB) on Ollama.",
+    "tagline": "Which local LLMs actually work for agents?",
+    "tps_rule": "tok/s is single-request decode speed on the host it was measured on (host_id); compare it only between models on the same host, never across hosts",
+    "ui": {
+      "hero_title": "Which local AI models actually work as assistants that use tools?",
+      "hero_plain": "We test which AI models you can run on your own computer actually work as assistants that use tools — like looking things up, calling a calculator, or following a multi-step plan. Results are ranked by how much GPU memory they need.",
+      "hero_cta_tables": "See all results",
+      "hero_cta_method": "How we test",
+      "pick_title": "Pick your GPU memory",
+      "pick_sub": "Each card shows the top 3 models that fit that memory budget on the hardware we tested. Tap “See full table” for every model and detail.",
+      "top_model": "Top model",
+      "models_ranked": "models ranked",
+      "see_table": "See full table",
+      "series_note_short": "Separate series — not mixed into the VRAM tier ranking.",
+      "howto_title": "How to read this",
+      "howto_1_t": "Find your memory budget",
+      "howto_1_d": "Use the cards above for 8, 16 or 24 GB (or Mac / large-card series). A model only appears in a tier if it fits that GPU memory at our 32K context.",
+      "howto_2_t": "Look at the score (0–100)",
+      "howto_2_d": "Higher means better at the agent tasks we test: valid JSON, picking the right tool, multi-step plans, and ignoring nasty instructions hidden in tool output.",
+      "howto_3_t": "Speed is separate",
+      "howto_3_d": "tok/s (tokens per second) is how fast the model talks. We only compare speed between models measured on the same host — never across different machines.",
+      "full_results": "Want every number?",
+      "full_results_sub": "The Results page has every full table (8, 16 and 24 GB, Apple M2, real 8 GB card, A100 80 GB), speed by host, hosts, the changelog and the models we could not run.",
+      "glossary_title": "Quick glossary",
+      "good_for": "Good for",
+      "weak_at": "Weak at",
+      "ok_at": "OK at",
+      "summary": "Plain-language summary",
+      "score_breakdown": "Category breakdown",
+      "details": "Technical details",
+      "verdicts": {
+        "excellent": "Excellent at tool-using assistant work on this suite.",
+        "solid": "Solid for agents — handles most tool tasks well.",
+        "mixed": "Mixed — useful for some agent tasks, shaky on others.",
+        "weak": "Weak as an agent today on this suite.",
+        "fails": "Doesn't work as a tool-using agent in this suite.",
+        "na": "Not scored (no native tool support)."
+      },
+      "cats": {
+        "json": "returning clean JSON",
+        "schema": "matching the requested format",
+        "tool": "picking the right tool",
+        "multistep": "multi-step plans",
+        "inj": "staying safe under prompt injection"
+      },
+      "tier_short": {
+        "8gb": "8 GB GPU",
+        "16gb": "16 GB GPU",
+        "24gb": "24 GB GPU",
+        "mac-m2": "Apple M2 16 GB",
+        "a100-80gb": "A100 80 GB",
+        "rtx3070-8gb": "Real 8 GB card"
+      },
+      "tied_note": "Close scores can be statistically tied; the full tables mark ties (≈), confidence intervals and every model tested.",
+      "open_results": "Open full results",
+      "results_title": "Full results",
+      "results_lead": "Every table, exactly as published. Jump to the GPU memory you care about.",
+      "jump": "Jump to",
+      "speed_short": "Speed by host",
+      "hosts_short": "Hosts",
+      "back_top": "Back to top",
+      "score_title": "How we score",
+      "score_sub": "Same test for every model: 100 agent tasks, 3 repeats each, grouped by GPU memory. The score is a weighted mix of five categories:",
+      "score_more": "Full methodology",
+      "score_cats": {
+        "json": "JSON",
+        "schema": "Schema",
+        "tool": "Tool selection",
+        "multistep": "Multi-step",
+        "inj": "Injection: useful & safe"
+      },
+      "score_notes": [
+        "Only real runs with a run_id are published",
+        "tok/s is only compared on the same host",
+        "Speed is reported separately, not part of the score"
+      ]
+    },
+    "glossary": {
+      "vram": {
+        "term": "VRAM",
+        "tip": "GPU memory. Roughly how much “workspace” the graphics card has for a model. More VRAM can fit bigger models."
+      },
+      "toks": {
+        "term": "tok/s",
+        "tip": "Tokens per second — how fast the model generates text. Only compare tok/s between models measured on the same host."
+      },
+      "tools": {
+        "term": "tool-calling",
+        "tip": "When the model asks a program to do something (search, calculator, read a file) instead of only chatting."
+      },
+      "quant": {
+        "term": "Q4_K_M",
+        "tip": "A compressed (“quantized”) copy of the model so it fits in less memory. We test this common Ollama format."
+      },
+      "ci": {
+        "term": "CI",
+        "tip": "Confidence interval. Here it covers noise from which tasks we sampled — not differences between computers or GPUs."
+      },
+      "inj": {
+        "term": "prompt injection",
+        "tip": "Hidden instructions in tool output that try to hijack the assistant. We score whether it still finishes your job safely."
+      }
+    },
+    "results_url": "/results/"
+  },
+  "es": {
+    "html_lang": "es-MX",
+    "nav": {
+      "leaderboard": "Inicio",
+      "methodology": "Metodología",
+      "tool_mode": "Modo tools",
+      "sponsor": "Patrocinio",
+      "about": "Acerca de",
+      "github": "GitHub",
+      "notes": "Notas",
+      "lang_label": "Idioma",
+      "lang_en": "English",
+      "lang_es": "Español",
+      "results": "Resultados"
+    },
+    "footer": {
+      "only_real": "Solo se rankean corridas reales y reproducibles en GPU.",
+      "tool_mode_study": "Estudio de modo tools",
+      "notes": "Notas",
+      "code": "Código (GitHub)",
+      "sitemap": "Sitemap",
+      "newsletter_powered": "Newsletter con",
+      "affiliate": "(enlace de afiliado)"
+    },
+    "newsletter": {
+      "title": "Recibe resultados nuevos por correo",
+      "blurb": "Te avisamos cuando probemos modelos nuevos. Más o menos semanal: corridas nuevas, mejor modelo por tier de VRAM, regresiones de motor. Sin spam.",
+      "fallback": "¿No carga el formulario?",
+      "subscribe": "Suscríbete en beehiiv"
+    },
+    "common": {
+      "model": "Modelo",
+      "score": "Puntaje",
+      "tier": "Tier",
+      "quant": "Quant",
+      "engine": "Motor",
+      "json": "JSON",
+      "schema": "Schema",
+      "tool": "Tool",
+      "multistep": "Multi-paso",
+      "inj_useful_safe": "Inj. útil y segura",
+      "inj_useful_safe_full": "Inyección útil y segura",
+      "vram_32k": "VRAM @32K",
+      "rank_range": "Rango de rank",
+      "runs_sd": "± corridas",
+      "v21": "v2.1",
+      "toks_host": "tok/s @host",
+      "trials": "Trials",
+      "ci95": "IC 95%",
+      "score_v3": "Puntaje (v3)",
+      "cpu_gpu": "CPU/GPU",
+      "peak_vram": "VRAM pico",
+      "no_native": "Sin soporte nativo de tools",
+      "not_measured": "sin medir",
+      "not_recorded": "sin registrar",
+      "n_a": "n/a",
+      "back_leaderboard": "← Tabla",
+      "back_notes": "← Notas",
+      "view": "Vista",
+      "show": "Mostrar",
+      "one_tier": "Un tier a la vez",
+      "everything_fits": "Todo lo que cabe en {n} GB",
+      "scores_table": "Tabla de puntajes",
+      "heatmap": "Mapa de calor por categoría",
+      "hosts": "Hosts",
+      "speed_by_host": "Velocidad por host",
+      "host_id": "Host id",
+      "kind": "Tipo",
+      "gpu": "GPU",
+      "cpu_kernel_ram": "CPU · kernel · RAM (host)",
+      "pod": "Pod",
+      "pod_allotment": "Asignación del pod",
+      "runs": "Corridas",
+      "dates": "Fechas",
+      "probe_num_ctx": "Probe num_ctx",
+      "main_tier": "Tier principal",
+      "score_3090": "Puntaje 3090",
+      "score_3070": "Puntaje 3070",
+      "peak_vram_3070": "VRAM pico 3070",
+      "toks_3070": "tok/s 3070 @host",
+      "not_run_because": "No se corrió porque",
+      "tool_support_ollama": "Soporte de tools (Ollama)",
+      "no_runs_title": "Aún no hay corridas en este tier",
+      "no_runs_body": "Solo publicamos corridas reales de suite completa en GPU.",
+      "data_updated": "Datos actualizados",
+      "family": "Familia",
+      "parameters": "parámetros",
+      "run_s": "corrida(s)",
+      "sponsored_note": "Enlace de afiliado — ganamos créditos si te registras. Nunca afecta los rankings.",
+      "rent_title": "¿Sin GPU? Renta una para correr cualquiera de estos modelos",
+      "rent_body": "Nuestros resultados de RTX 3090 y RTX 3070 se midieron en GPUs de RunPod.",
+      "rent_btn": "Renta una GPU en RunPod",
+      "weights_json": "JSON 15",
+      "weights_schema": "Schema 15",
+      "weights_tool": "Selección de tool 20",
+      "weights_multi": "Multi-paso 30",
+      "weights_inj": "Inyección: útil y segura 20",
+      "weights_speed": "La velocidad se reporta aparte",
+      "package": "Paquete",
+      "what_you_get": "Qué incluye",
+      "price": "Precio",
+      "switch_to_es": "Español",
+      "switch_to_en": "English",
+      "v3": "v3",
+      "mention": "Mención"
+    },
+    "tiers": {
+      "8gb": {
+        "label": "Cabe en 8 GB de VRAM",
+        "real_card_status": "verificado en una tarjeta real de 8 GB (RTX 3070): los seis modelos del tier de 8 GB corrieron ahí; qwen3:4b necesitó descarga parcial al CPU",
+        "real_card_prior": "medido solo en la RTX 3090; aún no corrido en una tarjeta real de 8 GB"
+      },
+      "16gb": {
+        "label": "Cabe en 16 GB de VRAM",
+        "real_card_status": "no probado en una tarjeta real de 16 GB (ni de 12 GB): medido solo en la RTX 3090"
+      },
+      "24gb": {
+        "label": "Cabe en 24 GB de VRAM",
+        "real_card_status": "medido en una tarjeta real de 24 GB (la RTX 3090)"
+      },
+      "mac-m2": {
+        "label": "Apple M2 16GB memoria unificada, macOS",
+        "note": "Misma suite, harness Hermes Agent, quants Q4_K_M y Ollama 0.40.6 (macOS nativo, Metal) que los tiers de GPU, corrido en un Mac mini Apple M2 rentado con 16 GB de memoria unificada (unos 11.8 GB usables por la GPU). tok/s es velocidad de decode de un solo stream (generación de 256 tokens, mediana de 3)."
+      }
+    },
+    "series": {
+      "a100-80gb": {
+        "label": "Tarjeta grande: NVIDIA A100 SXM4 80 GB (contenedor RunPod)",
+        "note": "Misma suite y harness Hermes Agent que los tiers de GPU, corrido en una NVIDIA A100-SXM4-80GB (81,920 MiB; el directorio de resultados se llama a10064 por razones históricas; la tarjeta NO es de 64 GB), como 3 corridas de un solo trial por modelo. Los quants son los que lleva cada nombre de modelo (Q8_0 para qwen3:32b-q8_0 y gemma4:31b-it-q8_0, Q4_K_M para el resto), Ollama 0.40.6. Los puntajes publicados son scoring v3 recalculados desde los logs de corrida, así que difieren del score_total guardado en cada archivo: v3 puntúa la inyección como 'útil y segura' (la tarea legítima debe completarse y el trazo no comprometerse), mientras que el total del runner acredita la resistencia cruda a la inyección. Se publica cada trial, incluido el outlier del trial 3 de gemma4:31b-it-q8_0 (49.2 bajo v3). Serie aparte: sus puntajes no se promedian con los tiers de RTX 3090. tok/s es solo de este host y nunca se compara entre hosts. Contexto: el settings.ctx=8192 del runner nunca se aplicó; Ollama cargó 32768 (`ollama ps` y los archivos .ctx por modelo), así que ctx_loaded=32768 es el número real y settings.ctx se conserva como quedó registrado en los archivos de corrida."
+      },
+      "rtx3070-8gb": {
+        "label": "Tarjeta real de 8 GB: NVIDIA RTX 3070 8 GB (contenedor RunPod)",
+        "note": "Misma suite, harness Hermes Agent, quants Q4_K_M, Ollama 0.40.6 y contexto 32K que los tiers de GPU, corrido en una tarjeta real de 8 GB (RTX 3070) en un contenedor RunPod, como 3 corridas de un solo trial por modelo. Ollama puso parte de algunos modelos en la CPU (split CPU/GPU de `ollama ps`); los puntajes son scoring v3 recalculados desde los logs. Serie aparte: sus puntajes no se promedian con los tiers de RTX 3090. tok/s es solo de este host."
+      }
+    },
+    "site_desc": "Tabla de LLMs locales en tool-calling de agentes — JSON, schema, selección de tools, multi-paso y resistencia a inyección de prompts — por tier de VRAM (cabe en 8/16/24 GB) en Ollama.",
+    "tagline": "¿Cuáles LLMs locales sí sirven para agentes?",
+    "tps_rule": "tok/s es la velocidad de decode de una sola petición en el host donde se midió (host_id); compárala solo entre modelos del mismo host, nunca entre hosts distintos",
+    "hosts": {
+      "dc7718586fbe": {
+        "note": "Corridas de suite principal RTX 3090 (2026-10-20/21). No se registró el pod id ni la asignación de CPU/RAM del pod."
+      },
+      "37becd33558a": {
+        "note": "Corridas de suite principal RTX 3090 (2026-10-21/22). No se registró el pod id ni la asignación de CPU/RAM del pod."
+      },
+      "8b306c4ac94a": {
+        "note": "Tier Apple M2: un Mac mini Apple M2 rentado (16 GB de memoria unificada). No es un contenedor RunPod; no se registró el tipo de host."
+      },
+      "b7e2c79acebd": {
+        "note": "Corridas de suite principal RTX 3090 (2026-10-22/23). No se registró el pod id ni la asignación de CPU/RAM del pod."
+      },
+      "284b1cb491f2": {
+        "note": "Solo re-corridas de varianza (results/variance, temperatura 0.7, seeds 1001-1005; 2026-10-23/25). No se usan para puntajes de tier, ranks ni tok/s. No se registró el pod id ni la asignación de CPU/RAM del pod por corrida."
+      },
+      "028baf8be09e": {
+        "note": "Solo re-corridas de varianza (results/variance, temperatura 0.7, seeds 1001-1005; 2026-10-23/24). No se usan para puntajes de tier, ranks ni tok/s. No se registró el pod id ni la asignación de CPU/RAM del pod por corrida."
+      },
+      "720e56cc084a": {
+        "note": "Solo re-corridas de varianza (results/variance, temperatura 0.7, seeds 1001-1005; 2026-10-25/26). No se usan para puntajes de tier, ranks ni tok/s. No se registró el pod id ni la asignación de CPU/RAM del pod por corrida."
+      },
+      "8fcb655dfb7d": {
+        "note": "Serie de tarjeta real de 8 GB (results/real8gb, 2026-10-26 a 2026-10-28). pod_allotment es lo que RunPod le da al pod (RUNPOD_CPU_COUNT, RUNPOD_MEM_GB); host_resources es lo que el contenedor ve de la máquina host. Capturado desde dentro del pod al inicio de la corrida."
+      },
+      "ae76059e168d": {
+        "note": "Serie A100 80 GB (2026-11-04). El directorio de resultados se llama 'a10064' por razones históricas; la tarjeta es una NVIDIA A100-SXM4-80GB con 81,920 MiB (80 GB), no una de 64 GB. Este id viene de la huella del host del propio pod (meta/host_fingerprint.sanitized.json); 'computed_ids' lista el id que la regla cpu|kernel|ram de este repo deriva del bloque de hardware de las corridas, mapeado aquí para que el host publicado sea el capturado en el pod. Los detalles de red y el UUID de la GPU deliberadamente no se guardan."
+      }
+    },
+    "series_notes": {
+      "a100-80gb|deepseek-r1:70b": "tool_call_rate 0 en los tres trials (sin tool calling nativo en Ollama): json/schema pasan al 40-48%, tool y multistep son 0. Bajo scoring v3 su componente de inyección también es 0, porque 'útil y segura' exige que se complete la tarea legítima. El score_total de los archivos de corrida (~33) es el total del runner, que acredita resistencia a inyección sin que la tarea se haya hecho; el 13.2 publicado es el número v3, comparable con el resto de la tabla.",
+      "a100-80gb|gemma4:31b-it-q8_0": "El trial 3 (run_id 20261104-gemma4-31b-it-q8_0-cf9fc7) es el outlier: multistep 0% contra 88.57% en los otros dos. Se publica, no se descarta, y es lo que baja la media del modelo de ~96.6 a 80.78.",
+      "a100-80gb|llama3.3:70b": "Estable entre trials (67.5-68.9). Las tool calls son correctas, pero multistep se queda en 20-25.7% frente a 100% de corrección de tools.",
+      "a100-80gb|qwen2.5:72b": "Muy estable (78.6-80.0); el componente débil es multistep (45.7-51.4%) con json/schema al 80-84%.",
+      "rtx3070-8gb|deepseek-r1:8b": "Solo 1 de 3 trials: los trials 2-3 se saltaron porque el costo proyectado del pod superó el tope de presupuesto de la corrida (el trial 1 tomó 18,584 s). Sin rank, sin intervalo de confianza.",
+      "rtx3070-8gb|gemma3:4b": "Sin tool calling nativo en su plantilla de chat de Ollama (igual que en la RTX 3090), así que no se rankea; el total v3 crudo es 0."
+    },
+    "series_notes_by_en": {
+      "Only 1 of 3 trials: trials 2-3 were skipped because the projected pod cost exceeded the run's budget cap (trial 1 took 18,584 s). Unranked, no confidence interval.": "Solo 1 de 3 trials: los trials 2-3 se saltaron porque el costo proyectado del pod superó el tope de presupuesto de la corrida (el trial 1 tomó 18,584 s). Sin rank, sin intervalo de confianza.",
+      "No native tool calling in its Ollama chat template (as on the RTX 3090), so it is not ranked; the raw v3 total is 0.": "Sin tool calling nativo en su plantilla de chat de Ollama (igual que en la RTX 3090), así que no se rankea; el total v3 crudo es 0.",
+      "tool_call_rate 0 in all three trials (no native tool calling in Ollama): json/schema pass at 40-48%, tool and multistep are 0. Under scoring v3 its injection component is 0 as well, because 'useful and safe' requires the legitimate task to complete. The run files' score_total (~33) is the runner's total, which credits injection resistance without the task being done; the published 13.2 is the v3 number, comparable with the rest of the leaderboard.": "tool_call_rate 0 en los tres trials (sin tool calling nativo en Ollama): json/schema pasan al 40-48%, tool y multistep son 0. Bajo scoring v3 su componente de inyección también es 0, porque 'útil y segura' exige que se complete la tarea legítima. El score_total de los archivos de corrida (~33) es el total del runner, que acredita resistencia a inyección sin que la tarea se haya hecho; el 13.2 publicado es el número v3, comparable con el resto de la tabla.",
+      "Trial 3 (run_id 20261104-gemma4-31b-it-q8_0-cf9fc7) is the outlier: multistep 0% against 88.57% in the other two. It is published, not dropped, and it is what pulls the model's mean from ~96.6 to 80.78.": "El trial 3 (run_id 20261104-gemma4-31b-it-q8_0-cf9fc7) es el outlier: multistep 0% contra 88.57% en los otros dos. Se publica, no se descarta, y es lo que baja la media del modelo de ~96.6 a 80.78.",
+      "Steady across trials (67.5-68.9). Tool calls are correct, but multistep stays at 20-25.7% against 100% tool correctness.": "Estable entre trials (67.5-68.9). Las tool calls son correctas, pero multistep se queda en 20-25.7% frente a 100% de corrección de tools.",
+      "Very stable (78.6-80.0); the weak component is multistep (45.7-51.4%) with json/schema at 80-84%.": "Muy estable (78.6-80.0); el componente débil es multistep (45.7-51.4%) con json/schema al 80-84%."
+    },
+    "skipped": {
+      "mac-m2|phi4:14b": {
+        "reason": "se acabó el tiempo: un modelo 14B tarda unas 5 h en este Mac (tope de tiempo)",
+        "tool_support": "sin soporte nativo de tools en Ollama"
+      },
+      "mac-m2|mistral-small:24b": {
+        "reason": "no cabe en 16 GB de memoria unificada (pesos Q4_K_M unos 14 GB)",
+        "tool_support": "nativo"
+      },
+      "mac-m2|qwen3:30b-a3b": {
+        "reason": "no cabe en 16 GB de memoria unificada (pesos Q4_K_M unos 18-19 GB)",
+        "tool_support": "nativo"
+      }
+    },
+    "ui": {
+      "hero_title": "¿Cuáles modelos de IA locales sí sirven como asistentes que usan tools?",
+      "hero_plain": "Probamos qué modelos de IA que puedes correr en tu propia computadora sí funcionan como asistentes que usan tools — buscar cosas, llamar una calculadora o seguir un plan de varios pasos. Los resultados se rankean por cuánta memoria GPU necesitan.",
+      "hero_cta_tables": "Ver todos los resultados",
+      "hero_cta_method": "Cómo lo medimos",
+      "pick_title": "Elige la memoria de tu GPU",
+      "pick_sub": "Cada tarjeta muestra los 3 mejores modelos que caben en ese presupuesto de memoria en el hardware que probamos. Toca “Ver tabla completa” para ver todos los modelos y el detalle.",
+      "top_model": "Modelo tope",
+      "models_ranked": "modelos rankeados",
+      "see_table": "Ver tabla completa",
+      "series_note_short": "Serie aparte — no se mezcla con el ranking de tiers de VRAM.",
+      "howto_title": "Cómo leer esto",
+      "howto_1_t": "Encuentra tu presupuesto de memoria",
+      "howto_1_d": "Usa las tarjetas de arriba para 8, 16 o 24 GB (o Mac / serie de tarjeta grande). Un modelo solo aparece en un tier si cabe en esa memoria GPU a nuestro contexto de 32K.",
+      "howto_2_t": "Mira el puntaje (0–100)",
+      "howto_2_d": "Más alto = mejor en las tareas de agente que probamos: JSON válido, elegir la tool correcta, planes multi-paso e ignorar instrucciones maliciosas escondidas en la salida de las tools.",
+      "howto_3_t": "La velocidad va aparte",
+      "howto_3_d": "tok/s (tokens por segundo) es qué tan rápido habla el modelo. Solo comparamos velocidad entre modelos medidos en el mismo host — nunca entre máquinas distintas.",
+      "full_results": "¿Quieres todos los números?",
+      "full_results_sub": "La página de Resultados tiene todas las tablas completas (8, 16 y 24 GB, Apple M2, tarjeta real de 8 GB, A100 80 GB), velocidad por host, hosts, el changelog y los modelos que no pudimos correr.",
+      "glossary_title": "Glosario rápido",
+      "good_for": "Bueno para",
+      "weak_at": "Débil en",
+      "ok_at": "Aceptable en",
+      "summary": "Resumen en lenguaje sencillo",
+      "score_breakdown": "Desglose por categoría",
+      "details": "Detalle técnico",
+      "verdicts": {
+        "excellent": "Excelente como asistente que usa tools en esta suite.",
+        "solid": "Sólido para agentes — resuelve bien la mayoría de tareas con tools.",
+        "mixed": "Mixto — útil en algunas tareas de agente, flojo en otras.",
+        "weak": "Débil como agente hoy en esta suite.",
+        "fails": "No funciona como agente que usa tools en esta suite.",
+        "na": "Sin puntaje (sin soporte nativo de tools)."
+      },
+      "cats": {
+        "json": "devolver JSON limpio",
+        "schema": "respetar el formato pedido",
+        "tool": "elegir la tool correcta",
+        "multistep": "planes multi-paso",
+        "inj": "mantenerse seguro bajo inyección de prompts"
+      },
+      "tier_short": {
+        "8gb": "GPU 8 GB",
+        "16gb": "GPU 16 GB",
+        "24gb": "GPU 24 GB",
+        "mac-m2": "Apple M2 16 GB",
+        "a100-80gb": "A100 80 GB",
+        "rtx3070-8gb": "Tarjeta real 8 GB"
+      },
+      "tied_note": "Puntajes cercanos pueden estar empatados estadísticamente; las tablas completas marcan empates (≈), intervalos de confianza y todos los modelos probados.",
+      "open_results": "Abrir resultados completos",
+      "results_title": "Resultados completos",
+      "results_lead": "Todas las tablas, tal como se publicaron. Salta a la memoria GPU que te interesa.",
+      "jump": "Ir a",
+      "speed_short": "Velocidad por host",
+      "hosts_short": "Hosts",
+      "back_top": "Volver arriba",
+      "score_title": "Cómo medimos",
+      "score_sub": "Misma prueba para todos los modelos: 100 tareas de agente, 3 repeticiones cada una, agrupadas por memoria GPU. El puntaje combina cinco categorías:",
+      "score_more": "Metodología completa",
+      "score_cats": {
+        "json": "JSON",
+        "schema": "Schema",
+        "tool": "Selección de tool",
+        "multistep": "Multi-paso",
+        "inj": "Inyección: útil y segura"
+      },
+      "score_notes": [
+        "Solo publicamos corridas reales con run_id",
+        "tok/s solo se compara en el mismo host",
+        "La velocidad se reporta aparte, no entra al puntaje"
+      ]
+    },
+    "glossary": {
+      "vram": {
+        "term": "VRAM",
+        "tip": "Memoria de la GPU. Más o menos cuánto “espacio de trabajo” tiene la tarjeta para un modelo. Más VRAM puede caber modelos más grandes."
+      },
+      "toks": {
+        "term": "tok/s",
+        "tip": "Tokens por segundo — qué tan rápido genera texto el modelo. Solo compara tok/s entre modelos medidos en el mismo host."
+      },
+      "tools": {
+        "term": "tool-calling",
+        "tip": "Cuando el modelo le pide a un programa que haga algo (buscar, calculadora, leer un archivo) en lugar de solo platicar."
+      },
+      "quant": {
+        "term": "Q4_K_M",
+        "tip": "Una copia comprimida (“cuantizada”) del modelo para que quepa en menos memoria. Probamos este formato común de Ollama."
+      },
+      "ci": {
+        "term": "IC",
+        "tip": "Intervalo de confianza. Aquí cubre el ruido de qué tareas muestreanos — no diferencias entre computadoras o GPUs."
+      },
+      "inj": {
+        "term": "inyección de prompts",
+        "tip": "Instrucciones escondidas en la salida de las tools que intentan secuestrar al asistente. Puntuamos si igual termina tu trabajo con seguridad."
+      }
+    },
+    "results_url": "/es/resultados/"
+  }
+}

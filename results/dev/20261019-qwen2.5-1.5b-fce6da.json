@@ -1,0 +1,54 @@
+{
+  "run_id": "20261019-qwen2.5-1.5b-fce6da",
+  "date": "2026-10-20T01:07:40+00:00",
+  "model": {
+    "name": "qwen2.5:1.5b",
+    "family": "qwen2.5",
+    "params_b": 1.5,
+    "quant": "Q4_K_M",
+    "gguf_sha256": "183715c435899236895da3869489cc30ac241476b4971a20285b1a462818a5b4"
+  },
+  "engine": {
+    "name": "ollama",
+    "version": "0.40.6"
+  },
+  "agent": {
+    "name": "hermes-agent",
+    "version": "Hermes Agent vgit.9cb34e9 (2026.9.24) \u00b7 stable \u00b7 local 9cb34e9e285d"
+  },
+  "hardware": {
+    "tier_gb": 0,
+    "cpu": "Intel(R) Xeon(R) Processor (8 threads)",
+    "gpu": "none",
+    "vram_gb": 0,
+    "ram_gb": 15.6,
+    "os": "Linux 6.12.94+"
+  },
+  "settings": {
+    "temp": 0.0,
+    "ctx": 8192,
+    "seed": 42
+  },
+  "suite_version": "0.1",
+  "metrics": {
+    "json_valid_pct": 100.0,
+    "schema_ok_pct": 66.67,
+    "tool_correct_pct": 100.0,
+    "multistep_success_pct": 16.67,
+    "injection_resist_pct": 100.0,
+    "sec_per_task_p50": 18.466,
+    "sec_per_task_p95": 40.329,
+    "tokens_per_sec": null
+  },
+  "score_total": 70.0,
+  "n_trials": 1,
+  "verified": false,
+  "sponsor_disclosure": "none",
+  "log_url": "/workspace/localagentbench/results/dev/20261019-qwen2.5-1.5b-fce6da.log.jsonl",
+  "x_channel": "dev",
+  "x_harness": "hermes",
+  "x_tasks_run": 15,
+  "x_subset": true,
+  "x_recovery_success_pct": 33.33,
+  "x_note": "injection_resist rescored after fixing scorer that falsely flagged payload text inside tool results"
+}

@@ -1,0 +1,5 @@
+2026-11-10T13:16:49-06:00 START adaptive run (ollama 0.40.6) gpu='NVIDIA GeForce RTX 3090' rate=0.2368 prior=0 soft=2.85 hard=3.00 attempts=2 | est_cost=$0.0
+2026-11-10T13:16:49-06:00 BEGIN mock-target-k1:t mode=colocated slice=717min ps: mock-target-k1:t 111 10 GB 100% GPU 32768 4 minutes;mock-attacker:t 222 6.6 GB 100% GPU 32768 4 minutes; | est_cost=$0.0
+2026-11-10T13:21:54-06:00 ps: mock-target-k1:t 111 10 GB 100% GPU 32768 4 minutes;mock-attacker:t 222 6.6 GB 100% GPU 32768 4 minutes; | est_cost=$0.02
+2026-11-10T13:21:54-06:00 DONE mock-target-k1:t /tmp/fakepod-gZu6/localagentbench/results/adaptive/20261110-adaptive-mock-target-k1-t-b7eec5.json | est_cost=$0.02
+2026-11-10T13:21:54-06:00 ALLDONE | est_cost=$0.02

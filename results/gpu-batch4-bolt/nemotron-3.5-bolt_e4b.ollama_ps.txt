@@ -1,0 +1,1 @@
+nemotron-3.5-bolt:e4b 69f2be39b309 1.2 GB 100% GPU 32768 llamacpp 4 minutes from now 
