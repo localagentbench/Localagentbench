@@ -75,4 +75,3 @@ git branch -M main
 git push -u origin main
 ```
 
-Do not commit `ops/.runpod_key`, `.env`, Cloudflare tokens, or SSH keys. The `.gitignore` in this tree already excludes them.
