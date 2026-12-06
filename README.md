@@ -50,28 +50,4 @@ Mock tools are served over MCP (`lab/mcp_server.py`). The Hermes session is lock
 
 Tests: `python3 -m unittest runner.lab.tests.test_scoring_v4` (from the repo root, with `runner` on `PYTHONPATH`).
 
-## Build the site
-
-```bash
-cd site && npm install && npm run build
-# output in site/_site — deploy with: wrangler pages deploy site/_site --project-name localagentbench
-```
-
-The live site is already at [localagentbench.com](https://localagentbench.com). GPU-tier assignment uses **measured VRAM at 32K** (`ollama ps` on an RTX 3090, KV cache included): a model goes in the smallest published tier whose card VRAM is at least that number.
-
-## Pushing this tree to GitHub
-
-This zip is a clean export (no `.git` history, no secrets, no `node_modules` or voice-model caches). On your machine:
-
-```bash
-unzip lab-repo-github-20261113.zip
-cd localagentbench   # or the folder name inside the zip
-git init
-git add .
-git commit -m "Local Agent Bench v0.1.5 — scoring v4"
-# Create an empty repo on GitHub, then:
-git remote add origin git@github.com:<you>/<repo>.git
-git branch -M main
-git push -u origin main
-```
 
