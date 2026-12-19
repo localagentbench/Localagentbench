@@ -1,7 +1,35 @@
+import fs from "node:fs";
+import { readableHtml } from "./lib/readable.mjs";
+import { fileURLToPath } from "node:url";
+
+const _ov = JSON.parse(fs.readFileSync(fileURLToPath(new URL("../scripts/overrides.json", import.meta.url)), "utf8"));
+const MODEL_LABELS = Object.fromEntries(
+  Object.entries(_ov.model_labels || {}).filter(([k]) => !k.startsWith("_"))
+);
+
 export default function (cfg) {
+  cfg.addFilter("displayName", (name) => (MODEL_LABELS[name] && MODEL_LABELS[name].display_name) || name);
   cfg.addPassthroughCopy({ "src/assets": "assets" });
   cfg.addPassthroughCopy({ "src/_redirects": "_redirects" });
+  cfg.addPassthroughCopy({ "src/_headers": "_headers" });
   cfg.addPassthroughCopy({ "src/icons": "/" });
+  // presentation-only: long paragraphs -> short paragraphs/lists, literal markdown -> code/strong (see lib/readable.mjs)
+  cfg.addTransform("readable", function (content) {
+    const out = (this.page && this.page.outputPath) || this.outputPath || "";
+    return typeof out === "string" && out.endsWith(".html") ? readableHtml(content) : content;
+  });
+  // Fase 1.2: selector de hardware con URL compartible. Inyecta hwsel.css/hwsel.js solo en portada y resultados (EN/ES),
+  // sin tocar base.njk ni las plantillas de resultados.
+  cfg.addTransform("hwsel", function (content) {
+    const out = String((this.page && this.page.outputPath) || this.outputPath || "").split("\\").join("/");
+    const HWSEL_PAGES = ["index.html", "results/index.html", "es/index.html", "es/resultados/index.html"];
+    const hwselHit = HWSEL_PAGES.some((p) => out === p || out.endsWith("/_site/" + p));
+    if (!hwselHit) return content;
+    if (typeof content !== "string" || content.includes("/assets/hwsel.js")) return content;
+    return content
+      .replace("</head>", '<link rel="stylesheet" href="/assets/hwsel.css"></head>')
+      .replace("</body>", '<script src="/assets/hwsel.js" defer></script></body>');
+  });
   cfg.addGlobalData("locale", "en");
   cfg.addFilter("min", (a, b) => Math.min(Number(a), Number(b)));
   cfg.addFilter("fmt", (v, d = 1) => (v === null || v === undefined ? "—" : Number(v).toFixed(d)));
@@ -29,8 +57,10 @@ export default function (cfg) {
     const loc = (this.ctx && this.ctx.locale) || "en";
     const i18n = this.ctx && this.ctx.i18n;
     const mapped = i18n && i18n[loc] && i18n[loc].series && i18n[loc].series[s.id];
-    return (mapped && mapped.label) || s.label;
+    return (mapped && mapped.label) || (loc === "es" && s.label_es) || s.label;
   });
+  // split a note into sentences at ". " (decimals like 20.1 have no space, so they stay intact)
+  cfg.addFilter("sentences", (s) => String(s || "").split(". "));
   cfg.addFilter("badgeLabel", function (b) {
     const loc = (this.ctx && this.ctx.locale) || "en";
     const lb = this.ctx && this.ctx.leaderboard;

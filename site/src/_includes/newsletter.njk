@@ -1,4 +1,24 @@
 {% set L = i18n[locale] %}
 <section class="news" id="newsletter"><h2>{{ L.newsletter.title }}</h2><p>{{ L.newsletter.blurb }}</p>
-<div class="beehiiv-embed" style="max-width:100%;overflow:hidden"><script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="854819f4-b8e7-4c49-a299-8ffdbd10dad8"></script></div>
+<div class="beehiiv-embed" style="max-width:100%;overflow:hidden"><script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="854819f4-b8e7-4c49-a299-8ffdbd10dad8" onerror="this.setAttribute('data-bhv-error','load')"></script><noscript><iframe src="https://subscribe-forms.beehiiv.com/v3/forms/854819f4-b8e7-4c49-a299-8ffdbd10dad8" title="{{ L.newsletter.title }}" style="width:100%;height:300px;border:0;display:block"></iframe></noscript></div>
+<script>
+(function(){var B='https://subscribe-forms.beehiiv.com',F=B+'/v3/forms/854819f4-b8e7-4c49-a299-8ffdbd10dad8';
+var TITLE={{ L.newsletter.title | dump | safe }};
+var box=document.querySelector('.beehiiv-embed'),ls=box&&box.querySelector('script[data-beehiiv-form]');if(!box||!ls)return;
+function hasFrame(){return !!box.querySelector('iframe');}
+function fallback(why){if(hasFrame()||box.getAttribute('data-lab-fallback'))return;box.setAttribute('data-lab-fallback',why);
+var f=document.createElement('iframe');f.src=F;f.title=TITLE;f.setAttribute('scrolling','no');
+f.style.cssText='width:100%;height:300px;border:0;display:block';box.appendChild(f);
+window.addEventListener('message',function(e){if(e.origin!==B||e.source!==f.contentWindow)return;var m=e.data||{};
+if(m.type==='beehiiv:child-loaded'){f.contentWindow.postMessage({type:'beehiiv:parent-loaded',payload:{handlesRedirect:true}},B);}
+else if(m.type==='beehiiv:styles'&&m.payload&&m.payload.height){f.style.height=m.payload.height;}});}
+function check(){if(hasFrame())return;
+if(ls.getAttribute('data-bhv-suppressed')==='subscribed')return fallback('subscribed');
+if(ls.getAttribute('data-bhv-error'))return fallback('loader-error');
+if(!ls.getAttribute('data-bhv-initialized'))return fallback('loader-missing');
+setTimeout(function(){if(!hasFrame())fallback('no-iframe');},4000);}
+if(window.MutationObserver){new MutationObserver(function(){if(!hasFrame()&&ls.getAttribute('data-bhv-suppressed')==='subscribed')fallback('subscribed');}).observe(ls,{attributes:true,attributeFilter:['data-bhv-suppressed']});}
+if(document.readyState==='complete')setTimeout(check,3000);else window.addEventListener('load',function(){setTimeout(check,3000);});
+})();
+</script>
 <p class="small">{{ L.newsletter.fallback }} <a href="https://localagentbench.beehiiv.com/" target="_blank" rel="noopener">{{ L.newsletter.subscribe }}</a></p></section>

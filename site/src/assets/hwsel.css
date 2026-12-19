@@ -1,0 +1,29 @@
+/* Fase 1.2: selector de hardware con URL compartible (portada y resultados, EN/ES) */
+.hwsel{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin:14px 0 6px;box-shadow:var(--shadow)}
+.hwsel-fs{border:0;padding:0;margin:0;min-width:0}
+.hwsel-legend{font-weight:700;font-size:1rem;padding:0;margin:0 0 8px;color:var(--fg-strong)}
+.hwsel-opts{display:flex;flex-wrap:wrap;gap:8px}
+.hwsel-opt{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:6px 12px;border:1px solid var(--bd2);border-radius:999px;background:var(--bg2,#fff);cursor:pointer;font-size:.9rem;line-height:1.2;margin:0}
+.hwsel-opt input{margin:0;accent-color:var(--ac);flex:0 0 auto}
+.hwsel-opt:has(input:checked){border-color:var(--ac);background:#fbe7e3;color:#8f1d17;font-weight:600}
+.hwsel-opt:has(input:focus-visible){outline:2px solid var(--ac);outline-offset:2px}
+.hwsel-opt-cum{border-style:dashed}
+.hwsel-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:10px}
+.hwsel-link{font-weight:600;font-size:.92rem}
+.hwsel-copy{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:6px 14px;border-radius:999px;border:1px solid var(--bd2);background:#fff;color:var(--fg);font:inherit;font-size:.88rem;font-weight:600;cursor:pointer}
+.hwsel-copy:hover{border-color:var(--ac);color:var(--act)}
+.hwsel-copy:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.hwsel-status{font-size:.88rem;font-weight:600;color:#1f6b3a;min-height:1.2em}
+.hwsel-manual{display:block;width:100%;max-width:100%;box-sizing:border-box;margin-top:8px;padding:6px 8px;border:1px solid var(--bd2);border-radius:8px;font:inherit;font-size:.85rem;background:#fff;color:var(--fg)}
+.hwsel-manual[hidden]{display:none}
+.hwsel-results{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px -4px;padding-left:4px;vertical-align:middle}
+.hwsel-results .hwsel-status{min-width:0}
+.tiercard.hwsel-match{border-color:var(--ac);box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 35%,transparent),var(--shadow)}
+@media (max-width:520px){
+  .hwsel{padding:10px 12px}
+  .hwsel-opt{flex:1 1 calc(50% - 8px);min-width:0;padding:6px 10px}
+  .hwsel-opt span{overflow-wrap:anywhere}
+  .hwsel-actions{gap:8px 12px}
+  .hwsel-link{flex:1 1 100%}
+}
+.tiercard[hidden],.hwsel[hidden]{display:none!important}

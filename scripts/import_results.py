@@ -7,8 +7,9 @@ Usage: python3 scripts/import_results.py [--src gpu --src mac-m2 | --src <dir>] 
 Sources (see SOURCES below; default = all of them, so a plain re-run includes GPU *and* Mac data):
   gpu     results/gpu     -> GPU tiers 8/16/24 GB VRAM, by hardware.tier_gb. Runs tagged with a
                              non-GPU hardware.slug (e.g. mac-m2) are skipped here.
-  mac-m2  results/mac-m2  -> one tier "Apple M2 16GB unified memory, macOS" (hardware.slug == mac-m2),
-                             whatever the per-model tier_gb says.
+  mac-m2  results/mac-m2  -> one tier "Apple M2 16GB unified memory, macOS" (hardware.slug == mac-m2).
+                             Published tier_gb is null (same convention as the A100 / RTX 3070 series);
+                             the runner's hardware.tier_gb stays in the raw result file only.
 --merge: only rebuild the tiers/runs of the given --src sources and keep every other tier and model run
          exactly as it is in the existing --out file (e.g. `--src mac-m2 --merge` adds the Mac tier
          without re-reading results/gpu).
@@ -156,7 +157,7 @@ def load_runs(name, cfg, a, no_tools, ov=None):
         e = {"run_id": r.get("run_id"), "date": r.get("date"), "model": m.get("name"), "model_slug": slug(m.get("name", "")),
              "family": m.get("family"), "params_b": m.get("params_b"), "quant": m.get("quant"), "gguf_sha256": m.get("gguf_sha256"),
              "engine": eng.get("name"), "engine_version": eng.get("version"), "agent": ag.get("name"), "agent_version": ag.get("version"),
-             "tier_gb": tier, "tier_label": label, "gpu": hw.get("gpu"), "vram_gb": hw.get("vram_gb"), "os": hw.get("os"),
+             "tier_gb": None if cfg["kind"] == "fixed" else tier, "tier_label": label, "gpu": hw.get("gpu"), "vram_gb": hw.get("vram_gb"), "os": hw.get("os"),
              "temp": None, "ctx": None, "ctx_loaded": 32768, "ctx_runner_field_unused": s.get("ctx"), "seed": None,
              "sampling": "ollama-default (harness sets no temperature/seed)", "n_trials": r.get("n_trials"),
              "score": score, "json": met["json_valid_pct"], "schema": met["schema_ok_pct"], "tool": met["tool_correct_pct"],
@@ -171,6 +172,11 @@ def load_runs(name, cfg, a, no_tools, ov=None):
         if e["tokens_per_sec"] is None and tps.get(e["model"]) is not None: e["tokens_per_sec"] = tps[e["model"]]
         e["no_native_tools"] = e["model"] in no_tools
         e["note"] = no_tools.get(e["model"])
+        # Display labels (relabel only; do not change the Ollama tag or scores).
+        labels = {k: v for k, v in ov.get("model_labels", {}).items() if not str(k).startswith("_")}
+        lab = labels.get(e["model"]) or {}
+        if isinstance(lab, dict) and lab.get("display_name"):
+            e["display_name"] = lab["display_name"]
         if e["no_native_tools"]: e["raw_score"], e["score"], e["ci_lo"], e["ci_hi"] = e["score"], None, None, None
         if e["no_native_tools"]: full.update(score=None, ci_lo=None, ci_hi=None)
         # display values (1 and 0 decimals), each rounded once from full precision; templates use these, never the 2-dp fields
@@ -252,6 +258,7 @@ def main():
         for e in models_new.get(n, []):
             mm = models.setdefault(e["model_slug"], {"slug": e["model_slug"], "name": e["model"], "family": e["family"], "params_b": e["params_b"], "runs": []})
             if e["no_native_tools"]: mm["no_native_tools"], mm["note"] = True, e["note"]
+            if e.get("display_name"): mm["display_name"] = e["display_name"]
             mm["runs"].append(e)
     run_tier = lambda r: r.get("tier_id") or {t: i for t, i, _ in GPU_TIERS}.get(r.get("tier_gb"))
     for mm in models.values(): mm["runs"].sort(key=lambda e: (tier_pos.get(run_tier(e), 99), -(e["score"] or 0)))

@@ -1,2 +1,2 @@
-from .runner import main
-main()
+from .runner import cli_main
+cli_main()

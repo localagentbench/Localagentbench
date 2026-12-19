@@ -79,12 +79,12 @@ tr.nt td{color:var(--mut)}.warn{border-color:#fcd34d;background:#fffbeb}
 main>table{display:block;max-width:100%;overflow-x:auto}main>table td,main>table th{white-space:normal}main pre{max-width:100%}
 main h1,main h2,main li,main p,main code{overflow-wrap:anywhere}.card{min-width:0;max-width:100%}
 
-.lbrows tbody tr{position:relative;cursor:pointer;transition:background .12s ease}
-.lbrows tbody tr:hover{background:color-mix(in srgb,var(--ac) 8%,var(--card))}
-.lbrows tbody tr:hover td:nth-child(2) a{text-decoration-thickness:2px;text-underline-offset:3px}
-.lbrows tbody td a::after{content:"";position:absolute;inset:0}
-.lbrows tbody td:last-child{padding-right:24px}
-.lbrows tbody tr:hover td:last-child::after{content:"\203A";position:absolute;right:8px;top:50%;transform:translateY(-50%);color:var(--ac);font-weight:700}
+.lbrows tbody tr[data-href]{position:relative;cursor:pointer;transition:background .12s ease}
+.lbrows tbody tr[data-href]:hover{background:color-mix(in srgb,var(--ac) 8%,var(--card))}
+.lbrows tbody tr[data-href]:hover td a{text-decoration-thickness:2px;text-underline-offset:3px}
+/* row click handled by JS in base.njk (stretched ::after escaped the row in some browsers, 2026-12-15) */
+.lbrows tbody tr[data-href] td:last-child{padding-right:24px}
+.lbrows tbody tr[data-href]:hover td:last-child::after{content:"\203A";position:absolute;right:8px;top:50%;transform:translateY(-50%);color:var(--ac);font-weight:700}
 table.skipped-models{table-layout:fixed;width:100%;max-width:100%}
 table.skipped-models th,table.skipped-models td{white-space:normal;overflow-wrap:anywhere;word-break:break-word;vertical-align:top}
 table.skipped-models th:nth-child(1),table.skipped-models td:nth-child(1){width:28%}
@@ -227,8 +227,8 @@ table{background:var(--card);border:1px solid var(--bd);color:var(--fg)}
 th{background:var(--card2);color:#ddd3c6;font-weight:600;border-bottom:1px solid var(--bd2)}
 th,td{border-bottom:1px solid var(--bd)}
 tbody tr:nth-child(even){background:rgba(255,255,255,.018)}
-.lbrows tbody tr:hover{background:rgba(221,21,24,.14)}
-.lbrows tbody tr:hover td:last-child::after{color:var(--act)}
+.lbrows tbody tr[data-href]:hover{background:rgba(221,21,24,.14)}
+.lbrows tbody tr[data-href]:hover td:last-child::after{color:var(--act)}
 td b{color:var(--fg-strong)}
 tr.nt td{color:var(--mut)}
 .hmap .h0{background:#1a2333;color:var(--mut)}.hmap .h1{background:#5c120f;color:#ddd3c6}.hmap .h2{background:#8f1d17;color:#fbe3e0}.hmap .h3{background:#dd1518;color:#fff}.hmap .h4{background:#e8383c;color:#0b1220}
@@ -297,7 +297,7 @@ pre{background:#1f1a17;color:#ece4d6;border-color:#1f1a17}pre code{color:#ece4d6
 code{color:#1f1a17}
 th{background:#f6f0e4;color:#3d342e;border-bottom:1px solid var(--bd2)}
 tbody tr:nth-child(even){background:#fcfaf5}
-.lbrows tbody tr:hover{background:#fcefea}
+.lbrows tbody tr[data-href]:hover{background:#fcefea}
 .results section.tier table{background:#fff}
 .hmap .h0{background:#f5f0e6;color:var(--mut)}.hmap .h1{background:#fbe3e0;color:#8f1d17}.hmap .h2{background:#f2a39f;color:#1f1a17}.hmap .h3{background:#dd1518;color:#fff}.hmap .h4{background:#8f1d17;color:#fff}
 footer{background:#ffffff;color:var(--fg)}
@@ -330,4 +330,45 @@ input,progress{accent-color:#dd1518}
   .meth-cards>li{padding:14px 14px 14px 18px}
   .meth-cards h3{font-size:1.08rem}
   .meth-card-h{gap:10px}
+}
+
+/* ---- Coming soon / Próximamente (home, not yet in the ranking) ---- */
+.coming-teasers{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.coming-teasers>li{position:relative;background:var(--card);border:1px solid var(--bd);border-radius:var(--radius);padding:28px 28px 24px 32px;box-shadow:var(--shadow)}
+.coming-teasers>li::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:6px;background:var(--ac);border-radius:0 3px 3px 0}
+.coming-teasers h3{margin:0;font-family:"Inter",system-ui,-apple-system,sans-serif;font-weight:800;font-size:clamp(2.05rem,4.6vw,3.15rem);line-height:1.08;letter-spacing:-.03em;color:var(--ac);overflow-wrap:anywhere}
+.coming-teasers p{margin:10px 0 0;font-size:1.05rem;color:var(--mut)}
+@media(max-width:640px){
+  .coming-teasers{grid-template-columns:1fr}
+  .coming-teasers>li{padding:22px 20px 20px 26px}
+  .coming-teasers h3{font-size:clamp(1.85rem,8vw,2.4rem)}
+}
+
+/* ---- 2026-12-09 tarjetas por tier: el score nunca se parte en dos líneas; si falta espacio, se ajusta el nombre del modelo ---- */
+.tiercard-score{flex:0 0 auto;white-space:nowrap}
+.tiercard-score .num,.tiercard-score .of{white-space:nowrap}
+.tc-main{min-width:0}
+.tiercard-model,.tiercard-model a{overflow-wrap:anywhere}
+.top3 .sc{white-space:nowrap}
+
+/* Own-sampling series: readable note blocks (format fix 2026-12-14) */
+.ownseries-note p{margin:.45em 0}.ownseries-note ul{margin:.3em 0 .6em;padding-left:1.3em}.ownseries-note li{margin:.15em 0}
+/* Sampling label on the results header (methodology correction 2026-12-14) */
+.sampling-label{border-left:3px solid #dd1518;background:var(--card);padding:8px 12px;margin:12px 0;border-radius:0 8px 8px 0}
+
+/* Format fix 2026-12-14b: whole-site readability (paragraphs, lists, meta lines) */
+main li>p{margin:.4em 0}main li>p:first-child{margin-top:0}main li>p:last-child{margin-bottom:0}
+main ul.enum{margin:.2em 0 .8em;padding-left:1.3em}main ul.enum li{margin:.25em 0}
+.metalist .seg{display:block;margin:.12em 0}.metalist .sep{display:none}
+span.blk{display:block;margin:.4em 0}
+details.tech-details>p.small{margin:.55em 0}
+
+@media (max-width:640px){
+main table.stack{display:block;background:none;border:0;overflow:visible}
+main table.stack thead{display:none}
+main table.stack tbody{display:block}
+main table.stack tr{display:block;background:var(--card);border:1px solid var(--bd);border-radius:8px;margin:10px 0;padding:4px 12px}
+main table.stack td{display:block;border:0;padding:7px 0;white-space:normal;text-align:left}
+main table.stack td+td{border-top:1px solid var(--bd)}
+main table.stack td::before{content:attr(data-label);display:block;font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin-bottom:2px}
 }

@@ -50,7 +50,7 @@ const tiers = (lb.tiers || []).map((t) => {
   };
 });
 
-const series = (lb.series || []).map((s) => {
+const series = (lb.series || []).filter((s) => !s.hide_home).map((s) => {
   const ranked = (s.entries || []).filter((e) => e.rank && e.score != null);
   ranked.sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999));
   const top = ranked[0] || null;

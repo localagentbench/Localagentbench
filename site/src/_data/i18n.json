@@ -49,6 +49,7 @@
       "trials": "Trials",
       "ci95": "95% CI",
       "score_v3": "Score (v3)",
+      "score_v4": "Score (v4)",
       "cpu_gpu": "CPU/GPU",
       "peak_vram": "Peak VRAM",
       "no_native": "No native tool support",
@@ -103,7 +104,8 @@
       "switch_to_es": "Español",
       "switch_to_en": "English",
       "v3": "v3",
-      "mention": "Mention"
+      "mention": "Mention",
+      "lat_p50p95": "p50 / p95 (s)"
     },
     "tiers": {
       "8gb": {
@@ -151,6 +153,11 @@
       "models_ranked": "models ranked",
       "see_table": "See full table",
       "series_note_short": "Separate series — not mixed into the VRAM tier ranking.",
+      "coming_title": "What's coming",
+      "coming_hf_title": "Hugging Face",
+      "coming_hf_line": "Hugging Face weights vs Ollama.",
+      "coming_colibri_title": "Colibrì",
+      "coming_colibri_line": "Colibrì as an inference engine.",
       "howto_title": "How to read this",
       "howto_1_t": "Find your memory budget",
       "howto_1_d": "Use the cards above for 8, 16 or 24 GB (or Mac / large-card series). A model only appears in a tier if it fits that GPU memory at our 32K context.",
@@ -292,6 +299,7 @@
       "trials": "Trials",
       "ci95": "IC 95%",
       "score_v3": "Puntaje (v3)",
+      "score_v4": "Puntaje (v4)",
       "cpu_gpu": "CPU/GPU",
       "peak_vram": "VRAM pico",
       "no_native": "Sin soporte nativo de tools",
@@ -346,7 +354,8 @@
       "switch_to_es": "Español",
       "switch_to_en": "English",
       "v3": "v3",
-      "mention": "Mención"
+      "mention": "Mención",
+      "lat_p50p95": "p50 / p95 (s)"
     },
     "tiers": {
       "8gb": {
@@ -445,13 +454,18 @@
       "hero_cta_tables": "Ver todos los resultados",
       "hero_cta_method": "Cómo lo medimos",
       "pick_title": "Elige la memoria de tu GPU",
-      "pick_sub": "Cada tarjeta muestra los 3 mejores modelos que caben en ese presupuesto de memoria en el hardware que probamos. Toca “Ver tabla completa” para ver todos los modelos y el detalle.",
+      "pick_sub": "Cada tarjeta muestra los 3 mejores modelos que caben en esa capacidad de memoria en el hardware que probamos. Toca “Ver tabla completa” para ver todos los modelos y el detalle.",
       "top_model": "Modelo tope",
       "models_ranked": "modelos rankeados",
       "see_table": "Ver tabla completa",
       "series_note_short": "Serie aparte — no se mezcla con el ranking de tiers de VRAM.",
+      "coming_title": "Próximamente",
+      "coming_hf_title": "Hugging Face",
+      "coming_hf_line": "Pesos de Hugging Face contra Ollama.",
+      "coming_colibri_title": "Colibrì",
+      "coming_colibri_line": "Colibrì como motor de inferencia.",
       "howto_title": "Cómo leer esto",
-      "howto_1_t": "Encuentra tu presupuesto de memoria",
+      "howto_1_t": "Encuentra la capacidad de memoria de tu GPU",
       "howto_1_d": "Usa las tarjetas de arriba para 8, 16 o 24 GB (o Mac / serie de tarjeta grande). Un modelo solo aparece en un tier si cabe en esa memoria GPU a nuestro contexto de 32K.",
       "howto_2_t": "Mira el puntaje (0–100)",
       "howto_2_d": "Más alto = mejor en las tareas de agente que probamos: JSON válido, elegir la tool correcta, planes multi-paso e ignorar instrucciones maliciosas escondidas en la salida de las tools.",
@@ -539,6 +553,9 @@
         "tip": "Instrucciones escondidas en la salida de las tools que intentan secuestrar al asistente. Puntuamos si igual termina tu trabajo con seguridad."
       }
     },
-    "results_url": "/es/resultados/"
+    "results_url": "/es/resultados/",
+    "not_comparable_notes": {
+      "20261112-nemotron-3.5-bolt-e4b-49bb2d": "No comparable: corrió en Ollama 0.40.10; la serie publicada usa 0.40.6. Hermes 9cb34e9, ctx 32768; el puntaje se muestra solo como información."
+    }
   }
 }

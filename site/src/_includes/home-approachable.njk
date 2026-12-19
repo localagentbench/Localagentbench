@@ -14,12 +14,46 @@
 <section class="sec pick" aria-labelledby="pick-title">
   <h2 id="pick-title">{{ U.pick_title }}</h2>
   <p class="muted">{{ U.pick_sub }}</p>
+  {#- Fase 1.2: selector de hardware «¿Qué cabe en mi GPU?» con URL compartible (?view=...). Solo mejora progresiva: sin JS queda oculto. -#}
+  {% set esL = locale == "es" %}
+  <div class="hwsel" id="hw-selector" data-results="{{ RU }}" hidden>
+    <fieldset class="hwsel-fs">
+      <legend class="hwsel-legend">{{ "¿Qué cabe en mi GPU?" if esL else "What fits on my GPU?" }}</legend>
+      <div class="hwsel-opts">
+        <label class="hwsel-opt"><input type="radio" name="hwsel" value="all" checked> <span>{{ "Todo el hardware" if esL else "All hardware" }}</span></label>
+        {% for t in plain.tiers %}{% if t.vram_gb %}<label class="hwsel-opt"><input type="radio" name="hwsel" value="{{ t.id }}"> <span>{{ U.tier_short[t.id] or (t | tierLabel) }}</span></label>{% endif %}{% endfor %}
+        {% for t in plain.tiers %}{% if not t.vram_gb %}<label class="hwsel-opt"><input type="radio" name="hwsel" value="{{ t.id }}"> <span>{{ U.tier_short[t.id] or (t | tierLabel) }}</span></label>{% endif %}{% endfor %}
+        {% for t in plain.series %}<label class="hwsel-opt"><input type="radio" name="hwsel" value="{{ t.id }}"> <span>{{ U.tier_short[t.id] or (t | seriesLabel) }}</span></label>{% endfor %}
+        {% for c in cumulative %}<label class="hwsel-opt hwsel-opt-cum"><input type="radio" name="hwsel" value="fits-{{ c.id }}"> <span>{{ ("Todo lo que cabe en " if esL else "Everything that fits ") ~ c.vram_gb ~ " GB" }}</span></label>{% endfor %}
+      </div>
+    </fieldset>
+    <div class="hwsel-actions">
+      <a class="hwsel-link" id="hwsel-results" href="{{ RU }}">{{ "Ver tabla completa de este hardware" if esL else "See full table for this hardware" }} →</a>
+      <button type="button" class="hwsel-copy" id="hwsel-copy">{{ "Copiar enlace" if esL else "Copy link" }}</button>
+      <span class="hwsel-status" id="hwsel-status" role="status" aria-live="polite" data-done="{{ "Enlace copiado" if esL else "Link copied" }}" data-manual="{{ "Copia este enlace:" if esL else "Copy this link:" }}"></span>
+    </div>
+    <input type="text" class="hwsel-manual" id="hwsel-manual" readonly hidden aria-label="{{ "Enlace para compartir" if esL else "Link to share" }}">
+  </div>
   <div class="tiergrid">
   {% for t in plain.tiers %}{% if t.vram_gb %}{% set isSeries = false %}{% include "tiercard.njk" %}{% endif %}{% endfor %}
   {% for t in plain.tiers %}{% if not t.vram_gb %}{% set isSeries = false %}{% include "tiercard.njk" %}{% endif %}{% endfor %}
   {% for t in plain.series %}{% set isSeries = true %}{% include "tiercard.njk" %}{% endfor %}
   </div>
   <p class="small muted">{{ U.tied_note }}</p>
+</section>
+
+<section class="sec coming" id="{{ 'proximamente' if locale == 'es' else 'coming-soon' }}" aria-labelledby="coming-title">
+  <h2 id="coming-title">{{ U.coming_title }}</h2>
+  <ul class="coming-teasers">
+    <li>
+      <h3>{{ U.coming_hf_title }}</h3>
+      <p>{{ U.coming_hf_line }}</p>
+    </li>
+    <li>
+      <h3>{{ U.coming_colibri_title }}</h3>
+      <p>{{ U.coming_colibri_line }}</p>
+    </li>
+  </ul>
 </section>
 
 <div class="twocol">

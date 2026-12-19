@@ -68,5 +68,22 @@
       "tier_gb": 16,
       "since": "0.1.2"
     }
+  },
+  "model_labels": {
+    "_comment": "Display names and 'what was measured' notes for model pages and the leaderboard. Keys are the Ollama tags that were actually run; those tags are not renamed. Applied by import_results.py (display_name) and by site/src/_data/model_labels.mjs. Do not set no_native_tools here unless the owner approves dropping the numeric score.",
+    "deepseek-r1:8b": {
+      "display_name": "deepseek-r1:8b (Qwen3 distill)",
+      "official_name": "DeepSeek-R1-0528-Qwen3-8B",
+      "base": "Qwen3",
+      "note_en": "This entry is the Ollama tag deepseek-r1:8b, which is DeepSeek-R1-0528-Qwen3-8B (a Qwen3-8B distill of R1 reasoning), served as Q4_K_M by Ollama 0.40.6 with Hermes Agent and a 32768-token context. It is not DeepSeek-V3, DeepSeek-Chat, DeepSeek-Flash, a DeepSeek API result, or the older Llama-8B distill. The 0.0 on tool and multi-step (run_id 20261021-deepseek-r1-8b-f9a788; tool_call_rate 0.0) reflects the Ollama chat template, which has no .Tools and no tool role, so tool schemas never reach the prompt. In that run the model wrote made-up tool names, shell commands, or prose; Ollama did not return “does not support tools”. A separate tool-mode run with tools described as text reached 60% tool-correct (run_id 20261023-L1-deepseek-r1-8b-c2ce40); native mode stayed at 0 (run_id 20261023-L2-deepseek-r1-8b-edd893). This entry is not flagged “No native tool support”, so the published score 29.2 is unchanged.",
+      "note_es": "Esta entrada es la etiqueta de Ollama deepseek-r1:8b, que es DeepSeek-R1-0528-Qwen3-8B (un destilado de razonamiento R1 sobre Qwen3-8B), servido en Q4_K_M por Ollama 0.40.6 con Hermes Agent y contexto de 32768 tokens. No es DeepSeek-V3, DeepSeek-Chat, DeepSeek-Flash, un resultado de la API de DeepSeek, ni el destilado antiguo sobre Llama-8B. El 0.0 en tool y multi-paso (run_id 20261021-deepseek-r1-8b-f9a788; tool_call_rate 0.0) refleja la plantilla de chat de Ollama, que no tiene .Tools ni rol tool, así que los esquemas de tools nunca llegan al prompt. En esa corrida el modelo escribió nombres de tools inventados, comandos de shell o prosa; Ollama no devolvió “does not support tools”. En un estudio aparte de modo tools, con las tools descritas como texto, llegó a 60% tool-correct (run_id 20261023-L1-deepseek-r1-8b-c2ce40); en modo nativo se quedó en 0 (run_id 20261023-L2-deepseek-r1-8b-edd893). Esta entrada no está marcada “Sin soporte nativo de tools”, así que el puntaje publicado de 29.2 no cambia."
+    },
+    "deepseek-r1:14b": {
+      "display_name": "deepseek-r1:14b (Qwen distill)",
+      "official_name": "DeepSeek-R1-Distill-Qwen-14B",
+      "base": "Qwen2.5",
+      "note_en": "This entry is the Ollama tag deepseek-r1:14b, which is DeepSeek-R1-Distill-Qwen-14B (a Qwen2.5 distill of R1 reasoning), served as Q4_K_M by Ollama 0.40.6 with Hermes Agent and a 32768-token context. It is not DeepSeek-V3, DeepSeek-Chat, DeepSeek-Flash, or a DeepSeek API result. The 0.0 on tool and multi-step (run_id 20261022-deepseek-r1-14b-938625; tool_call_rate 0.0) reflects the same Ollama chat template as the 8B tag (no .Tools, no tool role), so tool schemas never reach the prompt. In that run the model refused, invented results, or wrote shell commands (cat, bc, mail, getent); Ollama did not return “does not support tools”. There is no tool-mode (emulated) run for the 14B, so how it would score if it were shown the tools is not measured. This entry is not flagged “No native tool support”, so the published score 26.6 is unchanged.",
+      "note_es": "Esta entrada es la etiqueta de Ollama deepseek-r1:14b, que es DeepSeek-R1-Distill-Qwen-14B (un destilado de razonamiento R1 sobre Qwen2.5), servido en Q4_K_M por Ollama 0.40.6 con Hermes Agent y contexto de 32768 tokens. No es DeepSeek-V3, DeepSeek-Chat, DeepSeek-Flash, ni un resultado de la API de DeepSeek. El 0.0 en tool y multi-paso (run_id 20261022-deepseek-r1-14b-938625; tool_call_rate 0.0) refleja la misma plantilla de chat de Ollama que la etiqueta de 8B (sin .Tools y sin rol tool), así que los esquemas de tools nunca llegan al prompt. En esa corrida el modelo rechazó, inventó resultados o escribió comandos de shell (cat, bc, mail, getent); Ollama no devolvió “does not support tools”. No hay corrida de modo tools (emulado) para el 14B, así que no está medido cómo le iría si se le mostraran las tools. Esta entrada no está marcada “Sin soporte nativo de tools”, así que el puntaje publicado de 26.6 no cambia."
+    }
   }
 }
